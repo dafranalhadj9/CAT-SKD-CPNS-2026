@@ -168,6 +168,18 @@
         </div>
       </div>
 
+      <!-- Kartu Ringkasan Sesi Terakhir (Muncul Otomatis Jika Sudah Pernah Latihan) -->
+      <div id="cardSesiTerakhir" class="hidden theme-card rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-orange-500">
+        <div class="space-y-0.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">JEJAK LATIHAN TERAKHIR</div>
+          <div id="infoSesiTerakhir" class="text-sm font-bold"></div>
+          <div id="detailSesiTerakhir" class="text-xs theme-muted"></div>
+        </div>
+        <button onclick="mulaiUjian()" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold hover:opacity-90 transition shrink-0">
+          ↻ Latihan Lagi
+        </button>
+      </div>
+
       <!-- Two Columns Setup -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left Column: Langkah Pertama -->
@@ -182,9 +194,15 @@
             <input type="text" id="inputNama" placeholder="Masukkan nama lengkap Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600" />
           </div>
 
-          <div>
-            <label class="block text-xs font-bold mb-1.5">Target Instansi / Formasi</label>
-            <input type="text" id="inputInstansi" placeholder="Contoh: Dosen / Guru / Analis Kebijakan" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Target Instansi / Formasi</label>
+              <input type="text" id="inputInstansi" placeholder="Contoh: Dosen / Guru" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Target Skor Sesi Ini</label>
+              <input type="number" id="inputTargetSkor" value="420" min="50" max="550" step="5" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-600" />
+            </div>
           </div>
 
           <!-- Pilihan Paket Bank Soal -->
@@ -339,12 +357,10 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <!-- Mode Layar Penuh (Fullscreen) -->
           <button onclick="toggleFullscreen()" class="theme-subtle px-3 py-2 rounded-xl border border-stone-300/60 text-xs font-bold hover:opacity-80 transition" title="Mode Fokus Layar Penuh">
             ⛶ Layar Penuh
           </button>
 
-          <!-- Pengatur Ukuran Font -->
           <div class="flex items-center theme-subtle rounded-xl p-1 border border-stone-300/60 text-xs font-bold">
             <button onclick="ubahFont(-1)" class="px-2.5 py-1 hover:opacity-75" title="Perkecil Teks">A-</button>
             <button onclick="ubahFont(1)" class="px-2.5 py-1 hover:opacity-75" title="Perbesar Teks">A+</button>
@@ -423,6 +439,7 @@
             <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">LAPORAN HASIL SIMULASI CAT</span>
             <h2 id="resNama" class="text-2xl font-extrabold mt-1">Nama Peserta</h2>
             <p id="resMeta" class="text-xs theme-muted mt-0.5">Instansi • Paket Soal</p>
+            <p id="resTargetInfo" class="text-xs font-semibold text-purple-700 dark:text-purple-300 mt-1"></p>
           </div>
           <div id="resBadgeStatus" class="px-5 py-2.5 rounded-2xl font-extrabold text-sm"></div>
         </div>
@@ -470,7 +487,6 @@
           </button>
         </div>
 
-        <!-- Canvas Tersembunyi untuk Render Kartu Skor PNG -->
         <canvas id="kartuSkorCanvas" width="900" height="500" class="hidden"></canvas>
 
         <!-- Kotak Apresiasi Sukarela -->
@@ -539,6 +555,25 @@
     let deferredPrompt = null;
     let audioAktif = true;
     let hasilTerakhir = {};
+
+    // Muat Ringkasan Sesi Terakhir dari localStorage
+    function muatSesiTerakhir() {
+      try {
+        const raw = localStorage.getItem('cat_last_session');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.nama) document.getElementById('inputNama').value = data.nama;
+        if (data.instansi && data.instansi !== 'Umum') document.getElementById('inputInstansi').value = data.instansi;
+        if (data.targetSkor) document.getElementById('inputTargetSkor').value = data.targetSkor;
+
+        document.getElementById('infoSesiTerakhir').textContent =
+          `${data.nama || 'Peserta'} — Total Skor ${data.total} (${data.paket})`;
+        document.getElementById('detailSesiTerakhir').textContent =
+          `TWK: ${data.twk} • TIU: ${data.tiu} • TKP: ${data.tkp} • Target: ${data.targetSkor || '-'}`;
+        document.getElementById('cardSesiTerakhir').classList.remove('hidden');
+      } catch (e) {}
+    }
+    muatSesiTerakhir();
 
     // Web Audio API
     let audioCtx = null;
@@ -926,6 +961,7 @@
       const totalSkor = skorTWK + skorTIU + skorTKP;
       const nama = document.getElementById('inputNama').value.trim();
       const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
+      const targetSkor = parseInt(document.getElementById('inputTargetSkor').value, 10) || 420;
       const pilihSeri = document.getElementById('seriPaket').value;
 
       const lulusPG = configPaket.jenis === 'full'
@@ -940,14 +976,27 @@
         tiu: skorTIU,
         tkp: skorTKP,
         total: totalSkor,
+        targetSkor,
         lulus: lulusPG
       };
+
+      // Simpan ringkasan sesi terakhir ke localStorage
+      try {
+        localStorage.setItem('cat_last_session', JSON.stringify(hasilTerakhir));
+        muatSesiTerakhir();
+      } catch (e) {}
 
       bunyiNada(784, 0.15);
       setTimeout(() => bunyiNada(1046, 0.25), 140);
 
       document.getElementById('resNama').textContent = nama;
       document.getElementById('resMeta').textContent = `${instansi} • Paket 0${pilihSeri} (${configPaket.label})`;
+
+      const selisihTarget = totalSkor - targetSkor;
+      document.getElementById('resTargetInfo').textContent = selisihTarget >= 0
+        ? `Target Sesi: ${targetSkor} • Tercapai (+${selisihTarget} poin dari target)`
+        : `Target Sesi: ${targetSkor} • Kurang ${Math.abs(selisihTarget)} poin dari target`;
+
       document.getElementById('resTWK').textContent = skorTWK;
       document.getElementById('resTIU').textContent = skorTIU;
       document.getElementById('resTKP').textContent = skorTKP;
