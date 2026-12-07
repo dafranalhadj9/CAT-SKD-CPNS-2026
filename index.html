@@ -11,22 +11,74 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #faf8f5; color: #1e1b2e; }
+    :root {
+      --bg-page: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #f5f3ef;
+      --text-main: #1e1b2e;
+      --text-muted: #64748b;
+      --border-card: #f3e8ff;
+      --brand-primary: #3b0764;
+      --brand-accent: #ea580c;
+      --banner-grad: linear-gradient(125deg, #24073d 0%, #4c1d95 55%, #7c2d12 100%);
+    }
+
+    body.theme-dark {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-card: #334155;
+      --brand-primary: #7c3aed;
+      --brand-accent: #f97316;
+      --banner-grad: linear-gradient(125deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%);
+    }
+
+    body.theme-bkn {
+      --bg-page: #e5e7eb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f4f6;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-card: #d1d5db;
+      --brand-primary: #1d4ed8;
+      --brand-accent: #0369a1;
+      --banner-grad: linear-gradient(125deg, #1e3a8a 0%, #1d4ed8 65%, #0284c7 100%);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
     h1, h2, h3, h4, .font-heading { font-family: 'Space Grotesk', sans-serif; }
     .no-copy { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
     .custom-scroll::-webkit-scrollbar { width: 5px; }
     .custom-scroll::-webkit-scrollbar-track { background: #f3efe9; border-radius: 8px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 8px; }
-    .plum-banner {
-      background: linear-gradient(125deg, #24073d 0%, #4c1d95 55%, #7c2d12 100%);
+
+    .plum-banner { background: var(--banner-grad); }
+    .themed-card { background-color: var(--bg-card); border-color: var(--border-card); }
+    .themed-subtle { background-color: var(--bg-subtle); }
+    .themed-muted { color: var(--text-muted); }
+
+    body.theme-dark input[type="text"] {
+      background-color: #0f172a;
+      border-color: #334155;
+      color: #f8fafc;
     }
+
     .paper-pattern {
       background-image: radial-gradient(rgba(88, 28, 135, 0.05) 1px, transparent 1px);
       background-size: 24px 24px;
     }
+
     @media print {
       .no-print { display: none !important; }
-      body { background: white !important; }
+      body { background: white !important; color: black !important; }
       #screen-result { display: block !important; }
     }
   </style>
@@ -34,7 +86,7 @@
 <body class="min-h-screen flex flex-col" oncontextmenu="return false;">
 
   <!-- TOP NAVIGATION BAR -->
-  <nav class="no-print bg-white/90 backdrop-blur-md border-b border-purple-100 sticky top-0 z-30">
+  <nav class="no-print themed-card backdrop-blur-md border-b sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl plum-banner text-amber-300 flex items-center justify-center font-heading font-bold text-sm shadow-sm">
@@ -42,32 +94,44 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-heading font-bold text-base md:text-lg text-purple-950 tracking-tight">CAT SKD CPNS 2026</span>
+            <span class="font-heading font-bold text-base md:text-lg tracking-tight">CAT SKD CPNS 2026</span>
             <span class="hidden sm:inline-block bg-orange-100 text-orange-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
               KepmenPANRB No. 674/2026
             </span>
           </div>
-          <p class="text-[11px] text-slate-500">
-            Kisi-Kisi UUD 1945 • Karya <strong class="text-purple-900 owner-name">Dafran Alhadj</strong>
+          <p class="text-[11px] themed-muted">
+            Kisi-Kisi UUD 1945 • Karya <strong class="owner-name">Dafran Alhadj</strong>
           </p>
         </div>
       </div>
 
-      <!-- Tombol Unduh di Beranda -->
-      <div id="nav-home-tools" class="flex items-center gap-2.5">
-        <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-purple-900 bg-purple-50 border border-purple-200/80 px-3 py-1.5 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-          <span id="badge-total-soal">110</span> Butir Terverifikasi
-        </span>
-        <button onclick="downloadOfflineHTML()" class="bg-purple-950 hover:bg-purple-900 text-amber-300 text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
-          <span>⬇</span> Unduh Versi Offline
+      <!-- PENGUBAH TEMA LAYAR (3 MODE) -->
+      <div class="flex items-center gap-1.5 themed-subtle p-1 rounded-xl border border-slate-300/60 text-[11px] font-bold">
+        <button onclick="setTheme('plum')" id="theme-btn-plum" class="px-2.5 py-1 rounded-lg bg-purple-950 text-amber-300 transition" title="Tema Royal Plum">
+          Plum
+        </button>
+        <button onclick="setTheme('bkn')" id="theme-btn-bkn" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-blue-700 transition" title="Tampilan Standar Layar CAT BKN">
+          CAT BKN
+        </button>
+        <button onclick="setTheme('dark')" id="theme-btn-dark" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-purple-400 transition" title="Mode Gelap Malam">
+          🌙 Gelap
+        </button>
+      </div>
+
+      <!-- Tombol Unduh & Bagikan di Beranda -->
+      <div id="nav-home-tools" class="flex items-center gap-2">
+        <button onclick="salinLinkPortal()" id="btn-share-link" class="bg-stone-100 hover:bg-stone-200 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5" title="Salin tautan untuk dibagikan ke WhatsApp">
+          <span>🔗</span> <span class="hidden sm:inline">Bagikan Link</span>
+        </button>
+        <button onclick="downloadOfflineHTML()" class="bg-purple-950 hover:bg-purple-900 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
+          <span>⬇</span> <span class="hidden sm:inline">Unduh</span> Offline
         </button>
       </div>
 
       <!-- Kontrol Saat Ujian Berlangsung -->
       <div id="nav-exam-tools" class="hidden flex items-center gap-2.5 sm:gap-3">
-        <span id="autosave-badge" class="hidden lg:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
-          ● Tersimpan Otomatis
+        <span id="autosave-badge" class="hidden xl:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+          ● Auto-Save
         </span>
 
         <div class="hidden sm:flex items-center gap-2 bg-purple-50 px-3 py-1.5 rounded-xl border border-purple-100">
@@ -75,7 +139,7 @@
           <span id="display-nama" class="text-xs font-bold text-purple-950">Peserta</span>
         </div>
 
-        <button onclick="toggleFullscreen()" class="hidden md:inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-purple-900 bg-stone-100 px-3 py-2 rounded-xl transition">
+        <button onclick="toggleFullscreen()" class="hidden md:inline-flex items-center gap-1 text-xs font-semibold text-slate-700 bg-stone-100 px-3 py-2 rounded-xl transition">
           ⛶ Layar Penuh
         </button>
 
@@ -94,8 +158,8 @@
   <!-- ==================== 1. HALAMAN BERANDA (SPLIT WORKSPACE) ==================== -->
   <main id="screen-start" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
 
-    <!-- BANNER PEMULIHAN SESI OTOMATIS (MUNCUL JIKA SEBELUMNYA TER-REFRESH) -->
-    <div id="resume-banner" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
+    <!-- BANNER PEMULIHAN SESI OTOMATIS -->
+    <div id="resume-banner" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm text-slate-900">
       <div class="space-y-1">
         <span class="inline-block bg-amber-400 text-purple-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase">Sesi Tersimpan Ditemukan</span>
         <h3 class="font-bold text-sm md:text-base text-purple-950" id="resume-title">Lanjutkan sesi terakhir Anda?</h3>
@@ -121,7 +185,7 @@
           Simulasi CAT SKD CPNS 2026 & Ruang Belajar Interaktif
         </h1>
         <p class="text-xs md:text-sm text-purple-100/90 leading-relaxed">
-          Sistem evaluasi mandiri berbasis Computer Assisted Test oleh <strong class="text-amber-300 owner-name">Dafran Alhadj</strong>. Dilengkapi visual figural vektor, penyimpanan otomatis, analitik waktu, dan pembahasan mendalam.
+          Sistem evaluasi mandiri berbasis Computer Assisted Test oleh <strong class="text-amber-300 owner-name">Dafran Alhadj</strong>. Mendukung 3 mode tema layar, penyimpanan otomatis, analitik kecepatan waktu, dan pembahasan mendalam.
         </p>
       </div>
 
@@ -148,27 +212,27 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- KOLOM KIRI (5 KOLOM): IDENTITAS PESERTA & MODE PENGERJAAN -->
-      <aside class="lg:col-span-5 bg-white rounded-3xl border border-purple-100 shadow-sm p-6 space-y-5">
-        <div class="border-b border-stone-100 pb-4">
+      <aside class="lg:col-span-5 themed-card rounded-3xl border shadow-sm p-6 space-y-5">
+        <div class="border-b border-slate-200/60 pb-4">
           <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">Langkah Pertama</span>
-          <h2 class="text-lg font-bold text-purple-950 mt-0.5">Data Peserta & Metode Latihan</h2>
+          <h2 class="text-lg font-bold mt-0.5">Data Peserta & Metode Latihan</h2>
         </div>
 
         <div class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Peserta *</label>
-            <input id="input-nama" type="text" placeholder="Masukkan nama lengkap Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:bg-white focus:ring-2 focus:ring-purple-700 focus:outline-none transition" />
+            <label class="block text-xs font-semibold mb-1">Nama Peserta *</label>
+            <input id="input-nama" type="text" placeholder="Masukkan nama lengkap Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:ring-2 focus:ring-purple-700 focus:outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Formasi / Instansi Tujuan</label>
-            <input id="input-instansi" type="text" placeholder="Contoh: Dosen / Guru / Analis Kebijakan" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:bg-white focus:ring-2 focus:ring-purple-700 focus:outline-none transition" />
+            <label class="block text-xs font-semibold mb-1">Formasi / Instansi Tujuan</label>
+            <input id="input-instansi" type="text" placeholder="Contoh: Dosen / Guru / Analis Kebijakan" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:ring-2 focus:ring-purple-700 focus:outline-none transition" />
           </div>
         </div>
 
         <div class="space-y-2.5 pt-1">
-          <label class="block text-xs font-semibold text-slate-700">Metode Pengerjaan</label>
+          <label class="block text-xs font-semibold">Metode Pengerjaan</label>
 
-          <div id="mode-CAT" onclick="pilihModePengerjaan('CAT')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-purple-800 bg-purple-50/70 transition flex items-start gap-3">
+          <div id="mode-CAT" onclick="pilihModePengerjaan('CAT')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-purple-800 bg-purple-50/70 text-slate-900 transition flex items-start gap-3">
             <input type="radio" name="mode_kerja" value="CAT" checked class="mt-1 accent-purple-900" />
             <div>
               <div class="flex items-center gap-2">
@@ -179,7 +243,7 @@
             </div>
           </div>
 
-          <div id="mode-BELAJAR" onclick="pilihModePengerjaan('BELAJAR')" class="cursor-pointer p-3.5 rounded-2xl border border-stone-200 hover:border-orange-400 bg-white transition flex items-start gap-3">
+          <div id="mode-BELAJAR" onclick="pilihModePengerjaan('BELAJAR')" class="cursor-pointer p-3.5 rounded-2xl border border-stone-200 hover:border-orange-400 bg-white text-slate-900 transition flex items-start gap-3">
             <input type="radio" name="mode_kerja" value="BELAJAR" class="mt-1 accent-purple-900" />
             <div>
               <div class="flex items-center gap-2">
@@ -191,17 +255,15 @@
           </div>
         </div>
 
-        <!-- Opsi Pengacakan Soal -->
-        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50 border border-stone-200/80 cursor-pointer text-xs text-slate-700">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl themed-subtle border border-slate-200/70 cursor-pointer text-xs">
           <input id="toggle-shuffle" type="checkbox" class="accent-purple-900 w-4 h-4 rounded" />
           <span><strong>Acak urutan butir soal</strong> di dalam tiap subtes (anti-hafal nomor)</span>
         </label>
 
-        <!-- Ringkasan Paket Terpilih & Tombol Mulai -->
-        <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200/80 space-y-3">
+        <div class="themed-subtle rounded-2xl p-4 border border-slate-200/70 space-y-3">
           <div class="flex justify-between items-center text-xs">
-            <span class="text-slate-500">Paket Terpilih:</span>
-            <span id="summary-paket-label" class="font-bold text-purple-950">Standar BKN (110 Soal • 100 Menit)</span>
+            <span class="themed-muted">Paket Terpilih:</span>
+            <span id="summary-paket-label" class="font-bold">Standar BKN (110 Soal • 100 Menit)</span>
           </div>
           <button onclick="mulaiUjian()" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-heading font-bold py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm md:text-base">
             <span>Mulai Sesi Sekarang</span>
@@ -212,11 +274,11 @@
 
       <!-- KOLOM KANAN (7 KOLOM): KATALOG PAKET & DRILL SUBTES -->
       <section class="lg:col-span-7 space-y-5">
-        <div class="bg-white rounded-3xl border border-purple-100 shadow-sm p-6 space-y-5">
-          <div class="flex flex-wrap justify-between items-center gap-3 border-b border-stone-100 pb-4">
+        <div class="themed-card rounded-3xl border shadow-sm p-6 space-y-5">
+          <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200/60 pb-4">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">Langkah Kedua</span>
-              <h2 class="text-lg font-bold text-purple-950 mt-0.5">Pilih Paket Soal atau Latihan Subtes</h2>
+              <h2 class="text-lg font-bold mt-0.5">Pilih Paket Soal atau Latihan Subtes</h2>
             </div>
 
             <div class="flex bg-stone-100 p-1 rounded-xl text-xs font-bold">
@@ -230,8 +292,8 @@
           </div>
 
           <!-- ISI TAB 1: PAKET GABUNGAN -->
-          <div id="katalog-paket" class="space-y-3">
-            <div id="paket-STANDAR" onclick="pilihPaket('STANDAR', 'Standar BKN (110 Soal • 100 Menit)')" class="cursor-pointer p-4 rounded-2xl border-2 border-purple-800 bg-purple-50/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="katalog-paket" class="space-y-3 text-slate-900">
+            <div id="paket-STANDAR" onclick="pilihPaket('STANDAR', 'Standar BKN (110 Soal • 100 Menit)')" class="cursor-pointer p-4 rounded-2xl border-2 border-purple-800 bg-purple-50/70 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-purple-800"></span>
@@ -276,7 +338,7 @@
           </div>
 
           <!-- ISI TAB 2: DRILL PER SUBTES -->
-          <div id="katalog-subtes" class="hidden space-y-3">
+          <div id="katalog-subtes" class="hidden space-y-3 text-slate-900">
             <div id="paket-TWK" onclick="pilihPaket('TWK', 'Drill Subtes TWK (30 Soal • 30 Menit)')" class="cursor-pointer p-4 rounded-2xl border border-stone-200 hover:border-purple-500 bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
@@ -320,23 +382,23 @@
             </div>
           </div>
 
-          <p class="text-[11px] text-slate-400 pt-1">
+          <p class="text-[11px] themed-muted pt-1">
             * Pintasan Keyboard saat ujian di laptop: Tekan <strong>A–E</strong> untuk menjawab, <strong>← / →</strong> untuk pindah soal, <strong>R</strong> untuk menandai ragu.
           </p>
         </div>
 
         <!-- RIWAYAT SKOR RINGKAS -->
-        <div id="history-section" class="hidden bg-white rounded-3xl border border-purple-100 shadow-sm p-6">
+        <div id="history-section" class="hidden themed-card rounded-3xl border shadow-sm p-6">
           <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-            <h3 class="font-bold text-sm text-purple-950">Riwayat Latihan Terakhir</h3>
+            <h3 class="font-bold text-sm">Riwayat Latihan Terakhir</h3>
             <div class="flex items-center gap-3">
-              <button onclick="exportRiwayatCSV()" class="text-[11px] font-bold text-emerald-700 hover:underline">⬇ Unduh Rekap CSV</button>
-              <button onclick="hapusRiwayat()" class="text-[11px] font-semibold text-rose-600 hover:underline">Hapus</button>
+              <button onclick="exportRiwayatCSV()" class="text-[11px] font-bold text-emerald-600 hover:underline">⬇ Unduh Rekap CSV</button>
+              <button onclick="hapusRiwayat()" class="text-[11px] font-semibold text-rose-500 hover:underline">Hapus</button>
             </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-stone-100 text-slate-600">
+              <thead class="bg-stone-100 text-slate-700">
                 <tr>
                   <th class="p-2.5 rounded-l-lg">Tanggal</th>
                   <th class="p-2.5">Peserta</th>
@@ -346,7 +408,7 @@
                   <th class="p-2.5 rounded-r-lg">Status</th>
                 </tr>
               </thead>
-              <tbody id="history-body" class="divide-y divide-stone-100"></tbody>
+              <tbody id="history-body" class="divide-y divide-slate-200/50"></tbody>
             </table>
           </div>
         </div>
@@ -356,13 +418,13 @@
 
   <!-- ==================== 2. HALAMAN UJIAN CAT ==================== -->
   <main id="screen-exam" class="hidden no-copy flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <div class="lg:col-span-8 xl:col-span-9 bg-white paper-pattern rounded-3xl shadow-sm border border-purple-100 p-5 md:p-8 flex flex-col justify-between relative overflow-hidden">
-      <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.035] rotate-[-16deg]">
-        <p id="watermark-text" class="text-3xl md:text-5xl font-black text-purple-950 whitespace-nowrap"></p>
+    <div class="lg:col-span-8 xl:col-span-9 themed-card paper-pattern rounded-3xl shadow-sm border p-5 md:p-8 flex flex-col justify-between relative overflow-hidden">
+      <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.04] rotate-[-16deg]">
+        <p id="watermark-text" class="text-3xl md:text-5xl font-black whitespace-nowrap"></p>
       </div>
 
       <div class="relative z-10">
-        <div class="flex flex-wrap justify-between items-center border-b border-stone-200 pb-4 mb-6 gap-3">
+        <div class="flex flex-wrap justify-between items-center border-b border-slate-200/70 pb-4 mb-6 gap-3">
           <div class="flex items-center gap-2.5">
             <span class="bg-purple-950 text-amber-300 font-heading font-bold px-3.5 py-1.5 rounded-xl text-sm">
               Butir <span id="no-soal">1</span> dari <span id="total-soal-aktif">110</span>
@@ -375,16 +437,16 @@
             </span>
           </div>
 
-          <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200">
+          <div class="flex items-center gap-1 bg-stone-100 text-slate-800 p-1 rounded-xl border border-stone-200">
             <button onclick="ubahFont(-1)" class="w-7 h-7 rounded-lg bg-white hover:bg-purple-50 font-bold text-xs shadow-sm">A-</button>
             <button onclick="ubahFont(1)" class="w-7 h-7 rounded-lg bg-white hover:bg-purple-50 font-bold text-xs shadow-sm">A+</button>
           </div>
         </div>
 
-        <div id="teks-soal" class="text-slate-800 text-base leading-relaxed mb-6 whitespace-pre-line font-medium"></div>
+        <div id="teks-soal" class="text-base leading-relaxed mb-6 whitespace-pre-line font-medium"></div>
         <div id="opsi-container" class="space-y-3"></div>
 
-        <div id="instant-feedback-box" class="hidden mt-6 p-5 rounded-2xl bg-purple-50 border-2 border-purple-300 text-xs md:text-sm space-y-2">
+        <div id="instant-feedback-box" class="hidden mt-6 p-5 rounded-2xl bg-purple-50 text-slate-900 border-2 border-purple-300 text-xs md:text-sm space-y-2">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <span class="font-heading font-bold text-purple-950">💡 Rasionalisasi & Kunci Jawaban</span>
             <span id="instant-score-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-900 text-amber-300">+5 Poin</span>
@@ -394,7 +456,7 @@
         </div>
       </div>
 
-      <div class="relative z-10 border-t border-stone-200 pt-5 mt-8 flex flex-wrap justify-between items-center gap-3">
+      <div class="relative z-10 border-t border-slate-200/70 pt-5 mt-8 flex flex-wrap justify-between items-center gap-3">
         <button id="btn-prev" onclick="pindahSoal(currentIndex - 1)" class="px-4 py-2.5 bg-stone-200 hover:bg-stone-300 text-slate-800 font-bold rounded-xl text-xs md:text-sm transition disabled:opacity-40">
           ← Sebelumnya
         </button>
@@ -408,10 +470,10 @@
     </div>
 
     <!-- PANEL NAVIGASI SAMPING -->
-    <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-3xl shadow-sm border border-purple-100 p-5 flex flex-col justify-between">
+    <aside class="lg:col-span-4 xl:col-span-3 themed-card rounded-3xl shadow-sm border p-5 flex flex-col justify-between">
       <div>
         <div class="flex justify-between items-center mb-2">
-          <h3 class="font-heading font-bold text-purple-950 text-sm">Peta Nomor Soal</h3>
+          <h3 class="font-heading font-bold text-sm">Peta Nomor Soal</h3>
           <span id="progress-percent" class="text-xs font-bold text-orange-600">0%</span>
         </div>
 
@@ -419,70 +481,73 @@
           <div id="progress-bar" class="bg-purple-800 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <div class="grid grid-cols-3 gap-1 text-[10px] font-semibold text-slate-600 mb-4 bg-stone-50 p-2 rounded-xl">
+        <div class="grid grid-cols-3 gap-1 text-[10px] font-semibold text-slate-600 mb-4 bg-stone-100 p-2 rounded-xl">
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-purple-800 inline-block"></span> Terisi</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Ragu</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-stone-200 inline-block"></span> Kosong</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-stone-300 inline-block"></span> Kosong</span>
         </div>
 
         <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto custom-scroll pr-1"></div>
       </div>
 
-      <div class="mt-4 pt-3 border-t border-stone-100 space-y-2">
-        <div class="text-xs text-slate-600 flex justify-between font-semibold">
-          <span>Terisi: <strong id="count-answered" class="text-purple-900">0</strong></span>
+      <div class="mt-4 pt-3 border-t border-slate-200/60 space-y-2">
+        <div class="text-xs flex justify-between font-semibold">
+          <span>Terisi: <strong id="count-answered" class="text-purple-600">0</strong></span>
           <span>Kosong: <strong id="count-empty" class="text-orange-600">0</strong></span>
         </div>
-        <p class="text-[10px] text-slate-400 text-center">Pintasan: Tombol A–E, Panah ←/→, R</p>
+        <p class="text-[10px] themed-muted text-center">Pintasan: Tombol A–E, Panah ←/→, R</p>
       </div>
     </aside>
   </main>
 
   <!-- ==================== 3. HALAMAN HASIL & PEMBAHASAN ==================== -->
   <main id="screen-result" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
-    <div class="bg-white rounded-3xl shadow-md p-6 md:p-8 border border-purple-100">
-      <div class="flex flex-wrap justify-between items-start gap-4 border-b border-stone-200 pb-5 mb-6">
+    <div class="themed-card rounded-3xl shadow-md p-6 md:p-8 border">
+      <div class="flex flex-wrap justify-between items-start gap-4 border-b border-slate-200/70 pb-5 mb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Laporan Evaluasi CAT SKD CPNS 2026</span>
-          <h2 class="text-2xl md:text-3xl font-bold text-purple-950 mt-1" id="res-nama">-</h2>
-          <p class="text-xs text-slate-500 mt-0.5" id="res-meta">-</p>
+          <h2 class="text-2xl md:text-3xl font-bold mt-1" id="res-nama">-</h2>
+          <p class="text-xs themed-muted mt-0.5" id="res-meta">-</p>
         </div>
         <div id="status-kelulusan" class="px-5 py-2.5 rounded-2xl font-bold text-sm shadow-sm"></div>
       </div>
 
-      <!-- KARTU SKOR UTAMA -->
+      <!-- KARTU SKOR UTAMA + RINCIAN BENAR/SALAH -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-center">
+        <div class="bg-stone-50 text-slate-900 p-4 rounded-2xl border border-stone-200 text-center">
           <p class="text-xs font-bold text-slate-500" id="label-pg-twk">SKOR TWK (PG: 65)</p>
           <p id="skor-twk" class="text-3xl font-heading font-bold text-purple-950 my-1">0</p>
           <p id="ket-twk" class="text-xs font-bold"></p>
-          <p id="time-twk" class="text-[10px] text-slate-400 mt-1">Waktu: 0 mnt</p>
+          <p id="detail-twk" class="text-[10px] text-slate-500 mt-1">B: 0 • S: 0 • K: 0</p>
+          <p id="time-twk" class="text-[10px] text-slate-400">Waktu: 0 mnt</p>
         </div>
-        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-center">
+        <div class="bg-stone-50 text-slate-900 p-4 rounded-2xl border border-stone-200 text-center">
           <p class="text-xs font-bold text-slate-500" id="label-pg-tiu">SKOR TIU (PG: 80)</p>
           <p id="skor-tiu" class="text-3xl font-heading font-bold text-purple-950 my-1">0</p>
           <p id="ket-tiu" class="text-xs font-bold"></p>
-          <p id="time-tiu" class="text-[10px] text-slate-400 mt-1">Waktu: 0 mnt</p>
+          <p id="detail-tiu" class="text-[10px] text-slate-500 mt-1">B: 0 • S: 0 • K: 0</p>
+          <p id="time-tiu" class="text-[10px] text-slate-400">Waktu: 0 mnt</p>
         </div>
-        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-center">
+        <div class="bg-stone-50 text-slate-900 p-4 rounded-2xl border border-stone-200 text-center">
           <p class="text-xs font-bold text-slate-500" id="label-pg-tkp">SKOR TKP (PG: 166)</p>
           <p id="skor-tkp" class="text-3xl font-heading font-bold text-purple-950 my-1">0</p>
           <p id="ket-tkp" class="text-xs font-bold"></p>
-          <p id="time-tkp" class="text-[10px] text-slate-400 mt-1">Waktu: 0 mnt</p>
+          <p id="detail-tkp" class="text-[10px] text-slate-500 mt-1">Poin 5: 0 • Terisi: 0</p>
+          <p id="time-tkp" class="text-[10px] text-slate-400">Waktu: 0 mnt</p>
         </div>
-        <div class="plum-banner text-white p-4 rounded-2xl shadow text-center">
+        <div class="plum-banner text-white p-4 rounded-2xl shadow text-center flex flex-col justify-center">
           <p class="text-xs font-bold text-amber-300">TOTAL SKOR</p>
           <p id="skor-total" class="text-3xl font-heading font-bold my-1">0</p>
           <p class="text-xs text-purple-200" id="label-maks-skor">Maksimal: 550</p>
-          <p id="time-total" class="text-[10px] text-amber-200/80 mt-1">Total Durasi: 0 mnt</p>
+          <p id="time-total" class="text-[10px] text-amber-200/80 mt-1">Durasi: 0 mnt</p>
         </div>
       </div>
 
       <!-- GRAFIK VISUAL PERBANDINGAN CAPAIAN VS AMBANG BATAS -->
-      <div class="bg-stone-50 rounded-2xl p-4 md:p-5 border border-stone-200/80 mb-6 space-y-3">
+      <div class="bg-stone-50 text-slate-900 rounded-2xl p-4 md:p-5 border border-stone-200/80 mb-6 space-y-3">
         <div class="flex justify-between items-center">
           <span class="text-xs font-bold text-purple-950 uppercase tracking-wider">Grafik Capaian vs Ambang Batas (PG)</span>
-          <span class="text-[11px] text-slate-500">Garis vertikal = Batas Minimal Lulus</span>
+          <span class="text-[11px] text-slate-500">Garis oranye = Batas Minimal Lulus</span>
         </div>
         <div class="space-y-2.5 text-xs">
           <div>
@@ -521,15 +586,15 @@
             📊 Unduh Excel / CSV
           </button>
         </div>
-        <p class="text-[11px] text-slate-400">UUD 1945 & KepmenPANRB No. 674/2026 • <strong class="owner-name text-purple-950">Dafran Alhadj</strong></p>
+        <p class="text-[11px] themed-muted">UUD 1945 & KepmenPANRB No. 674/2026 • <strong class="owner-name">Dafran Alhadj</strong></p>
       </div>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-sm p-6 md:p-8 border border-purple-100">
+    <div class="themed-card rounded-3xl shadow-sm p-6 md:p-8 border">
       <div class="no-print flex flex-wrap justify-between items-center gap-3 mb-6">
         <div>
-          <h3 class="text-lg font-bold text-purple-950">Kunci Jawaban & Pembahasan Lengkap</h3>
-          <p class="text-xs text-slate-500">Pilih filter di bawah untuk meninjau butir soal tertentu.</p>
+          <h3 class="text-lg font-bold">Kunci Jawaban & Pembahasan Lengkap</h3>
+          <p class="text-xs themed-muted">Pilih filter di bawah untuk meninjau butir soal tertentu.</p>
         </div>
 
         <div class="flex flex-wrap gap-1.5 bg-stone-100 p-1.5 rounded-xl">
@@ -541,14 +606,14 @@
         </div>
       </div>
 
-      <div id="pembahasan-list" class="space-y-5"></div>
+      <div id="pembahasan-list" class="space-y-5 text-slate-900"></div>
     </div>
   </main>
 
   <!-- FOOTER HAK CIPTA -->
-  <footer class="no-print bg-purple-950 text-purple-200/80 py-5 text-center text-xs mt-auto border-t border-purple-900">
+  <footer class="no-print plum-banner text-purple-200/80 py-5 text-center text-xs mt-auto">
     <p class="font-semibold text-white">© 2026 <span class="owner-name text-amber-300">Dafran Alhadj</span> • Hak Cipta Dilindungi Undang-Undang</p>
-    <p class="text-[11px] text-purple-300/70 mt-1">Kisi-Kisi UUD NRI 1945 & KepmenPANRB No. 674/2026 • Seluruh hak cipta aplikasi & bank soal dilindungi.</p>
+    <p class="text-[11px] text-purple-200/70 mt-1">Kisi-Kisi UUD NRI 1945 & KepmenPANRB No. 674/2026 • Seluruh hak cipta aplikasi & bank soal dilindungi.</p>
   </footer>
 
   <!-- MEMANGGIL 3 FILE BANK SOAL -->
@@ -559,6 +624,7 @@
   <script>
     const NAMA_PEMILIK_HAK_CIPTA = "Dafran Alhadj";
     const STORAGE_ACTIVE_SESSION = "cat_skd_active_session_2026";
+    const STORAGE_THEME = "cat_skd_theme_2026";
 
     const LIST_TWK = typeof SOAL_TWK !== 'undefined' ? SOAL_TWK : [];
     const LIST_TIU = typeof SOAL_TIU !== 'undefined' ? SOAL_TIU : [];
@@ -577,7 +643,6 @@
     let timerInterval = null;
     let fontSizeLevel = 16;
 
-    // PINTASAN KEYBOARD (A-E, PANAH KIRI/KANAN, R UNTUK RAGU)
     document.addEventListener('keydown', function(e) {
       if ((e.ctrlKey && ['c', 'u', 's'].includes(e.key.toLowerCase())) || e.key === 'F12') {
         e.preventDefault();
@@ -603,10 +668,41 @@
       document.getElementById('stat-twk').innerText = LIST_TWK.length;
       document.getElementById('stat-tiu').innerText = LIST_TIU.length;
       document.getElementById('stat-tkp').innerText = LIST_TKP.length;
-      document.getElementById('badge-total-soal').innerText = BANK_SOAL.length;
+
+      const savedTheme = localStorage.getItem(STORAGE_THEME) || 'plum';
+      setTheme(savedTheme);
+
       cekSesiTersimpan();
       renderRiwayat();
     };
+
+    function setTheme(theme) {
+      document.body.classList.remove('theme-dark', 'theme-bkn');
+      if (theme === 'dark') document.body.classList.add('theme-dark');
+      else if (theme === 'bkn') document.body.classList.add('theme-bkn');
+
+      localStorage.setItem(STORAGE_THEME, theme);
+
+      ['plum', 'bkn', 'dark'].forEach(t => {
+        const btn = document.getElementById(`theme-btn-${t}`);
+        if (!btn) return;
+        btn.className = t === theme
+          ? 'px-2.5 py-1 rounded-lg bg-purple-950 text-amber-300 shadow-sm transition'
+          : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-purple-900 transition';
+      });
+    }
+
+    function salinLinkPortal() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = document.getElementById('btn-share-link');
+        const oldHTML = btn.innerHTML;
+        btn.innerHTML = '<span>✓</span> <span>Link Tersalin!</span>';
+        setTimeout(() => btn.innerHTML = oldHTML, 2200);
+      }).catch(() => {
+        alert("Salin link berikut untuk dibagikan:\n" + url);
+      });
+    }
 
     function cekSesiTersimpan() {
       try {
@@ -724,8 +820,8 @@
         const radio = el.querySelector('input[type="radio"]');
         if (radio) radio.checked = (m === mode);
         el.className = m === mode
-          ? 'cursor-pointer p-3.5 rounded-2xl border-2 border-purple-800 bg-purple-50/70 transition flex items-start gap-3'
-          : 'cursor-pointer p-3.5 rounded-2xl border border-stone-200 hover:border-orange-400 bg-white transition flex items-start gap-3';
+          ? 'cursor-pointer p-3.5 rounded-2xl border-2 border-purple-800 bg-purple-50/70 text-slate-900 transition flex items-start gap-3'
+          : 'cursor-pointer p-3.5 rounded-2xl border border-stone-200 hover:border-orange-400 bg-white text-slate-900 transition flex items-start gap-3';
       });
     }
 
@@ -866,7 +962,7 @@
 
         let borderStyle = isSelected
           ? 'bg-purple-50 border-purple-800 ring-1 ring-purple-800 font-semibold text-purple-950 shadow-sm'
-          : 'bg-white border-stone-200 hover:bg-stone-50 hover:border-purple-300 text-slate-700';
+          : 'bg-white border-stone-200 hover:bg-stone-50 hover:border-purple-300 text-slate-800';
 
         if (showInstantColor) {
           if (huruf === kunciTerbaik) borderStyle = 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-500/40 font-semibold text-emerald-950';
@@ -965,7 +1061,7 @@
     function formatDurasi(detik) {
       const m = Math.floor(detik / 60);
       const s = detik % 60;
-      return `${m} mnt ${s} dtk`;
+      return `${m}m ${s}d`;
     }
 
     function selesaiUjian() {
@@ -979,6 +1075,10 @@
 
       let twk = 0, tiu = 0, tkp = 0;
       let maxTwk = 0, maxTiu = 0, maxTkp = 0;
+      let statTwk = { b: 0, s: 0, k: 0 };
+      let statTiu = { b: 0, s: 0, k: 0 };
+      let statTkp = { max5: 0, terisi: 0 };
+
       const pembahasanList = document.getElementById('pembahasan-list');
       pembahasanList.innerHTML = '';
 
@@ -986,15 +1086,23 @@
         const jwb = userAnswers[idx];
         const poin = jwb ? (item.bobot[jwb] || 0) : 0;
 
-        if (item.kategori === 'TWK') { twk += poin; maxTwk += 5; }
-        else if (item.kategori === 'TIU') { tiu += poin; maxTiu += 5; }
-        else if (item.kategori === 'TKP') { tkp += poin; maxTkp += 5; }
+        if (item.kategori === 'TWK') {
+          twk += poin; maxTwk += 5;
+          if (!jwb) statTwk.k++; else if (poin === 5) statTwk.b++; else statTwk.s++;
+        } else if (item.kategori === 'TIU') {
+          tiu += poin; maxTiu += 5;
+          if (!jwb) statTiu.k++; else if (poin === 5) statTiu.b++; else statTiu.s++;
+        } else if (item.kategori === 'TKP') {
+          tkp += poin; maxTkp += 5;
+          if (jwb) statTkp.terisi++;
+          if (poin === 5) statTkp.max5++;
+        }
 
         const kunciTerbaik = Object.keys(item.bobot).reduce((a, b) => item.bobot[a] > item.bobot[b] ? a : b);
         const rincianBobot = ['A', 'B', 'C', 'D', 'E'].filter(h => item.pilihan[h]).map(h => `${h}(${item.bobot[h]})`).join(' • ');
 
         const card = document.createElement('div');
-        card.className = 'pembahasan-card p-5 rounded-2xl border border-stone-200 bg-stone-50/70 space-y-3 text-sm';
+        card.className = 'pembahasan-card p-5 rounded-2xl border border-stone-200 bg-stone-50/90 space-y-3 text-sm';
         card.dataset.kategori = item.kategori;
         card.dataset.poin = poin;
 
@@ -1045,12 +1153,15 @@
       document.getElementById('skor-tkp').innerText = tkp;
       document.getElementById('skor-total').innerText = total;
 
+      document.getElementById('detail-twk').innerText = `Benar: ${statTwk.b} • Salah: ${statTwk.s} • Kosong: ${statTwk.k}`;
+      document.getElementById('detail-tiu').innerText = `Benar: ${statTiu.b} • Salah: ${statTiu.s} • Kosong: ${statTiu.k}`;
+      document.getElementById('detail-tkp').innerText = `Poin 5: ${statTkp.max5} • Terisi: ${statTkp.terisi}`;
+
       document.getElementById('time-twk').innerText = `Waktu: ${formatDurasi(timeSpentPerSubtest.TWK)}`;
       document.getElementById('time-tiu').innerText = `Waktu: ${formatDurasi(timeSpentPerSubtest.TIU)}`;
       document.getElementById('time-tkp').innerText = `Waktu: ${formatDurasi(timeSpentPerSubtest.TKP)}`;
-      document.getElementById('time-total').innerText = `Durasi: ${formatDurasi(totalDetikTerpakai)}`;
+      document.getElementById('time-total').innerText = `Total Durasi: ${formatDurasi(totalDetikTerpakai)}`;
 
-      // Update Grafik Bar Visual
       const setBar = (sub, val, max, pg) => {
         const pctVal = max > 0 ? Math.min(100, Math.round((val / max) * 100)) : 0;
         const pctPg = max > 0 ? Math.min(100, Math.round((pg / max) * 100)) : 0;
@@ -1171,13 +1282,13 @@
       if (list.length === 0) return;
       document.getElementById('history-section').classList.remove('hidden');
       document.getElementById('history-body').innerHTML = list.map(r => `
-        <tr class="hover:bg-stone-50">
-          <td class="p-2.5 text-slate-500">${r.tanggal}</td>
-          <td class="p-2.5 font-bold text-slate-800">${r.nama}</td>
+        <tr class="hover:bg-stone-50/60">
+          <td class="p-2.5 themed-muted">${r.tanggal}</td>
+          <td class="p-2.5 font-bold">${r.nama}</td>
           <td class="p-2.5"><span class="bg-purple-50 text-purple-900 px-2 py-0.5 rounded font-semibold">${r.paket}</span></td>
-          <td class="p-2.5 font-semibold text-slate-700">${r.rincian}</td>
-          <td class="p-2.5 font-bold text-purple-950">${r.total}</td>
-          <td class="p-2.5 font-bold ${r.status === 'Lulus' ? 'text-emerald-600' : 'text-rose-600'}">${r.status}</td>
+          <td class="p-2.5 font-semibold">${r.rincian}</td>
+          <td class="p-2.5 font-bold">${r.total}</td>
+          <td class="p-2.5 font-bold ${r.status === 'Lulus' ? 'text-emerald-600' : 'text-rose-500'}">${r.status}</td>
         </tr>
       `).join('');
     }
