@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAT SKD CPNS 2026 • Kisi-Kisi UUD 1945 & KepmenPANRB</title>
-  <meta name="description" content="Simulasi Computer Assisted Test (CAT) SKD CPNS 2026 berstandar UUD NRI 1945 & KepmenPANRB No. 674/2026 karya Dafran Alhadj. Dilengkapi 220 soal terverifikasi, timer resmi, analitik topik, dan pembahasan mendalam." />
-  <meta property="og:title" content="Simulasi CAT SKD CPNS 2026 — 220 Soal & Pembahasan" />
-  <meta property="og:description" content="Latihan interaktif TWK, TIU (termasuk Figural SVG), dan TKP berstandar resmi BKN karya Dafran Alhadj." />
+  <title>Simulasi CAT SKD CPNS 2026 • Kisi-Kisi UUD 1945 & KepmenPANRB</title>
+  <meta name="description" content="Perangkat latihan berbasis Computer Assisted Test (CAT) SKD CPNS 2026 oleh Dafran Alhadj mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
+  <meta property="og:title" content="Simulasi CAT SKD CPNS 2026 — Dafran Alhadj" />
+  <meta property="og:description" content="Latihan Computer Assisted Test (CAT) TWK, TIU, dan TKP mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#3b0764" />
   <link rel="manifest" href="manifest.json" />
@@ -134,15 +134,15 @@
     <section id="view-home" class="space-y-6">
       <!-- Hero Banner -->
       <div class="hero-banner rounded-3xl p-6 md:p-8 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="max-w-2xl space-y-3">
+        <div class="max-w-2xl space-y-2.5">
           <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">
             ✦ Standar UUD NRI 1945 & KepmenPANRB No. 674/2026
           </span>
-          <h2 class="text-2xl md:text-4xl font-extrabold leading-tight">
-            Simulasi CAT SKD CPNS 2026 & Ruang Belajar Interaktif
+          <h2 class="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight">
+            Simulasi CAT SKD CPNS 2026
           </h2>
           <p class="text-sm md:text-base text-white/90 leading-relaxed">
-            Sistem evaluasi mandiri berbasis Computer Assisted Test oleh <strong class="text-amber-300">Dafran Alhadj</strong>. Mendukung 220 soal terverifikasi (Seri 01 & Seri 02), 3 mode tema layar, analitik sub-materi, dan pembahasan mendalam.
+            Perangkat latihan berbasis Computer Assisted Test (CAT) yang disusun oleh <strong class="text-amber-300">Dafran Alhadj</strong> mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945.
           </p>
         </div>
 
@@ -184,12 +184,12 @@
             <input type="text" id="inputInstansi" placeholder="Contoh: Dosen / Guru / Analis Kebijakan" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600" />
           </div>
 
-          <!-- Dropdown Seri Bank Soal (Seri 01 & Seri 02) -->
+          <!-- Pilihan Paket Bank Soal -->
           <div>
-            <label class="block text-xs font-bold mb-1.5">Seri Bank Soal (Total 220 Butir)</label>
+            <label class="block text-xs font-bold mb-1.5">Pilih Paket Bank Soal</label>
             <select id="seriPaket" onchange="updateRingkasan()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-600">
-              <option value="1">Seri 01 — Paket Utama (110 Soal Terverifikasi)</option>
-              <option value="2">Seri 02 — Paket Lanjutan (110 Soal Baru)</option>
+              <option value="1">Paket 01 — Standar BKN</option>
+              <option value="2">Paket 02 — Standar BKN</option>
             </select>
           </div>
 
@@ -224,7 +224,7 @@
           <div class="pt-2 border-t border-stone-200/70 space-y-3">
             <div class="flex items-center justify-between text-xs">
               <span class="theme-muted">Paket Terpilih:</span>
-              <span id="labelRingkasan" class="font-extrabold">Seri 01 • Standar BKN (110 Soal • 100 Menit)</span>
+              <span id="labelRingkasan" class="font-extrabold">Paket 01 • Standar BKN (110 Soal • 100 Menit)</span>
             </div>
             <button onclick="mulaiUjian()" class="w-full py-3.5 rounded-2xl btn-cta font-extrabold text-sm shadow-md hover:opacity-95 transition">
               Mulai Sesi Sekarang →
@@ -414,7 +414,7 @@
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">LAPORAN HASIL SIMULASI CAT</span>
             <h2 id="resNama" class="text-2xl font-extrabold mt-1">Nama Peserta</h2>
-            <p id="resMeta" class="text-xs theme-muted mt-0.5">Instansi • Seri Paket • Waktu Selesai</p>
+            <p id="resMeta" class="text-xs theme-muted mt-0.5">Instansi • Paket Soal</p>
           </div>
           <div id="resBadgeStatus" class="px-5 py-2.5 rounded-2xl font-extrabold text-sm"></div>
         </div>
@@ -459,7 +459,7 @@
           </button>
         </div>
 
-        <!-- Kotak Apresiasi Sukarela (Non-intrusif di halaman hasil) -->
+        <!-- Kotak Apresiasi Sukarela -->
         <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 flex flex-wrap items-center justify-between gap-3">
           <div class="text-xs leading-relaxed">
             <strong class="block text-sm">☕ Merasa terbantu dengan simulasi & pembahasan gratis ini?</strong>
@@ -501,7 +501,7 @@
     </div>
   </footer>
 
-  <!-- MUAT BANK SOAL SERI 01 & SERI 02 (220 SOAL) -->
+  <!-- MUAT BANK SOAL -->
   <script src="twk.js"></script>
   <script src="tiu.js"></script>
   <script src="tkp.js"></script>
@@ -559,7 +559,7 @@
       if (navigator.share) {
         navigator.share({
           title: 'Simulasi CAT SKD CPNS 2026 — Dafran Alhadj',
-          text: 'Latihan gratis 220 soal CAT SKD CPNS 2026 (TWK, TIU, TKP) lengkap dengan timer & pembahasan:',
+          text: 'Perangkat latihan berbasis Computer Assisted Test (CAT) SKD CPNS 2026 mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945:',
           url: url
         });
       } else {
@@ -599,7 +599,7 @@
     function updateRingkasan() {
       const seri = document.getElementById('seriPaket').value;
       document.getElementById('labelRingkasan').textContent =
-        `Seri 0${seri} • ${configPaket.label} (${configPaket.jumlah} Soal • ${configPaket.menit} Menit)`;
+        `Paket 0${seri} • ${configPaket.label} (${configPaket.jumlah} Soal • ${configPaket.menit} Menit)`;
     }
 
     function acakArray(arr) {
@@ -644,7 +644,7 @@
       }
 
       if (daftarSoal.length === 0) {
-        alert("Bank soal belum termuat. Pastikan file .js berada di repository dan tekan Ctrl + F5.");
+        alert("Bank soal belum termuat. Pastikan file .js berada di repository dan tekan Ctrl + Shift + R.");
         return;
       }
 
@@ -654,7 +654,7 @@
       sisaDetik = configPaket.menit * 60;
 
       const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
-      document.getElementById('examUserInfo').textContent = `${nama} (${instansi}) • Seri 0${pilihSeri} — ${configPaket.label}`;
+      document.getElementById('examUserInfo').textContent = `${nama} (${instansi}) • Paket 0${pilihSeri} — ${configPaket.label}`;
       document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
 
       document.getElementById('view-home').classList.add('hidden');
@@ -859,7 +859,7 @@
         : (totalSkor >= Math.round(daftarSoal.length * 5 * 0.6));
 
       document.getElementById('resNama').textContent = nama;
-      document.getElementById('resMeta').textContent = `${instansi} • Seri 0${pilihSeri} (${configPaket.label})`;
+      document.getElementById('resMeta').textContent = `${instansi} • Paket 0${pilihSeri} (${configPaket.label})`;
       document.getElementById('resTWK').textContent = skorTWK;
       document.getElementById('resTIU').textContent = skorTIU;
       document.getElementById('resTKP').textContent = skorTKP;
@@ -906,7 +906,7 @@
           body: JSON.stringify({
             nama,
             instansi,
-            paket: `Seri 0${pilihSeri} - ${configPaket.label}`,
+            paket: `Paket 0${pilihSeri} - ${configPaket.label}`,
             twk: skorTWK,
             tiu: skorTIU,
             tkp: skorTKP,
@@ -975,7 +975,7 @@
         `Nama: ${nama}\n` +
         `• TWK: ${twk}\n• TIU: ${tiu}\n• TKP: ${tkp}\n` +
         `Total Skor: ${total}\n\n` +
-        `Coba simulasi gratis (220 soal) di: ${window.location.href}`
+        `Latihan simulasi CAT di: ${window.location.href}`
       );
       window.open(`https://wa.me/?text=${teks}`, '_blank');
     }
