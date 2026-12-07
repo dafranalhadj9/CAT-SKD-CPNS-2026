@@ -501,10 +501,10 @@
     </div>
   </footer>
 
-  <!-- MUAT BANK SOAL -->
-  <script src="twk.js"></script>
-  <script src="tiu.js"></script>
-  <script src="tkp.js"></script>
+  <!-- MUAT BANK SOAL PAKET 01 & PAKET 02 -->
+  <script src="soal_twk.js"></script>
+  <script src="soal_tiu.js"></script>
+  <script src="soal_tkp.js"></script>
   <script src="paket2_twk.js"></script>
   <script src="paket2_tiu.js"></script>
   <script src="paket2_tkp.js"></script>
@@ -611,6 +611,21 @@
       return copy;
     }
 
+    // Deteksi otomatis variabel array Paket 01 maupun Paket 02
+    function ambilBankSoal(pilihSeri) {
+      if (pilihSeri === "2") {
+        return {
+          twk: typeof PAKET2_TWK !== "undefined" ? PAKET2_TWK : [],
+          tiu: typeof PAKET2_TIU !== "undefined" ? PAKET2_TIU : [],
+          tkp: typeof PAKET2_TKP !== "undefined" ? PAKET2_TKP : []
+        };
+      }
+      const p1TWK = typeof SOAL_TWK !== "undefined" ? SOAL_TWK : (typeof twk !== "undefined" ? twk : (typeof PAKET1_TWK !== "undefined" ? PAKET1_TWK : []));
+      const p1TIU = typeof SOAL_TIU !== "undefined" ? SOAL_TIU : (typeof tiu !== "undefined" ? tiu : (typeof PAKET1_TIU !== "undefined" ? PAKET1_TIU : []));
+      const p1TKP = typeof SOAL_TKP !== "undefined" ? SOAL_TKP : (typeof tkp !== "undefined" ? tkp : (typeof PAKET1_TKP !== "undefined" ? PAKET1_TKP : []));
+      return { twk: p1TWK, tiu: p1TIU, tkp: p1TKP };
+    }
+
     function mulaiUjian() {
       const nama = document.getElementById('inputNama').value.trim();
       if (!nama) {
@@ -620,14 +635,12 @@
       }
 
       const pilihSeri = document.getElementById('seriPaket').value;
-      const bankTWK = (pilihSeri === "2" && typeof PAKET2_TWK !== "undefined") ? PAKET2_TWK : (typeof SOAL_TWK !== "undefined" ? SOAL_TWK : []);
-      const bankTIU = (pilihSeri === "2" && typeof PAKET2_TIU !== "undefined") ? PAKET2_TIU : (typeof SOAL_TIU !== "undefined" ? SOAL_TIU : []);
-      const bankTKP = (pilihSeri === "2" && typeof PAKET2_TKP !== "undefined") ? PAKET2_TKP : (typeof SOAL_TKP !== "undefined" ? SOAL_TKP : []);
+      const bank = ambilBankSoal(pilihSeri);
 
       const isAcak = document.getElementById('acakSoal').checked;
-      let sTWK = isAcak ? acakArray(bankTWK) : [...bankTWK];
-      let sTIU = isAcak ? acakArray(bankTIU) : [...bankTIU];
-      let sTKP = isAcak ? acakArray(bankTKP) : [...bankTKP];
+      let sTWK = isAcak ? acakArray(bank.twk) : [...bank.twk];
+      let sTIU = isAcak ? acakArray(bank.tiu) : [...bank.tiu];
+      let sTKP = isAcak ? acakArray(bank.tkp) : [...bank.tkp];
 
       if (configPaket.jenis === 'full') {
         daftarSoal = [...sTWK.slice(0, 30), ...sTIU.slice(0, 35), ...sTKP.slice(0, 45)];
@@ -644,7 +657,7 @@
       }
 
       if (daftarSoal.length === 0) {
-        alert("Bank soal belum termuat. Pastikan file .js berada di repository dan tekan Ctrl + Shift + R.");
+        alert("Bank soal belum termuat. Silakan tekan Ctrl + Shift + R untuk memuat ulang halaman.");
         return;
       }
 
