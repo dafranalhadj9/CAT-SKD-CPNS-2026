@@ -83,7 +83,7 @@
       border: 2px solid var(--accent-primary) !important;
       background-color: var(--bg-subtle);
     }
-    [data-theme="dark"] input, [data-theme="dark"] select {
+    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
       background-color: #222634;
       color: #f1f5f9;
       border-color: #3b4259;
@@ -168,12 +168,13 @@
         </div>
       </div>
 
-      <!-- Kartu Ringkasan Sesi Terakhir (Muncul Otomatis Jika Sudah Pernah Latihan) -->
+      <!-- Kartu Ringkasan Sesi Terakhir -->
       <div id="cardSesiTerakhir" class="hidden theme-card rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-orange-500">
         <div class="space-y-0.5">
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">JEJAK LATIHAN TERAKHIR</div>
           <div id="infoSesiTerakhir" class="text-sm font-bold"></div>
           <div id="detailSesiTerakhir" class="text-xs theme-muted"></div>
+          <div id="catatanSesiTerakhir" class="text-xs italic text-purple-700 dark:text-purple-300 pt-0.5"></div>
         </div>
         <button onclick="mulaiUjian()" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold hover:opacity-90 transition shrink-0">
           ↻ Latihan Lagi
@@ -413,11 +414,18 @@
           </div>
         </div>
 
-        <!-- Question Grid Matrix -->
-        <div class="lg:col-span-4 theme-card rounded-3xl p-5 shadow-sm space-y-4 h-fit">
+        <!-- Question Grid Matrix + Filter Cepat -->
+        <div class="lg:col-span-4 theme-card rounded-3xl p-5 shadow-sm space-y-3.5 h-fit">
           <div class="flex items-center justify-between">
             <h4 class="font-extrabold text-sm">Navigasi Nomor Soal</h4>
             <span id="statTerjawab" class="text-xs font-bold theme-muted">0/110 Dijawab</span>
+          </div>
+
+          <!-- Filter Cepat Ragu / Kosong -->
+          <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+            <button type="button" onclick="setFilterNomor('all')" id="flt-all" class="py-1.5 px-2 rounded-lg btn-primary transition">Semua</button>
+            <button type="button" onclick="setFilterNomor('ragu')" id="flt-ragu" class="py-1.5 px-2 rounded-lg theme-subtle transition">⚑ Ragu</button>
+            <button type="button" onclick="setFilterNomor('kosong')" id="flt-kosong" class="py-1.5 px-2 rounded-lg theme-subtle transition">Kosong</button>
           </div>
 
           <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
@@ -426,7 +434,7 @@
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-stone-400 inline-block"></span> Kosong</span>
           </div>
 
-          <div id="gridNomor" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+          <div id="gridNomor" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[360px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
@@ -472,6 +480,18 @@
         <div class="space-y-3">
           <h3 class="font-extrabold text-base">📊 Diagnostik Penguasaan Per Sub-Materi</h3>
           <div id="diagnostikTopik" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Catatan Refleksi Belajar -->
+        <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="inputCatatanRefleksi" class="text-xs font-extrabold">✍️ Catatan Refleksi & Fokus Materi Berikutnya</label>
+            <button type="button" onclick="simpanCatatanRefleksi()" class="px-3 py-1 rounded-lg btn-primary text-[11px] font-bold hover:opacity-90 transition">
+              Simpan Catatan
+            </button>
+          </div>
+          <textarea id="inputCatatanRefleksi" rows="2" placeholder="Contoh: Ulangi silogisme & deret angka, perhatikan ketelitian baca soal TKP..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-purple-600"></textarea>
+          <p id="statusCatatanRefleksi" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold"></p>
         </div>
 
         <!-- Action Buttons -->
@@ -548,6 +568,7 @@
     let daftarSoal = [];
     let jawabanUser = {};
     let raguUser = {};
+    let filterNomorAktif = 'all';
     let indeksAktif = 0;
     let sisaDetik = 6000;
     let timerInterval = null;
@@ -570,10 +591,27 @@
           `${data.nama || 'Peserta'} — Total Skor ${data.total} (${data.paket})`;
         document.getElementById('detailSesiTerakhir').textContent =
           `TWK: ${data.twk} • TIU: ${data.tiu} • TKP: ${data.tkp} • Target: ${data.targetSkor || '-'}`;
+
+        const catatanEl = document.getElementById('catatanSesiTerakhir');
+        catatanEl.textContent = data.catatan ? `Catatan: "${data.catatan}"` : '';
+
         document.getElementById('cardSesiTerakhir').classList.remove('hidden');
       } catch (e) {}
     }
     muatSesiTerakhir();
+
+    function simpanCatatanRefleksi() {
+      const catatan = document.getElementById('inputCatatanRefleksi').value.trim();
+      hasilTerakhir.catatan = catatan;
+      try {
+        const raw = localStorage.getItem('cat_last_session');
+        const data = raw ? JSON.parse(raw) : { ...hasilTerakhir };
+        data.catatan = catatan;
+        localStorage.setItem('cat_last_session', JSON.stringify(data));
+        muatSesiTerakhir();
+        document.getElementById('statusCatatanRefleksi').textContent = "✔ Catatan refleksi tersimpan di browser.";
+      } catch (e) {}
+    }
 
     // Web Audio API
     let audioCtx = null;
@@ -748,6 +786,7 @@
 
       jawabanUser = {};
       raguUser = {};
+      filterNomorAktif = 'all';
       indeksAktif = 0;
       sisaDetik = configPaket.menit * 60;
 
@@ -768,6 +807,7 @@
         document.getElementById('timerBox').classList.add('hidden');
       }
 
+      sinkronTombolFilterNomor();
       renderGridNomor();
       tampilkanSoal(0);
     }
@@ -889,22 +929,55 @@
       }
     }
 
+    function setFilterNomor(mode) {
+      filterNomorAktif = mode;
+      sinkronTombolFilterNomor();
+      renderGridNomor();
+      bunyiNada(460, 0.04);
+    }
+
+    function sinkronTombolFilterNomor() {
+      ['all', 'ragu', 'kosong'].forEach(k => {
+        const btn = document.getElementById('flt-' + k);
+        if (!btn) return;
+        if (k === filterNomorAktif) {
+          btn.classList.add('btn-primary');
+          btn.classList.remove('theme-subtle');
+        } else {
+          btn.classList.remove('btn-primary');
+          btn.classList.add('theme-subtle');
+        }
+      });
+    }
+
     function renderGridNomor() {
       const grid = document.getElementById('gridNomor');
       grid.innerHTML = '';
       let terjawab = 0;
+      let tampilCount = 0;
 
       daftarSoal.forEach((_, i) => {
-        if (jawabanUser[i]) terjawab++;
+        const sudahJawab = Boolean(jawabanUser[i]);
+        const isRagu = Boolean(raguUser[i]);
+        if (sudahJawab) terjawab++;
+
+        const lolosFilter =
+          filterNomorAktif === 'all' ||
+          (filterNomorAktif === 'ragu' && isRagu) ||
+          (filterNomorAktif === 'kosong' && !sudahJawab);
+
+        if (!lolosFilter) return;
+        tampilCount++;
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => tampilkanSoal(i);
         btn.textContent = i + 1;
 
         let warna = 'border border-stone-300';
-        if (raguUser[i]) {
+        if (isRagu) {
           warna = 'bg-amber-400 text-stone-900 border-amber-500';
-        } else if (jawabanUser[i]) {
+        } else if (sudahJawab) {
           warna = 'bg-emerald-600 text-white border-emerald-700';
         }
         if (i === indeksAktif) {
@@ -914,6 +987,10 @@
         btn.className = `h-9 rounded-lg text-xs font-extrabold transition ${warna}`;
         grid.appendChild(btn);
       });
+
+      if (tampilCount === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs theme-muted">Tidak ada nomor soal pada filter ini.</div>`;
+      }
 
       document.getElementById('statTerjawab').textContent = `${terjawab}/${daftarSoal.length} Dijawab`;
     }
@@ -977,10 +1054,13 @@
         tkp: skorTKP,
         total: totalSkor,
         targetSkor,
-        lulus: lulusPG
+        lulus: lulusPG,
+        catatan: ''
       };
 
-      // Simpan ringkasan sesi terakhir ke localStorage
+      document.getElementById('inputCatatanRefleksi').value = '';
+      document.getElementById('statusCatatanRefleksi').textContent = '';
+
       try {
         localStorage.setItem('cat_last_session', JSON.stringify(hasilTerakhir));
         muatSesiTerakhir();
