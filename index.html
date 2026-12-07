@@ -65,7 +65,11 @@
       </div>
 
       <!-- Kontrol Saat Ujian Berlangsung -->
-      <div id="nav-exam-tools" class="hidden flex items-center gap-3">
+      <div id="nav-exam-tools" class="hidden flex items-center gap-2.5 sm:gap-3">
+        <span id="autosave-badge" class="hidden lg:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+          ● Tersimpan Otomatis
+        </span>
+
         <div class="hidden sm:flex items-center gap-2 bg-purple-50 px-3 py-1.5 rounded-xl border border-purple-100">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="display-nama" class="text-xs font-bold text-purple-950">Peserta</span>
@@ -90,6 +94,23 @@
   <!-- ==================== 1. HALAMAN BERANDA (SPLIT WORKSPACE) ==================== -->
   <main id="screen-start" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
 
+    <!-- BANNER PEMULIHAN SESI OTOMATIS (MUNCUL JIKA SEBELUMNYA TER-REFRESH) -->
+    <div id="resume-banner" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
+      <div class="space-y-1">
+        <span class="inline-block bg-amber-400 text-purple-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded uppercase">Sesi Tersimpan Ditemukan</span>
+        <h3 class="font-bold text-sm md:text-base text-purple-950" id="resume-title">Lanjutkan sesi terakhir Anda?</h3>
+        <p class="text-xs text-slate-600" id="resume-desc">Progres jawaban dan sisa waktu Anda masih tersimpan aman di browser ini.</p>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="buangSesiTersimpan()" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-bold text-slate-600 transition">
+          Hapus Sesi
+        </button>
+        <button onclick="pulihkanSesi()" class="px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-800 text-amber-300 text-xs font-bold shadow transition">
+          ↻ Lanjutkan Ujian
+        </button>
+      </div>
+    </div>
+
     <!-- BANNER RINGKAS ATAS -->
     <section class="plum-banner rounded-3xl p-6 md:p-8 text-white shadow-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
       <div class="space-y-2.5 max-w-2xl">
@@ -100,11 +121,10 @@
           Simulasi CAT SKD CPNS 2026 & Ruang Belajar Interaktif
         </h1>
         <p class="text-xs md:text-sm text-purple-100/90 leading-relaxed">
-          Sistem evaluasi mandiri berbasis Computer Assisted Test oleh <strong class="text-amber-300 owner-name">Dafran Alhadj</strong>. Dilengkapi visual figural vektor presisi dan pembahasan mendalam.
+          Sistem evaluasi mandiri berbasis Computer Assisted Test oleh <strong class="text-amber-300 owner-name">Dafran Alhadj</strong>. Dilengkapi visual figural vektor, penyimpanan otomatis, analitik waktu, dan pembahasan mendalam.
         </p>
       </div>
 
-      <!-- Ringkasan Ambang Batas Horizontal -->
       <div class="grid grid-cols-3 gap-2.5 w-full lg:w-auto shrink-0">
         <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-center min-w-[92px]">
           <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">TWK</span>
@@ -124,7 +144,7 @@
       </div>
     </section>
 
-    <!-- LAYOUT DUA KOLOM ASIMETRIS (ORISINAL) -->
+    <!-- LAYOUT DUA KOLOM ASIMETRIS -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- KOLOM KIRI (5 KOLOM): IDENTITAS PESERTA & MODE PENGERJAAN -->
@@ -171,6 +191,12 @@
           </div>
         </div>
 
+        <!-- Opsi Pengacakan Soal -->
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50 border border-stone-200/80 cursor-pointer text-xs text-slate-700">
+          <input id="toggle-shuffle" type="checkbox" class="accent-purple-900 w-4 h-4 rounded" />
+          <span><strong>Acak urutan butir soal</strong> di dalam tiap subtes (anti-hafal nomor)</span>
+        </label>
+
         <!-- Ringkasan Paket Terpilih & Tombol Mulai -->
         <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200/80 space-y-3">
           <div class="flex justify-between items-center text-xs">
@@ -193,7 +219,6 @@
               <h2 class="text-lg font-bold text-purple-950 mt-0.5">Pilih Paket Soal atau Latihan Subtes</h2>
             </div>
 
-            <!-- Tab Switcher Kategori Paket -->
             <div class="flex bg-stone-100 p-1 rounded-xl text-xs font-bold">
               <button id="tab-btn-paket" onclick="switchTabKatalog('paket')" class="px-3.5 py-1.5 rounded-lg bg-purple-950 text-amber-300 shadow-sm transition">
                 Paket Gabungan
@@ -296,15 +321,18 @@
           </div>
 
           <p class="text-[11px] text-slate-400 pt-1">
-            * Hanya Paket Standar BKN yang memakai komposisi dan ambang batas penuh KepmenPANRB No. 674/2026. Paket lainnya memakai ambang batas proporsional.
+            * Pintasan Keyboard saat ujian di laptop: Tekan <strong>A–E</strong> untuk menjawab, <strong>← / →</strong> untuk pindah soal, <strong>R</strong> untuk menandai ragu.
           </p>
         </div>
 
         <!-- RIWAYAT SKOR RINGKAS -->
         <div id="history-section" class="hidden bg-white rounded-3xl border border-purple-100 shadow-sm p-6">
-          <div class="flex justify-between items-center mb-3">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
             <h3 class="font-bold text-sm text-purple-950">Riwayat Latihan Terakhir</h3>
-            <button onclick="hapusRiwayat()" class="text-[11px] font-semibold text-rose-600 hover:underline">Hapus Riwayat</button>
+            <div class="flex items-center gap-3">
+              <button onclick="exportRiwayatCSV()" class="text-[11px] font-bold text-emerald-700 hover:underline">⬇ Unduh Rekap CSV</button>
+              <button onclick="hapusRiwayat()" class="text-[11px] font-semibold text-rose-600 hover:underline">Hapus</button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
@@ -328,7 +356,6 @@
 
   <!-- ==================== 2. HALAMAN UJIAN CAT ==================== -->
   <main id="screen-exam" class="hidden no-copy flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <!-- AREA SOAL UTAMA -->
     <div class="lg:col-span-8 xl:col-span-9 bg-white paper-pattern rounded-3xl shadow-sm border border-purple-100 p-5 md:p-8 flex flex-col justify-between relative overflow-hidden">
       <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.035] rotate-[-16deg]">
         <p id="watermark-text" class="text-3xl md:text-5xl font-black text-purple-950 whitespace-nowrap"></p>
@@ -357,7 +384,6 @@
         <div id="teks-soal" class="text-slate-800 text-base leading-relaxed mb-6 whitespace-pre-line font-medium"></div>
         <div id="opsi-container" class="space-y-3"></div>
 
-        <!-- PEMBAHASAN INSTAN (MODE BELAJAR INTERAKTIF) -->
         <div id="instant-feedback-box" class="hidden mt-6 p-5 rounded-2xl bg-purple-50 border-2 border-purple-300 text-xs md:text-sm space-y-2">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <span class="font-heading font-bold text-purple-950">💡 Rasionalisasi & Kunci Jawaban</span>
@@ -368,13 +394,12 @@
         </div>
       </div>
 
-      <!-- NAVIGASI BAWAH -->
       <div class="relative z-10 border-t border-stone-200 pt-5 mt-8 flex flex-wrap justify-between items-center gap-3">
         <button id="btn-prev" onclick="pindahSoal(currentIndex - 1)" class="px-4 py-2.5 bg-stone-200 hover:bg-stone-300 text-slate-800 font-bold rounded-xl text-xs md:text-sm transition disabled:opacity-40">
           ← Sebelumnya
         </button>
         <button id="btn-ragu" onclick="toggleRagu()" class="px-5 py-2.5 bg-amber-300 hover:bg-amber-400 text-purple-950 font-bold rounded-xl text-xs md:text-sm transition">
-          ⚑ Tandai Ragu
+          ⚑ Tandai Ragu (R)
         </button>
         <button id="btn-next" onclick="pindahSoal(currentIndex + 1)" class="px-5 py-2.5 bg-purple-950 hover:bg-purple-800 text-amber-300 font-bold rounded-xl text-xs md:text-sm transition shadow-sm">
           Simpan & Lanjut →
@@ -400,12 +425,15 @@
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-stone-200 inline-block"></span> Kosong</span>
         </div>
 
-        <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[400px] overflow-y-auto custom-scroll pr-1"></div>
+        <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto custom-scroll pr-1"></div>
       </div>
 
-      <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-slate-600 flex justify-between font-semibold">
-        <span>Terisi: <strong id="count-answered" class="text-purple-900">0</strong></span>
-        <span>Kosong: <strong id="count-empty" class="text-orange-600">0</strong></span>
+      <div class="mt-4 pt-3 border-t border-stone-100 space-y-2">
+        <div class="text-xs text-slate-600 flex justify-between font-semibold">
+          <span>Terisi: <strong id="count-answered" class="text-purple-900">0</strong></span>
+          <span>Kosong: <strong id="count-empty" class="text-orange-600">0</strong></span>
+        </div>
+        <p class="text-[10px] text-slate-400 text-center">Pintasan: Tombol A–E, Panah ←/→, R</p>
       </div>
     </aside>
   </main>
@@ -422,26 +450,62 @@
         <div id="status-kelulusan" class="px-5 py-2.5 rounded-2xl font-bold text-sm shadow-sm"></div>
       </div>
 
+      <!-- KARTU SKOR UTAMA -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-center">
           <p class="text-xs font-bold text-slate-500" id="label-pg-twk">SKOR TWK (PG: 65)</p>
           <p id="skor-twk" class="text-3xl font-heading font-bold text-purple-950 my-1">0</p>
           <p id="ket-twk" class="text-xs font-bold"></p>
+          <p id="time-twk" class="text-[10px] text-slate-400 mt-1">Waktu: 0 mnt</p>
         </div>
         <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-center">
           <p class="text-xs font-bold text-slate-500" id="label-pg-tiu">SKOR TIU (PG: 80)</p>
           <p id="skor-tiu" class="text-3xl font-heading font-bold text-purple-950 my-1">0</p>
           <p id="ket-tiu" class="text-xs font-bold"></p>
+          <p id="time-tiu" class="text-[10px] text-slate-400 mt-1">Waktu: 0 mnt</p>
         </div>
         <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-center">
           <p class="text-xs font-bold text-slate-500" id="label-pg-tkp">SKOR TKP (PG: 166)</p>
           <p id="skor-tkp" class="text-3xl font-heading font-bold text-purple-950 my-1">0</p>
           <p id="ket-tkp" class="text-xs font-bold"></p>
+          <p id="time-tkp" class="text-[10px] text-slate-400 mt-1">Waktu: 0 mnt</p>
         </div>
         <div class="plum-banner text-white p-4 rounded-2xl shadow text-center">
           <p class="text-xs font-bold text-amber-300">TOTAL SKOR</p>
           <p id="skor-total" class="text-3xl font-heading font-bold my-1">0</p>
           <p class="text-xs text-purple-200" id="label-maks-skor">Maksimal: 550</p>
+          <p id="time-total" class="text-[10px] text-amber-200/80 mt-1">Total Durasi: 0 mnt</p>
+        </div>
+      </div>
+
+      <!-- GRAFIK VISUAL PERBANDINGAN CAPAIAN VS AMBANG BATAS -->
+      <div class="bg-stone-50 rounded-2xl p-4 md:p-5 border border-stone-200/80 mb-6 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-purple-950 uppercase tracking-wider">Grafik Capaian vs Ambang Batas (PG)</span>
+          <span class="text-[11px] text-slate-500">Garis vertikal = Batas Minimal Lulus</span>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>TWK</span><span id="bar-label-twk">0 / 150</span></div>
+            <div class="w-full bg-stone-200 h-3 rounded-full relative overflow-hidden">
+              <div id="bar-fill-twk" class="bg-purple-800 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div id="bar-pg-twk" class="absolute top-0 bottom-0 w-0.5 bg-orange-600" style="left: 43.3%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>TIU</span><span id="bar-label-tiu">0 / 175</span></div>
+            <div class="w-full bg-stone-200 h-3 rounded-full relative overflow-hidden">
+              <div id="bar-fill-tiu" class="bg-purple-800 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div id="bar-pg-tiu" class="absolute top-0 bottom-0 w-0.5 bg-orange-600" style="left: 45.7%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>TKP</span><span id="bar-label-tkp">0 / 225</span></div>
+            <div class="w-full bg-stone-200 h-3 rounded-full relative overflow-hidden">
+              <div id="bar-fill-tkp" class="bg-purple-800 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div id="bar-pg-tkp" class="absolute top-0 bottom-0 w-0.5 bg-orange-600" style="left: 73.7%"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -452,6 +516,9 @@
           </button>
           <button onclick="window.print()" class="bg-orange-600 hover:bg-orange-500 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm">
             🖨 Cetak / Simpan PDF
+          </button>
+          <button onclick="exportRiwayatCSV()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
+            📊 Unduh Excel / CSV
           </button>
         </div>
         <p class="text-[11px] text-slate-400">UUD 1945 & KepmenPANRB No. 674/2026 • <strong class="owner-name text-purple-950">Dafran Alhadj</strong></p>
@@ -491,17 +558,12 @@
 
   <script>
     const NAMA_PEMILIK_HAK_CIPTA = "Dafran Alhadj";
+    const STORAGE_ACTIVE_SESSION = "cat_skd_active_session_2026";
 
     const LIST_TWK = typeof SOAL_TWK !== 'undefined' ? SOAL_TWK : [];
     const LIST_TIU = typeof SOAL_TIU !== 'undefined' ? SOAL_TIU : [];
     const LIST_TKP = typeof SOAL_TKP !== 'undefined' ? SOAL_TKP : [];
     const BANK_SOAL = [...LIST_TWK, ...LIST_TIU, ...LIST_TKP];
-
-    document.addEventListener('keydown', function(e) {
-      if ((e.ctrlKey && ['c', 'u', 's'].includes(e.key.toLowerCase())) || e.key === 'F12') {
-        e.preventDefault();
-      }
-    });
 
     let activeSoal = [];
     let selectedPaket = 'STANDAR';
@@ -510,8 +572,31 @@
     let userAnswers = {};
     let raguFlags = {};
     let timeRemaining = 100 * 60;
+    let initialDuration = 100 * 60;
+    let timeSpentPerSubtest = { TWK: 0, TIU: 0, TKP: 0 };
     let timerInterval = null;
     let fontSizeLevel = 16;
+
+    // PINTASAN KEYBOARD (A-E, PANAH KIRI/KANAN, R UNTUK RAGU)
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey && ['c', 'u', 's'].includes(e.key.toLowerCase())) || e.key === 'F12') {
+        e.preventDefault();
+        return;
+      }
+      const examVisible = !document.getElementById('screen-exam').classList.contains('hidden');
+      if (!examVisible) return;
+
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D', 'E'].includes(key)) {
+        pilihJawaban(key);
+      } else if (e.key === 'ArrowRight') {
+        pindahSoal(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        pindahSoal(currentIndex - 1);
+      } else if (key === 'R') {
+        toggleRagu();
+      }
+    });
 
     window.onload = () => {
       document.querySelectorAll('.owner-name').forEach(el => el.innerText = NAMA_PEMILIK_HAK_CIPTA);
@@ -519,8 +604,86 @@
       document.getElementById('stat-tiu').innerText = LIST_TIU.length;
       document.getElementById('stat-tkp').innerText = LIST_TKP.length;
       document.getElementById('badge-total-soal').innerText = BANK_SOAL.length;
+      cekSesiTersimpan();
       renderRiwayat();
     };
+
+    function cekSesiTersimpan() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ACTIVE_SESSION);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && data.activeSoalIds && data.activeSoalIds.length > 0 && data.timeRemaining > 0) {
+          const terisi = Object.keys(data.userAnswers || {}).length;
+          const menitSisa = Math.ceil(data.timeRemaining / 60);
+          document.getElementById('resume-banner').classList.remove('hidden');
+          document.getElementById('resume-title').innerText = `Lanjutkan Sesi: ${data.namaPeserta} (${data.selectedPaket})`;
+          document.getElementById('resume-desc').innerText = `Progres tersimpan: ${terisi} dari ${data.activeSoalIds.length} soal terisi • Sisa waktu ±${menitSisa} menit.`;
+        }
+      } catch (err) {}
+    }
+
+    function simpanSesiOtomatis() {
+      try {
+        const payload = {
+          namaPeserta: document.getElementById('display-nama').innerText,
+          instansi: document.getElementById('input-instansi').value.trim(),
+          selectedPaket,
+          selectedModeKerja,
+          currentIndex,
+          userAnswers,
+          raguFlags,
+          timeRemaining,
+          initialDuration,
+          timeSpentPerSubtest,
+          activeSoalIds: activeSoal.map(s => s.id)
+        };
+        localStorage.setItem(STORAGE_ACTIVE_SESSION, JSON.stringify(payload));
+      } catch (err) {}
+    }
+
+    function buangSesiTersimpan() {
+      localStorage.removeItem(STORAGE_ACTIVE_SESSION);
+      document.getElementById('resume-banner').classList.add('hidden');
+    }
+
+    function pulihkanSesi() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_SESSION));
+        if (!data) return;
+        const soalMap = new Map(BANK_SOAL.map(s => [s.id, s]));
+        activeSoal = data.activeSoalIds.map(id => soalMap.get(id)).filter(Boolean);
+        if (activeSoal.length === 0) return;
+
+        selectedPaket = data.selectedPaket || 'STANDAR';
+        selectedModeKerja = data.selectedModeKerja || 'CAT';
+        currentIndex = data.currentIndex || 0;
+        userAnswers = data.userAnswers || {};
+        raguFlags = data.raguFlags || {};
+        timeRemaining = data.timeRemaining || 6000;
+        initialDuration = data.initialDuration || 6000;
+        timeSpentPerSubtest = data.timeSpentPerSubtest || { TWK: 0, TIU: 0, TKP: 0 };
+
+        document.getElementById('display-nama').innerText = data.namaPeserta;
+        document.getElementById('res-nama').innerText = data.namaPeserta;
+        document.getElementById('res-meta').innerText = `${data.instansi ? 'Target: ' + data.instansi + ' • ' : ''}Paket: ${selectedPaket} (${activeSoal.length} Butir)`;
+        document.getElementById('watermark-text').innerText = `© ${NAMA_PEMILIK_HAK_CIPTA} • ${data.namaPeserta}`;
+        document.getElementById('total-soal-aktif').innerText = activeSoal.length;
+        document.getElementById('badge-mode-aktif').innerText = selectedModeKerja === 'CAT' ? 'Ujian CAT Resmi' : 'Belajar Interaktif';
+
+        updateTimerDisplay();
+        document.getElementById('screen-start').classList.add('hidden');
+        document.getElementById('nav-home-tools').classList.add('hidden');
+        document.getElementById('screen-exam').classList.remove('hidden');
+        document.getElementById('nav-exam-tools').classList.remove('hidden');
+
+        renderNavGrid();
+        renderSoal(currentIndex);
+        startTimer();
+      } catch (err) {
+        alert("Gagal memulihkan sesi.");
+      }
+    }
 
     function switchTabKatalog(tab) {
       const isPaket = tab === 'paket';
@@ -566,30 +729,45 @@
       });
     }
 
+    function acakArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function siapkanSoalPaket() {
+      const doShuffle = document.getElementById('toggle-shuffle').checked;
+      const prep = (list, count) => {
+        const sliced = list.slice(0, count);
+        return doShuffle ? acakArray(sliced) : sliced;
+      };
+
       if (selectedPaket === 'STANDAR') {
-        timeRemaining = 100 * 60;
-        return [...LIST_TWK.slice(0, 30), ...LIST_TIU.slice(0, 35), ...LIST_TKP.slice(0, 45)];
+        timeRemaining = initialDuration = 100 * 60;
+        return [...prep(LIST_TWK, 30), ...prep(LIST_TIU, 35), ...prep(LIST_TKP, 45)];
       }
       if (selectedPaket === 'TRYOUT100') {
-        timeRemaining = 90 * 60;
-        return [...LIST_TWK.slice(0, 30), ...LIST_TIU.slice(0, 35), ...LIST_TKP.slice(0, 35)];
+        timeRemaining = initialDuration = 90 * 60;
+        return [...prep(LIST_TWK, 30), ...prep(LIST_TIU, 35), ...prep(LIST_TKP, 35)];
       }
       if (selectedPaket === 'CEPAT50') {
-        timeRemaining = 45 * 60;
-        return [...LIST_TWK.slice(0, 15), ...LIST_TIU.slice(0, 15), ...LIST_TKP.slice(0, 20)];
+        timeRemaining = initialDuration = 45 * 60;
+        return [...prep(LIST_TWK, 15), ...prep(LIST_TIU, 15), ...prep(LIST_TKP, 20)];
       }
       if (selectedPaket === 'TWK') {
-        timeRemaining = 30 * 60;
-        return [...LIST_TWK];
+        timeRemaining = initialDuration = 30 * 60;
+        return prep(LIST_TWK, LIST_TWK.length);
       }
       if (selectedPaket === 'TIU') {
-        timeRemaining = 35 * 60;
-        return [...LIST_TIU];
+        timeRemaining = initialDuration = 35 * 60;
+        return prep(LIST_TIU, LIST_TIU.length);
       }
       if (selectedPaket === 'TKP') {
-        timeRemaining = 35 * 60;
-        return [...LIST_TKP];
+        timeRemaining = initialDuration = 35 * 60;
+        return prep(LIST_TKP, LIST_TKP.length);
       }
       return [...BANK_SOAL];
     }
@@ -600,6 +778,10 @@
         alert("Bank soal belum terbaca. Pastikan file soal_twk.js, soal_tiu.js, dan soal_tkp.js ada di folder yang sama.");
         return;
       }
+
+      userAnswers = {};
+      raguFlags = {};
+      timeSpentPerSubtest = { TWK: 0, TIU: 0, TKP: 0 };
 
       const nama = document.getElementById('input-nama').value.trim() || "Peserta Simulasi 2026";
       const instansi = document.getElementById('input-instansi').value.trim();
@@ -620,6 +802,7 @@
 
       renderNavGrid();
       renderSoal(0);
+      simpanSesiOtomatis();
       startTimer();
     }
 
@@ -630,9 +813,16 @@
     }
 
     function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         timeRemaining--;
+        const katAktif = activeSoal[currentIndex]?.kategori;
+        if (katAktif && timeSpentPerSubtest[katAktif] !== undefined) {
+          timeSpentPerSubtest[katAktif]++;
+        }
         updateTimerDisplay();
+        if (timeRemaining % 5 === 0) simpanSesiOtomatis();
+
         if (timeRemaining <= 0) {
           clearInterval(timerInterval);
           alert("Waktu ujian telah habis!");
@@ -719,16 +909,21 @@
 
     function pilihJawaban(huruf) {
       userAnswers[currentIndex] = huruf;
+      simpanSesiOtomatis();
       renderSoal(currentIndex);
     }
 
     function toggleRagu() {
       raguFlags[currentIndex] = !raguFlags[currentIndex];
+      simpanSesiOtomatis();
       renderNavGrid();
     }
 
     function pindahSoal(targetIndex) {
-      if (targetIndex >= 0 && targetIndex < activeSoal.length) renderSoal(targetIndex);
+      if (targetIndex >= 0 && targetIndex < activeSoal.length) {
+        renderSoal(targetIndex);
+        simpanSesiOtomatis();
+      }
     }
 
     function renderNavGrid() {
@@ -748,7 +943,7 @@
         if (idx === currentIndex) colorClass += ' ring-2 ring-orange-500 scale-105';
 
         btn.className = `h-9 rounded-xl text-xs transition ${colorClass}`;
-        btn.onclick = () => renderSoal(idx);
+        btn.onclick = () => pindahSoal(idx);
         grid.appendChild(btn);
       });
 
@@ -767,8 +962,15 @@
       if (confirm(pesan)) selesaiUjian();
     }
 
+    function formatDurasi(detik) {
+      const m = Math.floor(detik / 60);
+      const s = detik % 60;
+      return `${m} mnt ${s} dtk`;
+    }
+
     function selesaiUjian() {
       clearInterval(timerInterval);
+      localStorage.removeItem(STORAGE_ACTIVE_SESSION);
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 
       document.getElementById('screen-exam').classList.add('hidden');
@@ -827,6 +1029,7 @@
 
       const total = twk + tiu + tkp;
       const maxTotal = maxTwk + maxTiu + maxTkp;
+      const totalDetikTerpakai = Math.max(1, initialDuration - timeRemaining);
 
       const pgTwk = maxTwk > 0 ? Math.round((65 / 150) * maxTwk) : 0;
       const pgTiu = maxTiu > 0 ? Math.round((80 / 175) * maxTiu) : 0;
@@ -841,6 +1044,24 @@
       document.getElementById('skor-tiu').innerText = tiu;
       document.getElementById('skor-tkp').innerText = tkp;
       document.getElementById('skor-total').innerText = total;
+
+      document.getElementById('time-twk').innerText = `Waktu: ${formatDurasi(timeSpentPerSubtest.TWK)}`;
+      document.getElementById('time-tiu').innerText = `Waktu: ${formatDurasi(timeSpentPerSubtest.TIU)}`;
+      document.getElementById('time-tkp').innerText = `Waktu: ${formatDurasi(timeSpentPerSubtest.TKP)}`;
+      document.getElementById('time-total').innerText = `Durasi: ${formatDurasi(totalDetikTerpakai)}`;
+
+      // Update Grafik Bar Visual
+      const setBar = (sub, val, max, pg) => {
+        const pctVal = max > 0 ? Math.min(100, Math.round((val / max) * 100)) : 0;
+        const pctPg = max > 0 ? Math.min(100, Math.round((pg / max) * 100)) : 0;
+        document.getElementById(`bar-label-${sub}`).innerText = `${val} / ${max} (PG: ${pg})`;
+        document.getElementById(`bar-fill-${sub}`).style.width = pctVal + '%';
+        document.getElementById(`bar-fill-${sub}`).className = val >= pg ? 'bg-emerald-600 h-3 rounded-full transition-all duration-500' : 'bg-orange-500 h-3 rounded-full transition-all duration-500';
+        document.getElementById(`bar-pg-${sub}`).style.left = pctPg + '%';
+      };
+      setBar('twk', twk, maxTwk, pgTwk);
+      setBar('tiu', tiu, maxTiu, pgTiu);
+      setBar('tkp', tkp, maxTkp, pgTkp);
 
       const lulusTWK = twk >= pgTwk, lulusTIU = tiu >= pgTiu, lulusTKP = tkp >= pgTkp;
       const isLulusAll = lulusTWK && lulusTIU && lulusTKP;
@@ -862,6 +1083,7 @@
         tanggal: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
         nama: document.getElementById('res-nama').innerText,
         paket: selectedPaket,
+        twk, tiu, tkp,
         rincian: `${twk} / ${tiu} / ${tkp}`,
         total,
         status: isLulusAll ? 'Lulus' : 'Belum PG'
@@ -886,7 +1108,7 @@
 
     function downloadOfflineHTML() {
       if (BANK_SOAL.length === 0) {
-        alert("Pastikan file soal_twk.js, soal_tiu.js, dan soal_tkp.js berada satu folder dengan Index.html.");
+        alert("Pastikan file soal_twk.js, soal_tiu.js, dan soal_tkp.js berada satu folder dengan index.html.");
         return;
       }
       const dataScript = `<script>
@@ -911,10 +1133,37 @@
       URL.revokeObjectURL(url);
     }
 
+    function exportRiwayatCSV() {
+      const list = JSON.parse(localStorage.getItem('riwayat_cat_plum_2026') || '[]');
+      if (list.length === 0) {
+        alert("Belum ada data riwayat nilai untuk diekspor.");
+        return;
+      }
+      const header = ["Tanggal", "Nama Peserta", "Paket", "TWK", "TIU", "TKP", "Total Skor", "Status"];
+      const rows = list.map(r => [
+        `"${r.tanggal}"`,
+        `"${r.nama}"`,
+        `"${r.paket}"`,
+        r.twk ?? r.rincian.split('/')[0].trim(),
+        r.tiu ?? r.rincian.split('/')[1].trim(),
+        r.tkp ?? r.rincian.split('/')[2].trim(),
+        r.total,
+        `"${r.status}"`
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [header.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "Rekap_Nilai_CAT_SKD_CPNS_2026.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
     function simpanRiwayat(data) {
       const list = JSON.parse(localStorage.getItem('riwayat_cat_plum_2026') || '[]');
       list.unshift(data);
-      localStorage.setItem('riwayat_cat_plum_2026', JSON.stringify(list.slice(0, 10)));
+      localStorage.setItem('riwayat_cat_plum_2026', JSON.stringify(list.slice(0, 50)));
     }
 
     function renderRiwayat() {
