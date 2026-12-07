@@ -117,6 +117,9 @@
           <button onclick="setTheme('bkn')" id="btn-theme-bkn" class="px-3 py-1 rounded-full transition">CAT BKN</button>
           <button onclick="setTheme('dark')" id="btn-theme-dark" class="px-3 py-1 rounded-full transition">🌙 Gelap</button>
         </div>
+        <button onclick="toggleAudio()" id="btnAudio" class="theme-card px-3 py-1.5 rounded-xl text-xs font-bold hover:opacity-80 transition" title="Aktifkan/Matikan Efek Suara">
+          🔊 Suara: ON
+        </button>
         <button onclick="shareLink()" class="theme-card px-3 py-1.5 rounded-xl text-xs font-bold hover:opacity-80 transition flex items-center gap-1.5">
           🔗 Bagikan Link
         </button>
@@ -335,7 +338,12 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Mode Layar Penuh (Fullscreen) -->
+          <button onclick="toggleFullscreen()" class="theme-subtle px-3 py-2 rounded-xl border border-stone-300/60 text-xs font-bold hover:opacity-80 transition" title="Mode Fokus Layar Penuh">
+            ⛶ Layar Penuh
+          </button>
+
           <!-- Pengatur Ukuran Font -->
           <div class="flex items-center theme-subtle rounded-xl p-1 border border-stone-300/60 text-xs font-bold">
             <button onclick="ubahFont(-1)" class="px-2.5 py-1 hover:opacity-75" title="Perkecil Teks">A-</button>
@@ -454,10 +462,16 @@
           <button onclick="kembaliBeranda()" class="px-5 py-3 rounded-2xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
             ← Kembali ke Beranda
           </button>
+          <button onclick="unduhKartuSkor()" class="px-5 py-3 rounded-2xl btn-cta text-xs font-extrabold hover:opacity-90 transition shadow-sm">
+            🖼️ Unduh Kartu Skor (PNG)
+          </button>
           <button onclick="shareHasilWA()" class="px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition">
             📲 Bagikan Skor ke WhatsApp
           </button>
         </div>
+
+        <!-- Canvas Tersembunyi untuk Render Kartu Skor PNG -->
+        <canvas id="kartuSkorCanvas" width="900" height="500" class="hidden"></canvas>
 
         <!-- Kotak Apresiasi Sukarela -->
         <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 flex flex-wrap items-center justify-between gap-3">
@@ -465,7 +479,7 @@
             <strong class="block text-sm">☕ Merasa terbantu dengan simulasi & pembahasan gratis ini?</strong>
             <span class="theme-muted">Dukung pengembangan bank soal baru dan pemeliharaan sistem belajar mandiri karya Dafran Alhadj.</span>
           </div>
-          <a href="https://saweria.co" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition shrink-0">
+          <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition shrink-0">
             💛 Traktir Kopi / Dukungan
           </a>
         </div>
@@ -496,7 +510,7 @@
         © 2026 <strong>CAT SKD CPNS 2026</strong> • Dikembangkan oleh <strong>Dafran Alhadj</strong> (Berbasis Kisi-Kisi UUD NRI 1945 & KepmenPANRB).
       </div>
       <div class="flex items-center gap-4">
-        <a href="https://saweria.co" target="_blank" rel="noopener" class="font-bold text-orange-600 hover:underline">☕ Dukung Bank Soal</a>
+        <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="font-bold text-orange-600 hover:underline">☕ Dukung Bank Soal</a>
       </div>
     </div>
   </footer>
@@ -523,6 +537,41 @@
     let timerInterval = null;
     let ukuranFont = 16;
     let deferredPrompt = null;
+    let audioAktif = true;
+    let hasilTerakhir = {};
+
+    // Web Audio API
+    let audioCtx = null;
+    function bunyiNada(freq = 520, durasi = 0.06, tipe = 'sine') {
+      if (!audioAktif) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = tipe;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durasi);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + durasi);
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      audioAktif = !audioAktif;
+      document.getElementById('btnAudio').textContent = audioAktif ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+      if (audioAktif) bunyiNada(660, 0.08);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
 
     // PWA Install Handler
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -572,6 +621,7 @@
       modePengerjaan = mode;
       document.getElementById('card-mode-ujian').classList.toggle('radio-active', mode === 'ujian');
       document.getElementById('card-mode-belajar').classList.toggle('radio-active', mode === 'belajar');
+      bunyiNada(480, 0.05);
     }
 
     function switchTab(tab) {
@@ -594,6 +644,7 @@
         if (el) el.classList.toggle('radio-active', id === jenis);
       });
       updateRingkasan();
+      bunyiNada(500, 0.05);
     }
 
     function updateRingkasan() {
@@ -611,7 +662,6 @@
       return copy;
     }
 
-    // Deteksi otomatis variabel array Paket 01 maupun Paket 02
     function ambilBankSoal(pilihSeri) {
       if (pilihSeri === "2") {
         return {
@@ -674,6 +724,8 @@
       document.getElementById('view-result').classList.add('hidden');
       document.getElementById('view-exam').classList.remove('hidden');
 
+      bunyiNada(660, 0.12);
+
       if (modePengerjaan === 'ujian') {
         document.getElementById('timerBox').classList.remove('hidden');
         mulaiTimer();
@@ -691,6 +743,9 @@
       timerInterval = setInterval(() => {
         sisaDetik--;
         updateTampilanTimer();
+        if (sisaDetik === 300) {
+          bunyiNada(880, 0.25, 'triangle');
+        }
         if (sisaDetik <= 0) {
           clearInterval(timerInterval);
           alert("Waktu ujian telah habis! Jawaban Anda akan dikumpulkan otomatis.");
@@ -751,7 +806,6 @@
         wadah.appendChild(btn);
       });
 
-      // Mode Belajar Interaktif
       const boxBelajar = document.getElementById('boxPembahasanLangsung');
       if (modePengerjaan === 'belajar' && jwbSekarang) {
         boxBelajar.classList.remove('hidden');
@@ -774,22 +828,26 @@
 
     function pilihJawaban(huruf) {
       jawabanUser[indeksAktif] = huruf;
+      bunyiNada(560, 0.05);
       tampilkanSoal(indeksAktif);
     }
 
     function hapusJawaban() {
       delete jawabanUser[indeksAktif];
+      bunyiNada(360, 0.05);
       tampilkanSoal(indeksAktif);
     }
 
     function toggleRagu() {
       raguUser[indeksAktif] = !raguUser[indeksAktif];
+      bunyiNada(440, 0.06);
       renderGridNomor();
     }
 
     function pindahSoal(arah) {
       const target = indeksAktif + arah;
       if (target >= 0 && target < daftarSoal.length) {
+        bunyiNada(420, 0.04);
         tampilkanSoal(target);
       } else if (target >= daftarSoal.length) {
         konfirmasiSelesai();
@@ -825,7 +883,6 @@
       document.getElementById('statTerjawab').textContent = `${terjawab}/${daftarSoal.length} Dijawab`;
     }
 
-    // Pintasan Keyboard
     document.addEventListener('keydown', (e) => {
       if (document.getElementById('view-exam').classList.contains('hidden')) return;
       const key = e.key.toUpperCase();
@@ -846,6 +903,10 @@
 
     function selesaiUjian() {
       clearInterval(timerInterval);
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+
       let skorTWK = 0, skorTIU = 0, skorTKP = 0;
       const statTopik = {};
 
@@ -871,6 +932,20 @@
         ? (skorTWK >= 65 && skorTIU >= 80 && skorTKP >= 166)
         : (totalSkor >= Math.round(daftarSoal.length * 5 * 0.6));
 
+      hasilTerakhir = {
+        nama,
+        instansi,
+        paket: `Paket 0${pilihSeri} • ${configPaket.label}`,
+        twk: skorTWK,
+        tiu: skorTIU,
+        tkp: skorTKP,
+        total: totalSkor,
+        lulus: lulusPG
+      };
+
+      bunyiNada(784, 0.15);
+      setTimeout(() => bunyiNada(1046, 0.25), 140);
+
       document.getElementById('resNama').textContent = nama;
       document.getElementById('resMeta').textContent = `${instansi} • Paket 0${pilihSeri} (${configPaket.label})`;
       document.getElementById('resTWK').textContent = skorTWK;
@@ -891,7 +966,6 @@
         badge.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm bg-amber-100 text-amber-800 border border-amber-300";
       }
 
-      // Render Diagnostik Sub-Materi
       const diagEl = document.getElementById('diagnostikTopik');
       diagEl.innerHTML = '';
       Object.entries(statTopik).forEach(([topik, val]) => {
@@ -910,7 +984,6 @@
         `;
       });
 
-      // Kirim otomatis ke Google Sheets
       if (GOOGLE_SCRIPT_URL) {
         fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
@@ -935,6 +1008,68 @@
       document.getElementById('view-result').classList.remove('hidden');
       renderReview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Generator Kartu Skor PNG (HTML5 Canvas)
+    function unduhKartuSkor() {
+      const canvas = document.getElementById('kartuSkorCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 900, 500);
+      grad.addColorStop(0, '#2e0652');
+      grad.addColorStop(0.6, '#4c1d95');
+      grad.addColorStop(1, '#9a3412');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 900, 500);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.fillRect(36, 36, 828, 428);
+
+      ctx.fillStyle = '#fcd34d';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('HASIL SIMULASI CAT SKD CPNS 2026', 68, 86);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.fillText(hasilTerakhir.nama || 'Peserta Simulasi', 68, 136);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = '18px sans-serif';
+      ctx.fillText(`${hasilTerakhir.instansi}  •  ${hasilTerakhir.paket}`, 68, 170);
+
+      const kotak = [
+        { label: 'TWK (PG 65)', nilai: hasilTerakhir.twk, x: 68, bg: 'rgba(255,255,255,0.14)' },
+        { label: 'TIU (PG 80)', nilai: hasilTerakhir.tiu, x: 266, bg: 'rgba(255,255,255,0.14)' },
+        { label: 'TKP (PG 166)', nilai: hasilTerakhir.tkp, x: 464, bg: 'rgba(255,255,255,0.14)' },
+        { label: 'TOTAL SKOR', nilai: hasilTerakhir.total, x: 662, bg: '#ea580c' }
+      ];
+
+      kotak.forEach(k => {
+        ctx.fillStyle = k.bg;
+        ctx.fillRect(k.x, 205, 172, 135);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText(k.label, k.x + 20, 240);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 46px sans-serif';
+        ctx.fillText(String(k.nilai), k.x + 20, 305);
+      });
+
+      ctx.fillStyle = hasilTerakhir.lulus ? '#6ee7b7' : '#fcd34d';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(
+        hasilTerakhir.lulus ? 'STATUS: LULUS AMBANG BATAS (PASSING GRADE)' : 'STATUS: BELUM MEMENUHI AMBANG BATAS',
+        68, 390
+      );
+
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.font = '15px sans-serif';
+      ctx.fillText('Karya Dafran Alhadj • dafranalhadj9.github.io/CAT-SKD-CPNS-2026', 68, 432);
+
+      const link = document.createElement('a');
+      link.download = `Kartu_Skor_SKD_${(hasilTerakhir.nama || 'Peserta').replace(/\s+/g, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
     }
 
     function renderReview() {
