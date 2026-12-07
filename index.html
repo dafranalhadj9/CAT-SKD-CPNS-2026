@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Dafran Alhadj" />
   <meta name="copyright" content="© 2026 Dafran Alhadj. Hak Cipta Dilindungi Undang-Undang" />
+  <meta name="theme-color" content="#3b0764" />
   <title>CAT SKD CPNS 2026 • UUD 1945 & KepmenPANRB No. 674/2026</title>
+
+  <!-- KARTU PRATINJAU WHATSAPP / TELEGRAM / MEDIA SOSIAL -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CAT SKD CPNS 2026 • Simulasi & Ruang Belajar Interaktif" />
+  <meta property="og:description" content="Latihan 110 soal CAT SKD CPNS 2026 (TWK, TIU, TKP) standar UUD 1945 & KepmenPANRB No. 674/2026. Dilengkapi pembahasan, timer otomatis, dan analitik skor." />
+  <meta property="og:url" content="https://dafranalhadj9.github.io/CAT-SKD-CPNS-2026/" />
+
+  <!-- PENGATURAN PWA (INSTALL DI HP) -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233b0764'/%3E%3Ctext x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='36' fill='%23fcd34d'%3ESKD%3C/text%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1296,6 +1308,12 @@
     function hapusRiwayat() {
       localStorage.removeItem('riwayat_cat_plum_2026');
       document.getElementById('history-section').classList.add('hidden');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
