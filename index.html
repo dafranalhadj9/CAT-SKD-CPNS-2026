@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#3b0764" />
   <title>CAT SKD CPNS 2026 • UUD 1945 & KepmenPANRB No. 674/2026</title>
 
-  <!-- KARTU PRATINJAU WHATSAPP / TELEGRAM / MEDIA SOSIAL -->
+  <!-- KARTU PRATINJAU WHATSAPP / TELEGRAM -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CAT SKD CPNS 2026 • Simulasi & Ruang Belajar Interaktif" />
-  <meta property="og:description" content="Latihan 110 soal CAT SKD CPNS 2026 (TWK, TIU, TKP) standar UUD 1945 & KepmenPANRB No. 674/2026. Dilengkapi pembahasan, timer otomatis, dan analitik skor." />
+  <meta property="og:description" content="Latihan CAT SKD CPNS 2026 (TWK, TIU, TKP) standar UUD 1945 & KepmenPANRB No. 674/2026. Dilengkapi diagnostik sub-materi, timer otomatis, dan pembahasan." />
   <meta property="og:url" content="https://dafranalhadj9.github.io/CAT-SKD-CPNS-2026/" />
 
-  <!-- PENGATURAN PWA (INSTALL DI HP) -->
+  <!-- PENGATURAN PWA -->
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233b0764'/%3E%3Ctext x='50%25' y='57%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='36' fill='%23fcd34d'%3ESKD%3C/text%3E%3C/svg%3E" />
 
@@ -30,11 +30,8 @@
       --text-main: #1e1b2e;
       --text-muted: #64748b;
       --border-card: #f3e8ff;
-      --brand-primary: #3b0764;
-      --brand-accent: #ea580c;
       --banner-grad: linear-gradient(125deg, #24073d 0%, #4c1d95 55%, #7c2d12 100%);
     }
-
     body.theme-dark {
       --bg-page: #0f172a;
       --bg-card: #1e293b;
@@ -42,11 +39,8 @@
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --border-card: #334155;
-      --brand-primary: #7c3aed;
-      --brand-accent: #f97316;
       --banner-grad: linear-gradient(125deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%);
     }
-
     body.theme-bkn {
       --bg-page: #e5e7eb;
       --bg-card: #ffffff;
@@ -54,40 +48,32 @@
       --text-main: #111827;
       --text-muted: #4b5563;
       --border-card: #d1d5db;
-      --brand-primary: #1d4ed8;
-      --brand-accent: #0369a1;
       --banner-grad: linear-gradient(125deg, #1e3a8a 0%, #1d4ed8 65%, #0284c7 100%);
     }
-
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
     h1, h2, h3, h4, .font-heading { font-family: 'Space Grotesk', sans-serif; }
     .no-copy { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
     .custom-scroll::-webkit-scrollbar { width: 5px; }
     .custom-scroll::-webkit-scrollbar-track { background: #f3efe9; border-radius: 8px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 8px; }
-
     .plum-banner { background: var(--banner-grad); }
     .themed-card { background-color: var(--bg-card); border-color: var(--border-card); }
     .themed-subtle { background-color: var(--bg-subtle); }
     .themed-muted { color: var(--text-muted); }
-
-    body.theme-dark input[type="text"] {
+    body.theme-dark input[type="text"], body.theme-dark select {
       background-color: #0f172a;
       border-color: #334155;
       color: #f8fafc;
     }
-
     .paper-pattern {
       background-image: radial-gradient(rgba(88, 28, 135, 0.05) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; color: black !important; }
@@ -119,20 +105,14 @@
 
       <!-- PENGUBAH TEMA LAYAR (3 MODE) -->
       <div class="flex items-center gap-1.5 themed-subtle p-1 rounded-xl border border-slate-300/60 text-[11px] font-bold">
-        <button onclick="setTheme('plum')" id="theme-btn-plum" class="px-2.5 py-1 rounded-lg bg-purple-950 text-amber-300 transition" title="Tema Royal Plum">
-          Plum
-        </button>
-        <button onclick="setTheme('bkn')" id="theme-btn-bkn" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-blue-700 transition" title="Tampilan Standar Layar CAT BKN">
-          CAT BKN
-        </button>
-        <button onclick="setTheme('dark')" id="theme-btn-dark" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-purple-400 transition" title="Mode Gelap Malam">
-          🌙 Gelap
-        </button>
+        <button onclick="setTheme('plum')" id="theme-btn-plum" class="px-2.5 py-1 rounded-lg bg-purple-950 text-amber-300 transition">Plum</button>
+        <button onclick="setTheme('bkn')" id="theme-btn-bkn" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-blue-700 transition">CAT BKN</button>
+        <button onclick="setTheme('dark')" id="theme-btn-dark" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-purple-400 transition">🌙 Gelap</button>
       </div>
 
       <!-- Tombol Unduh & Bagikan di Beranda -->
       <div id="nav-home-tools" class="flex items-center gap-2">
-        <button onclick="salinLinkPortal()" id="btn-share-link" class="bg-stone-100 hover:bg-stone-200 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5" title="Salin tautan untuk dibagikan ke WhatsApp">
+        <button onclick="salinLinkPortal()" id="btn-share-link" class="bg-stone-100 hover:bg-stone-200 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5">
           <span>🔗</span> <span class="hidden sm:inline">Bagikan Link</span>
         </button>
         <button onclick="downloadOfflineHTML()" class="bg-purple-950 hover:bg-purple-900 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5">
@@ -145,21 +125,17 @@
         <span id="autosave-badge" class="hidden xl:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
           ● Auto-Save
         </span>
-
         <div class="hidden sm:flex items-center gap-2 bg-purple-50 px-3 py-1.5 rounded-xl border border-purple-100">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="display-nama" class="text-xs font-bold text-purple-950">Peserta</span>
         </div>
-
         <button onclick="toggleFullscreen()" class="hidden md:inline-flex items-center gap-1 text-xs font-semibold text-slate-700 bg-stone-100 px-3 py-2 rounded-xl transition">
           ⛶ Layar Penuh
         </button>
-
         <div class="bg-orange-600 text-white px-3.5 py-1.5 rounded-xl flex items-center gap-2 shadow-sm">
           <span class="text-[10px] uppercase font-bold tracking-wider text-orange-100">Waktu</span>
           <span id="timer" class="font-mono font-bold text-sm md:text-base">100:00</span>
         </div>
-
         <button onclick="konfirmasiSelesai()" class="bg-purple-950 hover:bg-purple-800 text-amber-300 text-xs md:text-sm font-bold px-4 py-2 rounded-xl shadow transition">
           Kumpulkan
         </button>
@@ -167,7 +143,7 @@
     </div>
   </nav>
 
-  <!-- ==================== 1. HALAMAN BERANDA (SPLIT WORKSPACE) ==================== -->
+  <!-- ==================== 1. HALAMAN BERANDA ==================== -->
   <main id="screen-start" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
 
     <!-- BANNER PEMULIHAN SESI OTOMATIS -->
@@ -178,12 +154,8 @@
         <p class="text-xs text-slate-600" id="resume-desc">Progres jawaban dan sisa waktu Anda masih tersimpan aman di browser ini.</p>
       </div>
       <div class="flex items-center gap-2.5 shrink-0">
-        <button onclick="buangSesiTersimpan()" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-bold text-slate-600 transition">
-          Hapus Sesi
-        </button>
-        <button onclick="pulihkanSesi()" class="px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-800 text-amber-300 text-xs font-bold shadow transition">
-          ↻ Lanjutkan Ujian
-        </button>
+        <button onclick="buangSesiTersimpan()" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-bold text-slate-600 transition">Hapus Sesi</button>
+        <button onclick="pulihkanSesi()" class="px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-800 text-amber-300 text-xs font-bold shadow transition">↻ Lanjutkan Ujian</button>
       </div>
     </div>
 
@@ -197,7 +169,7 @@
           Simulasi CAT SKD CPNS 2026 & Ruang Belajar Interaktif
         </h1>
         <p class="text-xs md:text-sm text-purple-100/90 leading-relaxed">
-          Sistem evaluasi mandiri berbasis Computer Assisted Test oleh <strong class="text-amber-300 owner-name">Dafran Alhadj</strong>. Mendukung 3 mode tema layar, penyimpanan otomatis, analitik kecepatan waktu, dan pembahasan mendalam.
+          Sistem evaluasi mandiri berbasis Computer Assisted Test oleh <strong class="text-amber-300 owner-name">Dafran Alhadj</strong>. Dilengkapi diagnostik kelemahan per sub-materi, analitik waktu, 3 mode tema layar, dan ekspor rekap nilai.
         </p>
       </div>
 
@@ -223,7 +195,7 @@
     <!-- LAYOUT DUA KOLOM ASIMETRIS -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- KOLOM KIRI (5 KOLOM): IDENTITAS PESERTA & MODE PENGERJAAN -->
+      <!-- KOLOM KIRI: IDENTITAS & METODE -->
       <aside class="lg:col-span-5 themed-card rounded-3xl border shadow-sm p-6 space-y-5">
         <div class="border-b border-slate-200/60 pb-4">
           <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">Langkah Pertama</span>
@@ -239,6 +211,14 @@
             <label class="block text-xs font-semibold mb-1">Formasi / Instansi Tujuan</label>
             <input id="input-instansi" type="text" placeholder="Contoh: Dosen / Guru / Analis Kebijakan" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:ring-2 focus:ring-purple-700 focus:outline-none transition" />
           </div>
+
+          <!-- PEMILIH SERI BANK SOAL (MULTI-PAKET) -->
+          <div>
+            <label class="block text-xs font-semibold mb-1">Seri Bank Soal</label>
+            <select id="select-seri-bank" onchange="gantiSeriBankSoal()" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold focus:ring-2 focus:ring-purple-700 focus:outline-none transition">
+              <option value="SERI_1">Seri 01 — Paket Utama (110 Butir Terverifikasi)</option>
+            </select>
+          </div>
         </div>
 
         <div class="space-y-2.5 pt-1">
@@ -251,7 +231,7 @@
                 <span class="font-bold text-sm text-purple-950">Ujian CAT Resmi</span>
                 <span class="text-[10px] font-bold bg-purple-900 text-amber-300 px-2 py-0.5 rounded">Timer Aktif</span>
               </div>
-              <p class="text-xs text-slate-600 mt-1">Simulasi waktu hitung mundur. Skor & pembahasan tampil di akhir sesi.</p>
+              <p class="text-xs text-slate-600 mt-1">Simulasi waktu hitung mundur. Skor & diagnostik tampil di akhir sesi.</p>
             </div>
           </div>
 
@@ -284,7 +264,7 @@
         </div>
       </aside>
 
-      <!-- KOLOM KANAN (7 KOLOM): KATALOG PAKET & DRILL SUBTES -->
+      <!-- KOLOM KANAN: KATALOG PAKET & RIWAYAT -->
       <section class="lg:col-span-7 space-y-5">
         <div class="themed-card rounded-3xl border shadow-sm p-6 space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200/60 pb-4">
@@ -294,16 +274,11 @@
             </div>
 
             <div class="flex bg-stone-100 p-1 rounded-xl text-xs font-bold">
-              <button id="tab-btn-paket" onclick="switchTabKatalog('paket')" class="px-3.5 py-1.5 rounded-lg bg-purple-950 text-amber-300 shadow-sm transition">
-                Paket Gabungan
-              </button>
-              <button id="tab-btn-subtes" onclick="switchTabKatalog('subtes')" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-purple-950 transition">
-                Per Subtes (TWK/TIU/TKP)
-              </button>
+              <button id="tab-btn-paket" onclick="switchTabKatalog('paket')" class="px-3.5 py-1.5 rounded-lg bg-purple-950 text-amber-300 shadow-sm transition">Paket Gabungan</button>
+              <button id="tab-btn-subtes" onclick="switchTabKatalog('subtes')" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-purple-950 transition">Per Subtes (TWK/TIU/TKP)</button>
             </div>
           </div>
 
-          <!-- ISI TAB 1: PAKET GABUNGAN -->
           <div id="katalog-paket" class="space-y-3 text-slate-900">
             <div id="paket-STANDAR" onclick="pilihPaket('STANDAR', 'Standar BKN (110 Soal • 100 Menit)')" class="cursor-pointer p-4 rounded-2xl border-2 border-purple-800 bg-purple-50/70 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
@@ -349,13 +324,12 @@
             </div>
           </div>
 
-          <!-- ISI TAB 2: DRILL PER SUBTES -->
           <div id="katalog-subtes" class="hidden space-y-3 text-slate-900">
             <div id="paket-TWK" onclick="pilihPaket('TWK', 'Drill Subtes TWK (30 Soal • 30 Menit)')" class="cursor-pointer p-4 rounded-2xl border border-stone-200 hover:border-purple-500 bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
                   <span class="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2 py-0.5 rounded">TWK</span>
-                  <h3 class="font-bold text-base text-slate-900">Tes Wawasan Kebangsaan (No. 1–30)</h3>
+                  <h3 class="font-bold text-base text-slate-900">Tes Wawasan Kebangsaan (30 Butir)</h3>
                 </div>
                 <p class="text-xs text-slate-600">Nasionalisme, Integritas, Bela Negara, Empat Konsensus (UUD 1945), Bahasa Indonesia.</p>
               </div>
@@ -369,7 +343,7 @@
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
                   <span class="bg-purple-100 text-purple-900 text-[10px] font-extrabold px-2 py-0.5 rounded">TIU</span>
-                  <h3 class="font-bold text-base text-slate-900">Tes Intelegensia Umum (No. 31–65)</h3>
+                  <h3 class="font-bold text-base text-slate-900">Tes Intelegensia Umum (35 Butir)</h3>
                 </div>
                 <p class="text-xs text-slate-600">Verbal (Silogisme, Induktif, Analitis), Numerik, dan Figural Grafis SVG.</p>
               </div>
@@ -383,7 +357,7 @@
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
                   <span class="bg-orange-100 text-orange-900 text-[10px] font-extrabold px-2 py-0.5 rounded">TKP</span>
-                  <h3 class="font-bold text-base text-slate-900">Tes Karakteristik Pribadi (No. 66–110)</h3>
+                  <h3 class="font-bold text-base text-slate-900">Tes Karakteristik Pribadi (45 Butir)</h3>
                 </div>
                 <p class="text-xs text-slate-600">Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme.</p>
               </div>
@@ -437,15 +411,15 @@
 
       <div class="relative z-10">
         <div class="flex flex-wrap justify-between items-center border-b border-slate-200/70 pb-4 mb-6 gap-3">
-          <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="bg-purple-950 text-amber-300 font-heading font-bold px-3.5 py-1.5 rounded-xl text-sm">
               Butir <span id="no-soal">1</span> dari <span id="total-soal-aktif">110</span>
             </span>
             <span id="badge-kategori" class="bg-orange-100 text-orange-900 font-bold px-3 py-1.5 rounded-xl text-xs">
               TWK
             </span>
-            <span id="badge-mode-aktif" class="hidden sm:inline-block bg-purple-100 text-purple-900 font-semibold px-2.5 py-1 rounded-lg text-[11px]">
-              Ujian CAT Resmi
+            <span id="badge-topik" class="bg-stone-100 text-slate-700 font-semibold px-2.5 py-1 rounded-lg text-[11px] border border-stone-200">
+              Sub-Materi
             </span>
           </div>
 
@@ -512,7 +486,7 @@
     </aside>
   </main>
 
-  <!-- ==================== 3. HALAMAN HASIL & PEMBAHASAN ==================== -->
+  <!-- ==================== 3. HALAMAN HASIL & DIAGNOSTIK ==================== -->
   <main id="screen-result" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
     <div class="themed-card rounded-3xl shadow-md p-6 md:p-8 border">
       <div class="flex flex-wrap justify-between items-start gap-4 border-b border-slate-200/70 pb-5 mb-6">
@@ -520,11 +494,12 @@
           <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Laporan Evaluasi CAT SKD CPNS 2026</span>
           <h2 class="text-2xl md:text-3xl font-bold mt-1" id="res-nama">-</h2>
           <p class="text-xs themed-muted mt-0.5" id="res-meta">-</p>
+          <p id="cloud-sync-status" class="hidden text-[11px] font-semibold text-emerald-600 mt-1">☁ Skor tercatat ke database rekap pusat.</p>
         </div>
         <div id="status-kelulusan" class="px-5 py-2.5 rounded-2xl font-bold text-sm shadow-sm"></div>
       </div>
 
-      <!-- KARTU SKOR UTAMA + RINCIAN BENAR/SALAH -->
+      <!-- KARTU SKOR UTAMA -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div class="bg-stone-50 text-slate-900 p-4 rounded-2xl border border-stone-200 text-center">
           <p class="text-xs font-bold text-slate-500" id="label-pg-twk">SKOR TWK (PG: 65)</p>
@@ -555,7 +530,7 @@
         </div>
       </div>
 
-      <!-- GRAFIK VISUAL PERBANDINGAN CAPAIAN VS AMBANG BATAS -->
+      <!-- GRAFIK VISUAL CAPAIAN VS AMBANG BATAS -->
       <div class="bg-stone-50 text-slate-900 rounded-2xl p-4 md:p-5 border border-stone-200/80 mb-6 space-y-3">
         <div class="flex justify-between items-center">
           <span class="text-xs font-bold text-purple-950 uppercase tracking-wider">Grafik Capaian vs Ambang Batas (PG)</span>
@@ -586,17 +561,23 @@
         </div>
       </div>
 
+      <!-- DIAGNOSTIK KELEMAHAN PER SUB-MATERI (TAHAP 2) -->
+      <div class="bg-purple-50/70 text-slate-900 rounded-2xl p-4 md:p-5 border border-purple-200 mb-6 space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <span class="text-xs font-bold text-purple-950 uppercase tracking-wider">Diagnostik Penguasaan Sub-Materi</span>
+            <p class="text-[11px] text-slate-600">Rekomendasi otomatis topik yang sudah dikuasai dan topik prioritas belajar ulang.</p>
+          </div>
+          <span id="diagnostik-highlight" class="text-[11px] font-bold bg-purple-950 text-amber-300 px-3 py-1 rounded-lg">Analisis Butir</span>
+        </div>
+        <div id="diagnostik-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs"></div>
+      </div>
+
       <div class="no-print flex flex-wrap justify-between items-center gap-3">
         <div class="flex flex-wrap gap-2.5">
-          <button onclick="location.reload()" class="bg-purple-950 hover:bg-purple-800 text-amber-300 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition">
-            ← Kembali ke Beranda
-          </button>
-          <button onclick="window.print()" class="bg-orange-600 hover:bg-orange-500 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm">
-            🖨 Cetak / Simpan PDF
-          </button>
-          <button onclick="exportRiwayatCSV()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
-            📊 Unduh Excel / CSV
-          </button>
+          <button onclick="location.reload()" class="bg-purple-950 hover:bg-purple-800 text-amber-300 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition">← Kembali ke Beranda</button>
+          <button onclick="window.print()" class="bg-orange-600 hover:bg-orange-500 text-white text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm">🖨 Cetak / Simpan PDF</button>
+          <button onclick="exportRiwayatCSV()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">📊 Unduh Excel / CSV</button>
         </div>
         <p class="text-[11px] themed-muted">UUD 1945 & KepmenPANRB No. 674/2026 • <strong class="owner-name">Dafran Alhadj</strong></p>
       </div>
@@ -628,20 +609,34 @@
     <p class="text-[11px] text-purple-200/70 mt-1">Kisi-Kisi UUD NRI 1945 & KepmenPANRB No. 674/2026 • Seluruh hak cipta aplikasi & bank soal dilindungi.</p>
   </footer>
 
-  <!-- MEMANGGIL 3 FILE BANK SOAL -->
+  <!-- MEMANGGIL FILE BANK SOAL SERI 01 & OPSIONAL SERI 02 -->
   <script src="soal_twk.js"></script>
   <script src="soal_tiu.js"></script>
   <script src="soal_tkp.js"></script>
+  <script src="paket2_twk.js" onerror="this.remove()"></script>
+  <script src="paket2_tiu.js" onerror="this.remove()"></script>
+  <script src="paket2_tkp.js" onerror="this.remove()"></script>
 
   <script>
     const NAMA_PEMILIK_HAK_CIPTA = "Dafran Alhadj";
     const STORAGE_ACTIVE_SESSION = "cat_skd_active_session_2026";
     const STORAGE_THEME = "cat_skd_theme_2026";
 
-    const LIST_TWK = typeof SOAL_TWK !== 'undefined' ? SOAL_TWK : [];
-    const LIST_TIU = typeof SOAL_TIU !== 'undefined' ? SOAL_TIU : [];
-    const LIST_TKP = typeof SOAL_TKP !== 'undefined' ? SOAL_TKP : [];
-    const BANK_SOAL = [...LIST_TWK, ...LIST_TIU, ...LIST_TKP];
+    // TAHAP 3: TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT DI SINI JIKA INGIN REKAP TERPUSAT KE GOOGLE SHEETS
+    const GOOGLE_SCRIPT_URL = "";
+
+    const SERI_1_TWK = typeof SOAL_TWK !== 'undefined' ? SOAL_TWK : [];
+    const SERI_1_TIU = typeof SOAL_TIU !== 'undefined' ? SOAL_TIU : [];
+    const SERI_1_TKP = typeof SOAL_TKP !== 'undefined' ? SOAL_TKP : [];
+
+    const SERI_2_TWK = typeof PAKET2_TWK !== 'undefined' ? PAKET2_TWK : [];
+    const SERI_2_TIU = typeof PAKET2_TIU !== 'undefined' ? PAKET2_TIU : [];
+    const SERI_2_TKP = typeof PAKET2_TKP !== 'undefined' ? PAKET2_TKP : [];
+
+    let LIST_TWK = [...SERI_1_TWK];
+    let LIST_TIU = [...SERI_1_TIU];
+    let LIST_TKP = [...SERI_1_TKP];
+    let BANK_SOAL = [...LIST_TWK, ...LIST_TIU, ...LIST_TKP];
 
     let activeSoal = [];
     let selectedPaket = 'STANDAR';
@@ -655,6 +650,34 @@
     let timerInterval = null;
     let fontSizeLevel = 16;
 
+    // DETEKSI OTOMATIS SUB-MATERI BERDASARKAN KISI-KISI KEPMENPANRB
+    function deteksiTopikSoal(item) {
+      if (item.topik) return item.topik;
+      const teks = ((item.soal || '') + ' ' + (item.pembahasan || '')).toLowerCase();
+      if (item.kategori === 'TWK') {
+        if (teks.includes('uud') || teks.includes('pasal') || teks.includes('mpr') || teks.includes('dpr') || teks.includes('pancasila') || teks.includes('bhineka') || teks.includes('bhinneka') || teks.includes('nkri')) return 'Pilar Negara & UUD 1945';
+        if (teks.includes('integritas') || teks.includes('korupsi') || teks.includes('gratifikasi') || teks.includes('jujur') || teks.includes('kpk')) return 'Integritas';
+        if (teks.includes('bela negara') || teks.includes('ancaman') || teks.includes('kedaulatan') || teks.includes('pertahanan')) return 'Bela Negara';
+        if (teks.includes('kalimat') || teks.includes('ejaan') || teks.includes('paragraf') || teks.includes('ide pokok') || teks.includes('bahasa indonesia')) return 'Bahasa Negara';
+        return 'Nasionalisme';
+      }
+      if (item.kategori === 'TIU') {
+        if (item.isFigural || teks.includes('<svg') || teks.includes('gambar')) return 'Figural';
+        if (teks.includes('semua ') || teks.includes('sebagian ') || teks.includes('simpulan') || teks.includes('silogisme')) return 'Verbal: Silogisme';
+        if (teks.includes('deret') || teks.includes('persentase') || teks.includes('perbandingan') || teks.includes('kecepatan') || teks.includes('rata-rata') || /\d+\s*[\+\-\*\/x=]\s*\d+/.test(teks)) return 'Numerik';
+        return 'Verbal: Analitis';
+      }
+      if (item.kategori === 'TKP') {
+        if (teks.includes('radikal') || teks.includes('intoleran') || teks.includes('ekstrem') || teks.includes('hoaks')) return 'Anti-Radikalisme';
+        if (teks.includes('aplikasi') || teks.includes('sistem digital') || teks.includes('teknologi') || teks.includes('komputer') || teks.includes('daring')) return 'TIK';
+        if (teks.includes('warga') || teks.includes('masyarakat') || teks.includes('loket') || teks.includes('pelayanan') || teks.includes('pemohon')) return 'Pelayanan Publik';
+        if (teks.includes('adat') || teks.includes('budaya') || teks.includes('daerah') || teks.includes('suku') || teks.includes('agama')) return 'Sosial Budaya';
+        if (teks.includes('tim') || teks.includes('rekan') || teks.includes('divisi') || teks.includes('koordinasi') || teks.includes('rapat')) return 'Jejaring Kerja';
+        return 'Profesionalisme';
+      }
+      return item.kategori;
+    }
+
     document.addEventListener('keydown', function(e) {
       if ((e.ctrlKey && ['c', 'u', 's'].includes(e.key.toLowerCase())) || e.key === 'F12') {
         e.preventDefault();
@@ -664,35 +687,56 @@
       if (!examVisible) return;
 
       const key = e.key.toUpperCase();
-      if (['A', 'B', 'C', 'D', 'E'].includes(key)) {
-        pilihJawaban(key);
-      } else if (e.key === 'ArrowRight') {
-        pindahSoal(currentIndex + 1);
-      } else if (e.key === 'ArrowLeft') {
-        pindahSoal(currentIndex - 1);
-      } else if (key === 'R') {
-        toggleRagu();
-      }
+      if (['A', 'B', 'C', 'D', 'E'].includes(key)) pilihJawaban(key);
+      else if (e.key === 'ArrowRight') pindahSoal(currentIndex + 1);
+      else if (e.key === 'ArrowLeft') pindahSoal(currentIndex - 1);
+      else if (key === 'R') toggleRagu();
     });
 
     window.onload = () => {
       document.querySelectorAll('.owner-name').forEach(el => el.innerText = NAMA_PEMILIK_HAK_CIPTA);
-      document.getElementById('stat-twk').innerText = LIST_TWK.length;
-      document.getElementById('stat-tiu').innerText = LIST_TIU.length;
-      document.getElementById('stat-tkp').innerText = LIST_TKP.length;
 
+      // Cek jika file Seri 02 sudah ditambahkan oleh pemilik
+      const seriSelect = document.getElementById('select-seri-bank');
+      if (SERI_2_TWK.length > 0 || SERI_2_TIU.length > 0 || SERI_2_TKP.length > 0) {
+        const opt2 = document.createElement('option');
+        opt2.value = 'SERI_2';
+        opt2.innerText = `Seri 02 — Paket Lanjutan (${SERI_2_TWK.length + SERI_2_TIU.length + SERI_2_TKP.length} Butir)`;
+        seriSelect.appendChild(opt2);
+      }
+
+      updateStatBeranda();
       const savedTheme = localStorage.getItem(STORAGE_THEME) || 'plum';
       setTheme(savedTheme);
-
       cekSesiTersimpan();
       renderRiwayat();
     };
+
+    function updateStatBeranda() {
+      document.getElementById('stat-twk').innerText = LIST_TWK.length;
+      document.getElementById('stat-tiu').innerText = LIST_TIU.length;
+      document.getElementById('stat-tkp').innerText = LIST_TKP.length;
+    }
+
+    function gantiSeriBankSoal() {
+      const val = document.getElementById('select-seri-bank').value;
+      if (val === 'SERI_2') {
+        LIST_TWK = [...SERI_2_TWK];
+        LIST_TIU = [...SERI_2_TIU];
+        LIST_TKP = [...SERI_2_TKP];
+      } else {
+        LIST_TWK = [...SERI_1_TWK];
+        LIST_TIU = [...SERI_1_TIU];
+        LIST_TKP = [...SERI_1_TKP];
+      }
+      BANK_SOAL = [...LIST_TWK, ...LIST_TIU, ...LIST_TKP];
+      updateStatBeranda();
+    }
 
     function setTheme(theme) {
       document.body.classList.remove('theme-dark', 'theme-bkn');
       if (theme === 'dark') document.body.classList.add('theme-dark');
       else if (theme === 'bkn') document.body.classList.add('theme-bkn');
-
       localStorage.setItem(STORAGE_THEME, theme);
 
       ['plum', 'bkn', 'dark'].forEach(t => {
@@ -711,9 +755,7 @@
         const oldHTML = btn.innerHTML;
         btn.innerHTML = '<span>✓</span> <span>Link Tersalin!</span>';
         setTimeout(() => btn.innerHTML = oldHTML, 2200);
-      }).catch(() => {
-        alert("Salin link berikut untuk dibagikan:\n" + url);
-      });
+      }).catch(() => alert("Salin link berikut:\n" + url));
     }
 
     function cekSesiTersimpan() {
@@ -736,14 +778,8 @@
         const payload = {
           namaPeserta: document.getElementById('display-nama').innerText,
           instansi: document.getElementById('input-instansi').value.trim(),
-          selectedPaket,
-          selectedModeKerja,
-          currentIndex,
-          userAnswers,
-          raguFlags,
-          timeRemaining,
-          initialDuration,
-          timeSpentPerSubtest,
+          selectedPaket, selectedModeKerja, currentIndex, userAnswers, raguFlags,
+          timeRemaining, initialDuration, timeSpentPerSubtest,
           activeSoalIds: activeSoal.map(s => s.id)
         };
         localStorage.setItem(STORAGE_ACTIVE_SESSION, JSON.stringify(payload));
@@ -759,7 +795,8 @@
       try {
         const data = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_SESSION));
         if (!data) return;
-        const soalMap = new Map(BANK_SOAL.map(s => [s.id, s]));
+        const semua = [...SERI_1_TWK, ...SERI_1_TIU, ...SERI_1_TKP, ...SERI_2_TWK, ...SERI_2_TIU, ...SERI_2_TKP];
+        const soalMap = new Map(semua.map(s => [s.id, s]));
         activeSoal = data.activeSoalIds.map(id => soalMap.get(id)).filter(Boolean);
         if (activeSoal.length === 0) return;
 
@@ -777,7 +814,6 @@
         document.getElementById('res-meta').innerText = `${data.instansi ? 'Target: ' + data.instansi + ' • ' : ''}Paket: ${selectedPaket} (${activeSoal.length} Butir)`;
         document.getElementById('watermark-text').innerText = `© ${NAMA_PEMILIK_HAK_CIPTA} • ${data.namaPeserta}`;
         document.getElementById('total-soal-aktif').innerText = activeSoal.length;
-        document.getElementById('badge-mode-aktif').innerText = selectedModeKerja === 'CAT' ? 'Ujian CAT Resmi' : 'Belajar Interaktif';
 
         updateTimerDisplay();
         document.getElementById('screen-start').classList.add('hidden');
@@ -788,20 +824,16 @@
         renderNavGrid();
         renderSoal(currentIndex);
         startTimer();
-      } catch (err) {
-        alert("Gagal memulihkan sesi.");
-      }
+      } catch (err) { alert("Gagal memulihkan sesi."); }
     }
 
     function switchTabKatalog(tab) {
       const isPaket = tab === 'paket';
       document.getElementById('katalog-paket').classList.toggle('hidden', !isPaket);
       document.getElementById('katalog-subtes').classList.toggle('hidden', isPaket);
-
       document.getElementById('tab-btn-paket').className = isPaket
         ? 'px-3.5 py-1.5 rounded-lg bg-purple-950 text-amber-300 shadow-sm transition'
         : 'px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-purple-950 transition';
-
       document.getElementById('tab-btn-subtes').className = !isPaket
         ? 'px-3.5 py-1.5 rounded-lg bg-purple-950 text-amber-300 shadow-sm transition'
         : 'px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-purple-950 transition';
@@ -810,15 +842,11 @@
     function pilihPaket(paket, labelText) {
       selectedPaket = paket;
       document.getElementById('summary-paket-label').innerText = labelText;
-
-      const semuaPaket = ['STANDAR', 'TRYOUT100', 'CEPAT50', 'TWK', 'TIU', 'TKP'];
-      semuaPaket.forEach(p => {
+      ['STANDAR', 'TRYOUT100', 'CEPAT50', 'TWK', 'TIU', 'TKP'].forEach(p => {
         const el = document.getElementById(`paket-${p}`);
         if (!el) return;
         const dot = el.querySelector('.rounded-full');
-        if (dot) {
-          dot.className = p === paket ? 'w-2.5 h-2.5 rounded-full bg-purple-800' : 'w-2.5 h-2.5 rounded-full bg-stone-300';
-        }
+        if (dot) dot.className = p === paket ? 'w-2.5 h-2.5 rounded-full bg-purple-800' : 'w-2.5 h-2.5 rounded-full bg-stone-300';
         el.className = p === paket
           ? 'cursor-pointer p-4 rounded-2xl border-2 border-purple-800 bg-purple-50/70 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm'
           : 'cursor-pointer p-4 rounded-2xl border border-stone-200 hover:border-purple-400 bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3';
@@ -852,31 +880,12 @@
         const sliced = list.slice(0, count);
         return doShuffle ? acakArray(sliced) : sliced;
       };
-
-      if (selectedPaket === 'STANDAR') {
-        timeRemaining = initialDuration = 100 * 60;
-        return [...prep(LIST_TWK, 30), ...prep(LIST_TIU, 35), ...prep(LIST_TKP, 45)];
-      }
-      if (selectedPaket === 'TRYOUT100') {
-        timeRemaining = initialDuration = 90 * 60;
-        return [...prep(LIST_TWK, 30), ...prep(LIST_TIU, 35), ...prep(LIST_TKP, 35)];
-      }
-      if (selectedPaket === 'CEPAT50') {
-        timeRemaining = initialDuration = 45 * 60;
-        return [...prep(LIST_TWK, 15), ...prep(LIST_TIU, 15), ...prep(LIST_TKP, 20)];
-      }
-      if (selectedPaket === 'TWK') {
-        timeRemaining = initialDuration = 30 * 60;
-        return prep(LIST_TWK, LIST_TWK.length);
-      }
-      if (selectedPaket === 'TIU') {
-        timeRemaining = initialDuration = 35 * 60;
-        return prep(LIST_TIU, LIST_TIU.length);
-      }
-      if (selectedPaket === 'TKP') {
-        timeRemaining = initialDuration = 35 * 60;
-        return prep(LIST_TKP, LIST_TKP.length);
-      }
+      if (selectedPaket === 'STANDAR') { timeRemaining = initialDuration = 100 * 60; return [...prep(LIST_TWK, 30), ...prep(LIST_TIU, 35), ...prep(LIST_TKP, 45)]; }
+      if (selectedPaket === 'TRYOUT100') { timeRemaining = initialDuration = 90 * 60; return [...prep(LIST_TWK, 30), ...prep(LIST_TIU, 35), ...prep(LIST_TKP, 35)]; }
+      if (selectedPaket === 'CEPAT50') { timeRemaining = initialDuration = 45 * 60; return [...prep(LIST_TWK, 15), ...prep(LIST_TIU, 15), ...prep(LIST_TKP, 20)]; }
+      if (selectedPaket === 'TWK') { timeRemaining = initialDuration = 30 * 60; return prep(LIST_TWK, LIST_TWK.length); }
+      if (selectedPaket === 'TIU') { timeRemaining = initialDuration = 35 * 60; return prep(LIST_TIU, LIST_TIU.length); }
+      if (selectedPaket === 'TKP') { timeRemaining = initialDuration = 35 * 60; return prep(LIST_TKP, LIST_TKP.length); }
       return [...BANK_SOAL];
     }
 
@@ -886,7 +895,6 @@
         alert("Bank soal belum terbaca. Pastikan file soal_twk.js, soal_tiu.js, dan soal_tkp.js ada di folder yang sama.");
         return;
       }
-
       userAnswers = {};
       raguFlags = {};
       timeSpentPerSubtest = { TWK: 0, TIU: 0, TKP: 0 };
@@ -899,10 +907,8 @@
       document.getElementById('res-meta').innerText = `${instansi ? 'Target: ' + instansi + ' • ' : ''}Paket: ${selectedPaket} (${activeSoal.length} Butir) • ${selectedModeKerja === 'CAT' ? 'Ujian CAT Resmi' : 'Belajar Interaktif'}`;
       document.getElementById('watermark-text').innerText = `© ${NAMA_PEMILIK_HAK_CIPTA} • ${nama}`;
       document.getElementById('total-soal-aktif').innerText = activeSoal.length;
-      document.getElementById('badge-mode-aktif').innerText = selectedModeKerja === 'CAT' ? 'Ujian CAT Resmi' : 'Belajar Interaktif';
 
       updateTimerDisplay();
-
       document.getElementById('screen-start').classList.add('hidden');
       document.getElementById('nav-home-tools').classList.add('hidden');
       document.getElementById('screen-exam').classList.remove('hidden');
@@ -925,12 +931,9 @@
       timerInterval = setInterval(() => {
         timeRemaining--;
         const katAktif = activeSoal[currentIndex]?.kategori;
-        if (katAktif && timeSpentPerSubtest[katAktif] !== undefined) {
-          timeSpentPerSubtest[katAktif]++;
-        }
+        if (katAktif && timeSpentPerSubtest[katAktif] !== undefined) timeSpentPerSubtest[katAktif]++;
         updateTimerDisplay();
         if (timeRemaining % 5 === 0) simpanSesiOtomatis();
-
         if (timeRemaining <= 0) {
           clearInterval(timerInterval);
           alert("Waktu ujian telah habis!");
@@ -954,15 +957,14 @@
       const item = activeSoal[index];
       document.getElementById('no-soal').innerText = index + 1;
       document.getElementById('badge-kategori').innerText = item.kategori;
+      document.getElementById('badge-topik').innerText = deteksiTopikSoal(item);
       const teksEl = document.getElementById('teks-soal');
       teksEl.innerHTML = item.soal;
       teksEl.style.fontSize = fontSizeLevel + 'px';
 
       const opsiContainer = document.getElementById('opsi-container');
       opsiContainer.innerHTML = '';
-      opsiContainer.className = item.isFigural
-        ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3'
-        : 'space-y-3';
+      opsiContainer.className = item.isFigural ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3' : 'space-y-3';
 
       const jwbSaatIni = userAnswers[index];
       const kunciTerbaik = Object.keys(item.bobot).reduce((a, b) => item.bobot[a] > item.bobot[b] ? a : b);
@@ -987,14 +989,8 @@
           : `w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ${borderStyle}`;
         btn.onclick = () => pilihJawaban(huruf);
         btn.innerHTML = item.isFigural
-          ? `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition ${
-              isSelected ? 'bg-purple-950 text-amber-300' : 'bg-stone-100 text-slate-700 border border-stone-300'
-            }">${huruf}</span>
-            <div class="flex items-center justify-center">${item.pilihan[huruf]}</div>`
-          : `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 transition ${
-              isSelected ? 'bg-purple-950 text-amber-300' : 'bg-stone-100 text-slate-700 border border-stone-300'
-            }">${huruf}</span>
-            <div class="pt-0.5 text-sm md:text-base leading-snug w-full">${item.pilihan[huruf]}</div>`;
+          ? `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition ${isSelected ? 'bg-purple-950 text-amber-300' : 'bg-stone-100 text-slate-700 border border-stone-300'}">${huruf}</span><div class="flex items-center justify-center">${item.pilihan[huruf]}</div>`
+          : `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 transition ${isSelected ? 'bg-purple-950 text-amber-300' : 'bg-stone-100 text-slate-700 border border-stone-300'}">${huruf}</span><div class="pt-0.5 text-sm md:text-base leading-snug w-full">${item.pilihan[huruf]}</div>`;
         opsiContainer.appendChild(btn);
       });
 
@@ -1015,24 +1011,9 @@
       renderNavGrid();
     }
 
-    function pilihJawaban(huruf) {
-      userAnswers[currentIndex] = huruf;
-      simpanSesiOtomatis();
-      renderSoal(currentIndex);
-    }
-
-    function toggleRagu() {
-      raguFlags[currentIndex] = !raguFlags[currentIndex];
-      simpanSesiOtomatis();
-      renderNavGrid();
-    }
-
-    function pindahSoal(targetIndex) {
-      if (targetIndex >= 0 && targetIndex < activeSoal.length) {
-        renderSoal(targetIndex);
-        simpanSesiOtomatis();
-      }
-    }
+    function pilihJawaban(huruf) { userAnswers[currentIndex] = huruf; simpanSesiOtomatis(); renderSoal(currentIndex); }
+    function toggleRagu() { raguFlags[currentIndex] = !raguFlags[currentIndex]; simpanSesiOtomatis(); renderNavGrid(); }
+    function pindahSoal(targetIndex) { if (targetIndex >= 0 && targetIndex < activeSoal.length) { renderSoal(targetIndex); simpanSesiOtomatis(); } }
 
     function renderNavGrid() {
       const grid = document.getElementById('nav-grid');
@@ -1043,13 +1024,10 @@
         if (userAnswers[idx]) answeredCount++;
         const btn = document.createElement('button');
         btn.innerText = idx + 1;
-
         let colorClass = 'bg-stone-100 text-slate-700 border border-stone-200 hover:bg-stone-200';
         if (raguFlags[idx]) colorClass = 'bg-amber-400 text-purple-950 font-bold border border-amber-500';
         else if (userAnswers[idx]) colorClass = 'bg-purple-800 text-white font-bold border border-purple-900';
-
         if (idx === currentIndex) colorClass += ' ring-2 ring-orange-500 scale-105';
-
         btn.className = `h-9 rounded-xl text-xs transition ${colorClass}`;
         btn.onclick = () => pindahSoal(idx);
         grid.appendChild(btn);
@@ -1087,9 +1065,8 @@
 
       let twk = 0, tiu = 0, tkp = 0;
       let maxTwk = 0, maxTiu = 0, maxTkp = 0;
-      let statTwk = { b: 0, s: 0, k: 0 };
-      let statTiu = { b: 0, s: 0, k: 0 };
-      let statTkp = { max5: 0, terisi: 0 };
+      let statTwk = { b: 0, s: 0, k: 0 }, statTiu = { b: 0, s: 0, k: 0 }, statTkp = { max5: 0, terisi: 0 };
+      const rekapTopik = {};
 
       const pembahasanList = document.getElementById('pembahasan-list');
       pembahasanList.innerHTML = '';
@@ -1097,18 +1074,15 @@
       activeSoal.forEach((item, idx) => {
         const jwb = userAnswers[idx];
         const poin = jwb ? (item.bobot[jwb] || 0) : 0;
+        const topik = deteksiTopikSoal(item);
 
-        if (item.kategori === 'TWK') {
-          twk += poin; maxTwk += 5;
-          if (!jwb) statTwk.k++; else if (poin === 5) statTwk.b++; else statTwk.s++;
-        } else if (item.kategori === 'TIU') {
-          tiu += poin; maxTiu += 5;
-          if (!jwb) statTiu.k++; else if (poin === 5) statTiu.b++; else statTiu.s++;
-        } else if (item.kategori === 'TKP') {
-          tkp += poin; maxTkp += 5;
-          if (jwb) statTkp.terisi++;
-          if (poin === 5) statTkp.max5++;
-        }
+        if (!rekapTopik[topik]) rekapTopik[topik] = { skor: 0, max: 0, kat: item.kategori };
+        rekapTopik[topik].skor += poin;
+        rekapTopik[topik].max += 5;
+
+        if (item.kategori === 'TWK') { twk += poin; maxTwk += 5; if (!jwb) statTwk.k++; else if (poin === 5) statTwk.b++; else statTwk.s++; }
+        else if (item.kategori === 'TIU') { tiu += poin; maxTiu += 5; if (!jwb) statTiu.k++; else if (poin === 5) statTiu.b++; else statTiu.s++; }
+        else if (item.kategori === 'TKP') { tkp += poin; maxTkp += 5; if (jwb) statTkp.terisi++; if (poin === 5) statTkp.max5++; }
 
         const kunciTerbaik = Object.keys(item.bobot).reduce((a, b) => item.bobot[a] > item.bobot[b] ? a : b);
         const rincianBobot = ['A', 'B', 'C', 'D', 'E'].filter(h => item.pilihan[h]).map(h => `${h}(${item.bobot[h]})`).join(' • ');
@@ -1120,9 +1094,10 @@
 
         card.innerHTML = `
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="bg-purple-950 text-amber-300 font-bold px-2.5 py-1 rounded-lg text-xs">No. ${idx + 1}</span>
               <span class="bg-orange-100 text-orange-900 font-bold px-2.5 py-1 rounded-lg text-xs">${item.kategori}</span>
+              <span class="bg-white text-slate-600 font-semibold px-2.5 py-1 rounded-lg text-[11px] border border-stone-200">${topik}</span>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold ${
               poin === 5 ? 'bg-emerald-100 text-emerald-800' : (poin > 0 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800')
@@ -1146,6 +1121,30 @@
         `;
         pembahasanList.appendChild(card);
       });
+
+      // RENDER DIAGNOSTIK SUB-MATERI (TAHAP 2)
+      const diagGrid = document.getElementById('diagnostik-grid');
+      const topikEntries = Object.entries(rekapTopik).map(([namaTopik, v]) => ({
+        nama: namaTopik, kat: v.kat, skor: v.skor, max: v.max,
+        pct: v.max > 0 ? Math.round((v.skor / v.max) * 100) : 0
+      })).sort((a, b) => a.pct - b.pct);
+
+      if (topikEntries.length > 0) {
+        const terlemah = topikEntries[0];
+        document.getElementById('diagnostik-highlight').innerText = `Prioritas Latihan: ${terlemah.nama} (${terlemah.pct}%)`;
+        diagGrid.innerHTML = topikEntries.map(t => `
+          <div class="bg-white p-3 rounded-xl border border-purple-100 flex flex-col justify-between gap-1.5">
+            <div class="flex justify-between items-center gap-1">
+              <span class="font-bold text-slate-800 truncate">${t.nama}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${t.pct >= 75 ? 'bg-emerald-100 text-emerald-800' : (t.pct >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800')}">${t.pct}%</span>
+            </div>
+            <div class="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+              <div class="${t.pct >= 75 ? 'bg-emerald-500' : (t.pct >= 50 ? 'bg-amber-500' : 'bg-rose-500')} h-1.5 rounded-full" style="width: ${t.pct}%"></div>
+            </div>
+            <span class="text-[10px] text-slate-500">${t.kat} • Capaian ${t.skor}/${t.max} poin</span>
+          </div>
+        `).join('');
+      }
 
       const total = twk + tiu + tkp;
       const maxTotal = maxTwk + maxTiu + maxTkp;
@@ -1202,15 +1201,31 @@
         statusEl.innerText = 'BELUM MEMENUHI AMBANG BATAS';
       }
 
-      simpanRiwayat({
+      const hasilPayload = {
         tanggal: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
         nama: document.getElementById('res-nama').innerText,
+        instansi: document.getElementById('input-instansi').value.trim() || '-',
         paket: selectedPaket,
         twk, tiu, tkp,
         rincian: `${twk} / ${tiu} / ${tkp}`,
         total,
         status: isLulusAll ? 'Lulus' : 'Belum PG'
-      });
+      };
+
+      simpanRiwayat(hasilPayload);
+      kirimKeGoogleSheets(hasilPayload);
+    }
+
+    function kirimKeGoogleSheets(payload) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        document.getElementById('cloud-sync-status').classList.remove('hidden');
+      }).catch(() => {});
     }
 
     function filterPembahasan(filter) {
@@ -1258,20 +1273,14 @@
 
     function exportRiwayatCSV() {
       const list = JSON.parse(localStorage.getItem('riwayat_cat_plum_2026') || '[]');
-      if (list.length === 0) {
-        alert("Belum ada data riwayat nilai untuk diekspor.");
-        return;
-      }
+      if (list.length === 0) { alert("Belum ada data riwayat nilai untuk diekspor."); return; }
       const header = ["Tanggal", "Nama Peserta", "Paket", "TWK", "TIU", "TKP", "Total Skor", "Status"];
       const rows = list.map(r => [
-        `"${r.tanggal}"`,
-        `"${r.nama}"`,
-        `"${r.paket}"`,
+        `"${r.tanggal}"`, `"${r.nama}"`, `"${r.paket}"`,
         r.twk ?? r.rincian.split('/')[0].trim(),
         r.tiu ?? r.rincian.split('/')[1].trim(),
         r.tkp ?? r.rincian.split('/')[2].trim(),
-        r.total,
-        `"${r.status}"`
+        r.total, `"${r.status}"`
       ]);
       const csvContent = "data:text/csv;charset=utf-8," + [header.join(","), ...rows.map(e => e.join(","))].join("\n");
       const encodedUri = encodeURI(csvContent);
