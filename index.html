@@ -12,11 +12,11 @@
   <meta property="og:description" content="Latihan Computer Assisted Test (CAT) TWK, TIU, dan TKP mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#3b0764" />
-  <link rel="manifest" href="manifest.json?v=2026.7.0" />
+  <link rel="manifest" href="manifest.json?v=2026.8.0" />
   <script>
     // Otomatis segarkan cache & Service Worker lama saat versi diperbarui
     (function() {
-      const APP_VERSION = "2026.7.0";
+      const APP_VERSION = "2026.8.0";
       try {
         if (localStorage.getItem("cat_app_version") !== APP_VERSION) {
           localStorage.setItem("cat_app_version", APP_VERSION);
@@ -325,10 +325,30 @@
             </div>
           </div>
 
-          <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
-            <input type="checkbox" id="acakSoal" class="w-4 h-4 accent-purple-800 rounded" />
-            <span class="text-xs font-semibold">Acak urutan butir soal di dalam tiap subtes (anti-hafal nomor)</span>
-          </label>
+          <div class="space-y-2 pt-1">
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="acakSoal" class="w-4 h-4 accent-purple-800 rounded" />
+              <span class="text-xs font-semibold">Acak urutan butir soal di dalam tiap subtes (anti-hafal nomor)</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="acakOpsi" class="w-4 h-4 accent-purple-800 rounded" />
+              <span class="text-xs font-semibold">Acak posisi pilihan jawaban (A–E) pada setiap soal</span>
+            </label>
+          </div>
+
+          <!-- Banner Pemulihan Sesi Tertunda -->
+          <div id="boxLanjutSesi" class="hidden p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 space-y-2">
+            <div class="text-xs font-extrabold text-amber-800 dark:text-amber-300">⏳ Ditemukan Sesi Ujian Belum Selesai</div>
+            <p id="infoLanjutSesi" class="text-[11px] theme-muted"></p>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="lanjutkanSesiTertunda()" class="px-3.5 py-1.5 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
+                ▶ Lanjutkan Sesi
+              </button>
+              <button type="button" onclick="hapusSesiTertunda()" class="px-3.5 py-1.5 rounded-xl theme-subtle text-xs font-bold hover:text-red-600 transition">
+                Abaikan
+              </button>
+            </div>
+          </div>
 
           <div class="pt-2 border-t border-stone-200/70 space-y-3">
             <div class="flex items-center justify-between text-xs">
@@ -836,13 +856,15 @@
     function kembaliKeBerandaUtama() {
       const sedangUjian = !document.getElementById('view-exam').classList.contains('hidden');
       if (sedangUjian) {
-        if (!confirm("Anda sedang berada di ruang ujian. Keluar ke Beranda utama? (Sesi ujian saat ini akan dihentikan)")) {
+        if (!confirm("Anda sedang berada di ruang ujian. Keluar ke Beranda utama? (Progres tersimpan otomatis dan dapat dilanjutkan kembali)")) {
           return;
         }
+        simpanSesiAktif();
         clearInterval(timerInterval);
         if (document.fullscreenElement) {
           document.exitFullscreen().catch(() => {});
         }
+        cekSesiTertunda();
       }
       bukaHalaman('beranda');
     }
@@ -1235,6 +1257,100 @@
       return copy;
     }
 
+    // Fungsi Mengacak Pilihan A-E Sekaligus Pemetaan Bobot Nilainya
+    function acakPilihanSoal(item) {
+      const hurufAsli = ['A', 'B', 'C', 'D', 'E'].filter(h => item.pilihan && item.pilihan[h]);
+      const urutanAcak = acakArray(hurufAsli);
+      const pilihanBaru = {};
+      const bobotBaru = {};
+
+      hurufAsli.forEach((hurufTarget, idx) => {
+        const hurufSumber = urutanAcak[idx];
+        pilihanBaru[hurufTarget] = item.pilihan[hurufSumber];
+        bobotBaru[hurufTarget] = item.bobot[hurufSumber];
+      });
+
+      return {
+        ...item,
+        pilihan: pilihanBaru,
+        bobot: bobotBaru
+      };
+    }
+
+    // Auto-Save & Pemulihan Sesi Ujian Tertunda
+    function simpanSesiAktif() {
+      try {
+        if (!daftarSoal || daftarSoal.length === 0) return;
+        const payload = {
+          info: document.getElementById('examUserInfo').textContent,
+          mode: modePengerjaan,
+          daftarSoal,
+          jawabanUser,
+          raguUser,
+          indeksAktif,
+          sisaDetik,
+          waktuSimpan: Date.now()
+        };
+        localStorage.setItem('cat_active_session', JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function cekSesiTertunda() {
+      try {
+        const raw = localStorage.getItem('cat_active_session');
+        const box = document.getElementById('boxLanjutSesi');
+        if (!raw || !box) return;
+        const data = JSON.parse(raw);
+        if (!data.daftarSoal || data.daftarSoal.length === 0) return;
+
+        const terjawab = Object.keys(data.jawabanUser || {}).length;
+        const menitSisa = Math.floor((data.sisaDetik || 0) / 60);
+        document.getElementById('infoLanjutSesi').textContent =
+          `${data.info} • Terjawab ${terjawab}/${data.daftarSoal.length} soal (Sisa ±${menitSisa} menit)`;
+        box.classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    function hapusSesiTertunda() {
+      localStorage.removeItem('cat_active_session');
+      const box = document.getElementById('boxLanjutSesi');
+      if (box) box.classList.add('hidden');
+    }
+
+    function lanjutkanSesiTertunda() {
+      try {
+        const raw = localStorage.getItem('cat_active_session');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+
+        daftarSoal = data.daftarSoal;
+        jawabanUser = data.jawabanUser || {};
+        raguUser = data.raguUser || {};
+        modePengerjaan = data.mode || 'ujian';
+        indeksAktif = data.indeksAktif || 0;
+        sisaDetik = data.sisaDetik || 600;
+        filterNomorAktif = 'all';
+
+        document.getElementById('examUserInfo').textContent = data.info || 'Sesi Lanjutan';
+        document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
+
+        bukaHalaman('exam');
+        if (modePengerjaan === 'ujian') {
+          document.getElementById('timerBox').classList.remove('hidden');
+          mulaiTimer();
+        } else {
+          document.getElementById('timerBox').classList.add('hidden');
+        }
+
+        sinkronTombolFilterNomor();
+        renderGridNomor();
+        tampilkanSoal(indeksAktif);
+      } catch (e) {
+        alert("Gagal memulihkan sesi sebelumnya.");
+      }
+    }
+    cekSesiTertunda();
+
     function ambilBankSoal(pilihSeri) {
       if (pilihSeri === "3") {
         return {
@@ -1266,10 +1382,14 @@
       const gabTIU = acakArray([...bank1.tiu, ...bank2.tiu, ...bank3.tiu]);
       const gabTKP = acakArray([...bank1.tkp, ...bank2.tkp, ...bank3.tkp]);
 
-      const soalKilat = [...gabTWK.slice(0, 3), ...gabTIU.slice(0, 3), ...gabTKP.slice(0, 4)];
+      let soalKilat = [...gabTWK.slice(0, 3), ...gabTIU.slice(0, 3), ...gabTKP.slice(0, 4)];
       if (soalKilat.length === 0) {
         alert("Bank soal belum termuat. Silakan tekan Ctrl + Shift + R untuk memuat ulang halaman.");
         return;
+      }
+
+      if (document.getElementById('acakOpsi').checked) {
+        soalKilat = soalKilat.map(item => acakPilihanSoal(item));
       }
 
       const namaInput = document.getElementById('inputNama').value.trim();
@@ -1296,6 +1416,7 @@
         document.getElementById('timerBox').classList.add('hidden');
       }
 
+      simpanSesiAktif();
       sinkronTombolFilterNomor();
       renderGridNomor();
       tampilkanSoal(0);
@@ -1314,7 +1435,9 @@
         return;
       }
 
-      daftarSoal = mistakes;
+      daftarSoal = document.getElementById('acakOpsi').checked
+        ? mistakes.map(item => acakPilihanSoal(item))
+        : mistakes;
       jawabanUser = {};
       raguUser = {};
       filterNomorAktif = 'all';
@@ -1335,6 +1458,7 @@
         document.getElementById('timerBox').classList.add('hidden');
       }
 
+      simpanSesiAktif();
       sinkronTombolFilterNomor();
       renderGridNomor();
       tampilkanSoal(0);
@@ -1376,6 +1500,10 @@
         return;
       }
 
+      if (document.getElementById('acakOpsi').checked) {
+        daftarSoal = daftarSoal.map(item => acakPilihanSoal(item));
+      }
+
       jawabanUser = {};
       raguUser = {};
       filterNomorAktif = 'all';
@@ -1397,6 +1525,7 @@
         document.getElementById('timerBox').classList.add('hidden');
       }
 
+      simpanSesiAktif();
       sinkronTombolFilterNomor();
       renderGridNomor();
       tampilkanSoal(0);
@@ -1408,6 +1537,9 @@
       timerInterval = setInterval(() => {
         sisaDetik--;
         updateTampilanTimer();
+        if (sisaDetik % 5 === 0) {
+          simpanSesiAktif();
+        }
         if (sisaDetik === 300) {
           bunyiNada(880, 0.25, 'triangle');
         }
@@ -1494,18 +1626,21 @@
     function pilihJawaban(huruf) {
       jawabanUser[indeksAktif] = huruf;
       bunyiNada(560, 0.05);
+      simpanSesiAktif();
       tampilkanSoal(indeksAktif);
     }
 
     function hapusJawaban() {
       delete jawabanUser[indeksAktif];
       bunyiNada(360, 0.05);
+      simpanSesiAktif();
       tampilkanSoal(indeksAktif);
     }
 
     function toggleRagu() {
       raguUser[indeksAktif] = !raguUser[indeksAktif];
       bunyiNada(440, 0.06);
+      simpanSesiAktif();
       renderGridNomor();
     }
 
@@ -1608,6 +1743,7 @@
 
     function selesaiUjian() {
       clearInterval(timerInterval);
+      hapusSesiTertunda();
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
