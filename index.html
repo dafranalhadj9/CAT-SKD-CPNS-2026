@@ -12,11 +12,11 @@
   <meta property="og:description" content="Latihan Computer Assisted Test (CAT) TWK, TIU, dan TKP mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#3b0764" />
-  <link rel="manifest" href="manifest.json?v=2026.5.0" />
+  <link rel="manifest" href="manifest.json?v=2026.6.0" />
   <script>
     // Otomatis segarkan cache & Service Worker lama saat versi diperbarui
     (function() {
-      const APP_VERSION = "2026.5.0";
+      const APP_VERSION = "2026.6.0";
       try {
         if (localStorage.getItem("cat_app_version") !== APP_VERSION) {
           localStorage.setItem("cat_app_version", APP_VERSION);
@@ -126,7 +126,6 @@
     <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
       <!-- Baris 1: Logo Klik-Beranda + Pengaturan Tema & Aksi -->
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Klik Logo / Judul selalu kembali ke Beranda awal -->
         <button type="button" onclick="kembaliKeBerandaUtama()" class="flex items-center gap-3 text-left group focus:outline-none" title="Klik untuk kembali ke Beranda">
           <div class="w-10 h-10 rounded-xl btn-primary flex items-center justify-center font-extrabold text-sm shadow group-hover:scale-105 transition-transform">
             SKD
@@ -197,6 +196,9 @@
             <span id="tanggalHariIniBadge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">
               Standar UUD NRI 1945
             </span>
+            <span id="streakBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-300/40">
+              🔥 Streak: 0 Hari
+            </span>
           </div>
           <h2 class="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight">
             Simulasi CAT SKD CPNS 2026
@@ -225,31 +227,41 @@
         </div>
       </div>
 
-      <!-- Bilah Cepat Akses Materi & Progres -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <button type="button" onclick="bukaHalaman('glosarium')" class="theme-card rounded-2xl p-4 text-left hover:border-purple-500 transition flex items-center justify-between gap-3 shadow-xs">
+      <!-- Bilah Cepat 4 Kartu Aksi -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Kartu Baru: Tantangan Kilat 10 Soal -->
+        <button type="button" onclick="mulaiTantanganKilat()" class="theme-card rounded-2xl p-4 text-left border-l-4 border-l-orange-500 hover:border-orange-500 transition flex items-center justify-between gap-2.5 shadow-xs">
           <div>
-            <div class="text-[11px] font-extrabold text-orange-600 uppercase">PEMANASAN 3 MENIT</div>
-            <div class="text-sm font-extrabold mt-0.5">📚 Buka Saku Materi & Rumus</div>
-            <div class="text-xs theme-muted">Pasal UUD 1945, silogisme & trik TKP</div>
+            <div class="text-[11px] font-extrabold text-orange-600 uppercase">⚡ DAILY SPRINT 8 MENIT</div>
+            <div class="text-sm font-extrabold mt-0.5">Tantangan Kilat 10 Soal</div>
+            <div class="text-xs theme-muted">3 TWK + 3 TIU + 4 TKP acak</div>
+          </div>
+          <span class="text-lg font-extrabold text-orange-600">→</span>
+        </button>
+
+        <button type="button" onclick="bukaHalaman('glosarium')" class="theme-card rounded-2xl p-4 text-left hover:border-purple-500 transition flex items-center justify-between gap-2.5 shadow-xs">
+          <div>
+            <div class="text-[11px] font-extrabold text-purple-600 uppercase">PEMANASAN 3 MENIT</div>
+            <div class="text-sm font-extrabold mt-0.5">📚 Saku Materi & Rumus</div>
+            <div class="text-xs theme-muted">Pasal UUD 1945 & trik cepat</div>
           </div>
           <span class="text-lg font-extrabold theme-muted">→</span>
         </button>
 
-        <button type="button" onclick="bukaHalaman('progres')" class="theme-card rounded-2xl p-4 text-left hover:border-purple-500 transition flex items-center justify-between gap-3 shadow-xs">
+        <button type="button" onclick="bukaHalaman('progres')" class="theme-card rounded-2xl p-4 text-left hover:border-purple-500 transition flex items-center justify-between gap-2.5 shadow-xs">
           <div>
             <div class="text-[11px] font-extrabold text-purple-600 uppercase">EVALUASI MANDIRI</div>
-            <div class="text-sm font-extrabold mt-0.5">📈 Grafik Skor & Soal Salah</div>
+            <div class="text-sm font-extrabold mt-0.5">📈 Grafik Skor & Riwayat</div>
             <div id="ringkasProgresMini" class="text-xs theme-muted">Lihat riwayat latihan Anda</div>
           </div>
           <span class="text-lg font-extrabold theme-muted">→</span>
         </button>
 
-        <button type="button" onclick="mulaiLatihanSalah()" id="cardCepatSalah" class="theme-card rounded-2xl p-4 text-left hover:border-red-500 transition flex items-center justify-between gap-3 shadow-xs">
+        <button type="button" onclick="mulaiLatihanSalah()" id="cardCepatSalah" class="theme-card rounded-2xl p-4 text-left hover:border-red-500 transition flex items-center justify-between gap-2.5 shadow-xs">
           <div>
             <div class="text-[11px] font-extrabold text-red-600 uppercase">PERBAIKAN TARGET</div>
             <div class="text-sm font-extrabold mt-0.5">🎯 Tuntaskan Soal Keliru</div>
-            <div id="infoJumlahSalahMini" class="text-xs theme-muted">Otomatis terisi setelah sesi ujian</div>
+            <div id="infoJumlahSalahMini" class="text-xs theme-muted">Otomatis terisi setelah sesi</div>
           </div>
           <span class="text-lg font-extrabold theme-muted">→</span>
         </button>
@@ -792,7 +804,6 @@
       const targetView = document.getElementById('view-' + namaHalaman);
       if (targetView) targetView.classList.remove('hidden');
 
-      // Sembunyikan bilah menu utama saat sedang berada di dalam ruang ujian
       const menuBar = document.getElementById('mainMenuBar');
       if (namaHalaman === 'exam') {
         menuBar.classList.add('hidden');
@@ -800,7 +811,6 @@
         menuBar.classList.remove('hidden');
       }
 
-      // Tandai tombol menu aktif
       SEMUA_MENU.forEach(m => {
         const btn = document.getElementById('menu-' + m);
         if (!btn) return;
@@ -820,7 +830,6 @@
     }
 
     function kembaliKeBerandaUtama() {
-      // Jika sedang di tengah ruang ujian, beri konfirmasi agar jawaban tidak hilang tidak sengaja
       const sedangUjian = !document.getElementById('view-exam').classList.contains('hidden');
       if (sedangUjian) {
         if (!confirm("Anda sedang berada di ruang ujian. Keluar ke Beranda utama? (Sesi ujian saat ini akan dihentikan)")) {
@@ -833,6 +842,49 @@
       }
       bukaHalaman('beranda');
     }
+
+    // Penghitung Streak Harian
+    function dapatkanKodeHari(offsetHari = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetHari);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function perbaruiTampilanStreak() {
+      try {
+        const raw = localStorage.getItem('cat_daily_streak');
+        const badge = document.getElementById('streakBadge');
+        if (!raw) {
+          badge.textContent = "🔥 Streak: 0 Hari";
+          return;
+        }
+        const data = JSON.parse(raw);
+        const hariIni = dapatkanKodeHari(0);
+        const kemarin = dapatkanKodeHari(-1);
+        const aktif = (data.lastDate === hariIni || data.lastDate === kemarin) ? (data.count || 0) : 0;
+        badge.textContent = `🔥 Streak: ${aktif} Hari`;
+      } catch (e) {}
+    }
+
+    function catatLatihanHariIni() {
+      try {
+        const hariIni = dapatkanKodeHari(0);
+        const kemarin = dapatkanKodeHari(-1);
+        const raw = localStorage.getItem('cat_daily_streak');
+        let count = 1;
+        if (raw) {
+          const prev = JSON.parse(raw);
+          if (prev.lastDate === hariIni) {
+            count = prev.count || 1;
+          } else if (prev.lastDate === kemarin) {
+            count = (prev.count || 0) + 1;
+          }
+        }
+        localStorage.setItem('cat_daily_streak', JSON.stringify({ lastDate: hariIni, count }));
+        perbaruiTampilanStreak();
+      } catch (e) {}
+    }
+    perbaruiTampilanStreak();
 
     // Data Glosarium & Rumus Cepat SKD
     const DATA_GLOSARIUM = [
@@ -976,7 +1028,7 @@
         } else {
           btnSalah.classList.add('hidden');
           badgeMenuSalah.classList.add('hidden');
-          infoJumlahSalahMini.textContent = "Otomatis terisi setelah sesi ujian";
+          infoJumlahSalahMini.textContent = "Otomatis terisi setelah sesi";
         }
 
         if (!raw) {
@@ -986,7 +1038,7 @@
         }
 
         const data = JSON.parse(raw);
-        if (data.nama) document.getElementById('inputNama').value = data.nama;
+        if (data.nama && data.nama !== 'Peserta Kilat') document.getElementById('inputNama').value = data.nama;
         if (data.instansi && data.instansi !== 'Umum') document.getElementById('inputInstansi').value = data.instansi;
         if (data.targetSkor) document.getElementById('inputTargetSkor').value = data.targetSkor;
 
@@ -999,7 +1051,6 @@
         const catatanEl = document.getElementById('catatanSesiTerakhir');
         catatanEl.textContent = data.catatan ? `Catatan: "${data.catatan}"` : '';
 
-        // Render Grafik 5 Sesi Terakhir
         const history = rawHistory ? JSON.parse(rawHistory) : [data];
         const wadahGrafik = document.getElementById('wadahGrafikRiwayat');
         wadahGrafik.innerHTML = '';
@@ -1035,11 +1086,13 @@
     muatSesiTerakhir();
 
     function hapusRiwayatLokal() {
-      if (!confirm("Hapus riwayat grafik skor dan bank soal salah di browser ini?")) return;
+      if (!confirm("Hapus riwayat grafik skor, streak harian, dan bank soal salah di browser ini?")) return;
       localStorage.removeItem('cat_last_session');
       localStorage.removeItem('cat_score_history');
       localStorage.removeItem('cat_mistake_bank');
+      localStorage.removeItem('cat_daily_streak');
       document.getElementById('ringkasProgresMini').textContent = "Lihat riwayat latihan Anda";
+      perbaruiTampilanStreak();
       muatSesiTerakhir();
     }
 
@@ -1190,6 +1243,50 @@
       const p1TIU = typeof SOAL_TIU !== "undefined" ? SOAL_TIU : (typeof tiu !== "undefined" ? tiu : (typeof PAKET1_TIU !== "undefined" ? PAKET1_TIU : []));
       const p1TKP = typeof SOAL_TKP !== "undefined" ? SOAL_TKP : (typeof tkp !== "undefined" ? tkp : (typeof PAKET1_TKP !== "undefined" ? PAKET1_TKP : []));
       return { twk: p1TWK, tiu: p1TIU, tkp: p1TKP };
+    }
+
+    // Tantangan Kilat 10 Soal (8 Menit) - Gabungan Acak Paket 01 & Paket 02
+    function mulaiTantanganKilat() {
+      const bank1 = ambilBankSoal("1");
+      const bank2 = ambilBankSoal("2");
+
+      const gabTWK = acakArray([...bank1.twk, ...bank2.twk]);
+      const gabTIU = acakArray([...bank1.tiu, ...bank2.tiu]);
+      const gabTKP = acakArray([...bank1.tkp, ...bank2.tkp]);
+
+      const soalKilat = [...gabTWK.slice(0, 3), ...gabTIU.slice(0, 3), ...gabTKP.slice(0, 4)];
+      if (soalKilat.length === 0) {
+        alert("Bank soal belum termuat. Silakan tekan Ctrl + Shift + R untuk memuat ulang halaman.");
+        return;
+      }
+
+      const namaInput = document.getElementById('inputNama').value.trim();
+      const nama = namaInput || "Peserta Kilat";
+      const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
+
+      daftarSoal = soalKilat;
+      jawabanUser = {};
+      raguUser = {};
+      filterNomorAktif = 'all';
+      indeksAktif = 0;
+      sisaDetik = 8 * 60;
+
+      document.getElementById('examUserInfo').textContent = `${nama} (${instansi}) • ⚡ Tantangan Kilat 10 Soal`;
+      document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
+
+      bukaHalaman('exam');
+      bunyiNada(720, 0.12);
+
+      if (modePengerjaan === 'ujian') {
+        document.getElementById('timerBox').classList.remove('hidden');
+        mulaiTimer();
+      } else {
+        document.getElementById('timerBox').classList.add('hidden');
+      }
+
+      sinkronTombolFilterNomor();
+      renderGridNomor();
+      tampilkanSoal(0);
     }
 
     // Mode Khusus Latihan Soal Salah / Kurang Optimal
@@ -1525,19 +1622,21 @@
       });
 
       const totalSkor = skorTWK + skorTIU + skorTKP;
-      const nama = document.getElementById('inputNama').value.trim();
+      const isKilat = daftarSoal.length === 10 && document.getElementById('examUserInfo').textContent.includes('Tantangan Kilat');
+      const nama = document.getElementById('inputNama').value.trim() || (isKilat ? "Peserta Kilat" : "Peserta");
       const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
-      const targetSkor = parseInt(document.getElementById('inputTargetSkor').value, 10) || 420;
+      const targetSkor = isKilat ? 40 : (parseInt(document.getElementById('inputTargetSkor').value, 10) || 420);
       const pilihSeri = document.getElementById('seriPaket').value;
+      const labelPaket = isKilat ? "Tantangan Kilat (10 Soal)" : `Paket 0${pilihSeri} • ${configPaket.label}`;
 
-      const lulusPG = configPaket.jenis === 'full'
+      const lulusPG = (!isKilat && configPaket.jenis === 'full' && daftarSoal.length === 110)
         ? (skorTWK >= 65 && skorTIU >= 80 && skorTKP >= 166)
         : (totalSkor >= Math.round(daftarSoal.length * 5 * 0.6));
 
       hasilTerakhir = {
         nama,
         instansi,
-        paket: `Paket 0${pilihSeri} • ${configPaket.label}`,
+        paket: labelPaket,
         twk: skorTWK,
         tiu: skorTIU,
         tkp: skorTKP,
@@ -1549,6 +1648,8 @@
 
       document.getElementById('inputCatatanRefleksi').value = '';
       document.getElementById('statusCatatanRefleksi').textContent = '';
+
+      catatLatihanHariIni();
 
       try {
         localStorage.setItem('cat_last_session', JSON.stringify(hasilTerakhir));
@@ -1574,7 +1675,7 @@
       setTimeout(() => bunyiNada(1046, 0.25), 140);
 
       document.getElementById('resNama').textContent = nama;
-      document.getElementById('resMeta').textContent = `${instansi} • Paket 0${pilihSeri} (${configPaket.label})`;
+      document.getElementById('resMeta').textContent = `${instansi} • ${labelPaket}`;
 
       const selisihTarget = totalSkor - targetSkor;
       document.getElementById('resTargetInfo').textContent = selisihTarget >= 0
@@ -1586,16 +1687,22 @@
       document.getElementById('resTKP').textContent = skorTKP;
       document.getElementById('resTotal').textContent = totalSkor;
 
-      document.getElementById('statusTWK').innerHTML = skorTWK >= 65 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
-      document.getElementById('statusTIU').innerHTML = skorTIU >= 80 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
-      document.getElementById('statusTKP').innerHTML = skorTKP >= 166 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
+      if (daftarSoal.length === 110 && !isKilat) {
+        document.getElementById('statusTWK').innerHTML = skorTWK >= 65 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
+        document.getElementById('statusTIU').innerHTML = skorTIU >= 80 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
+        document.getElementById('statusTKP').innerHTML = skorTKP >= 166 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
+      } else {
+        document.getElementById('statusTWK').innerHTML = '<span class="theme-muted">Sesi Parsial</span>';
+        document.getElementById('statusTIU').innerHTML = '<span class="theme-muted">Sesi Parsial</span>';
+        document.getElementById('statusTKP').innerHTML = '<span class="theme-muted">Sesi Parsial</span>';
+      }
 
       const badge = document.getElementById('resBadgeStatus');
       if (lulusPG) {
-        badge.textContent = "🎉 LULUS AMBANG BATAS (PASSING GRADE)";
+        badge.textContent = "🎉 MEMENUHI TARGET / AMBANG BATAS";
         badge.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
       } else {
-        badge.textContent = "⚠️ BELUM MEMENUHI AMBANG BATAS";
+        badge.textContent = "⚠️ PERLU PENINGKATAN SKOR";
         badge.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm bg-amber-100 text-amber-800 border border-amber-300";
       }
 
@@ -1625,7 +1732,7 @@
           body: JSON.stringify({
             nama,
             instansi,
-            paket: `Paket 0${pilihSeri} - ${configPaket.label}`,
+            paket: labelPaket,
             twk: skorTWK,
             tiu: skorTIU,
             tkp: skorTKP,
@@ -1689,7 +1796,7 @@
       ctx.fillStyle = hasilTerakhir.lulus ? '#6ee7b7' : '#fcd34d';
       ctx.font = 'bold 20px sans-serif';
       ctx.fillText(
-        hasilTerakhir.lulus ? 'STATUS: LULUS AMBANG BATAS (PASSING GRADE)' : 'STATUS: BELUM MEMENUHI AMBANG BATAS',
+        hasilTerakhir.lulus ? 'STATUS: MEMENUHI TARGET / AMBANG BATAS' : 'STATUS: PERLU PENINGKATAN SKOR',
         68, 390
       );
 
