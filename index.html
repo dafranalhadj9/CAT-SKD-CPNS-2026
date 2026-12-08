@@ -1,1237 +1,516 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="plum">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>Simulasi CAT SKD CPNS 2026 • Kisi-Kisi UUD 1945 & KepmenPANRB</title>
-  <meta name="description" content="Perangkat latihan berbasis Computer Assisted Test (CAT) SKD CPNS 2026 oleh Dafran Alhadj mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
-  <meta property="og:title" content="Simulasi CAT SKD CPNS 2026 — Dafran Alhadj" />
-  <meta property="og:description" content="Latihan Computer Assisted Test (CAT) TWK, TIU, dan TKP mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#3b0764" />
-  <link rel="manifest" href="manifest.json?v=2026.6.0" />
-  <script>
-    // Otomatis segarkan cache & Service Worker lama saat versi diperbarui
-    (function() {
-      const APP_VERSION = "2026.6.0";
-      try {
-        if (localStorage.getItem("cat_app_version") !== APP_VERSION) {
-          localStorage.setItem("cat_app_version", APP_VERSION);
-          if ("caches" in window) {
-            caches.keys().then(function(names) {
-              names.forEach(function(name) { caches.delete(name); });
-            });
-          }
-          if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function(regs) {
-              regs.forEach(function(reg) { reg.update(); });
-            });
-          }
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <meta name="version" content="2026.7.0" />
+  <title>CAT SKD CPNS 2026 — Simulasi Resmi Berbasis Kisi-Kisi KemenPANRB</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
-      svg: { fontCache: 'global' }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX untuk Rendering Rumus Matematika & Perbandingan Kuantitatif -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
   <style>
-    :root, [data-theme="plum"] {
-      --bg-page: #faf8fc;
-      --bg-card: #ffffff;
-      --bg-subtle: #f4effa;
-      --border-card: #e5daf2;
-      --text-main: #1e1b2e;
-      --text-muted: #5b5570;
-      --accent-primary: #3b0764;
-      --accent-secondary: #ea580c;
-      --hero-grad: linear-gradient(135deg, #2e0652 0%, #4c1d95 55%, #9a3412 100%);
-    }
-    [data-theme="bkn"] {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #e2e8f0;
-      --border-card: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent-primary: #1e3a8a;
-      --accent-secondary: #0284c7;
-      --hero-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0369a1 100%);
-    }
-    [data-theme="dark"] {
-      --bg-page: #0f1117;
-      --bg-card: #181b24;
-      --bg-subtle: #222634;
-      --border-card: #2f3547;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-primary: #7c3aed;
-      --accent-secondary: #f97316;
-      --hero-grad: linear-gradient(135deg, #1e1b4b 0%, #311042 60%, #7c2d12 100%);
-    }
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      transition: background-color 0.25s, color 0.25s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf8f5;
+      color: #1e1b2e;
     }
-    .theme-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
     }
-    .theme-subtle {
-      background-color: var(--bg-subtle);
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(59, 7, 100, 0.12);
+      box-shadow: 0 10px 30px -10px rgba(30, 27, 46, 0.08);
     }
-    .theme-muted {
-      color: var(--text-muted);
+    .nav-btn-grid::-webkit-scrollbar {
+      width: 6px;
     }
-    .hero-banner {
-      background: var(--hero-grad);
+    .nav-btn-grid::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
     }
-    .btn-primary {
-      background-color: var(--accent-primary);
-      color: #ffffff;
+    .opsi-radio:hover {
+      border-color: #6b21a8;
+      background-color: #faf5ff;
     }
-    .btn-cta {
-      background-color: var(--accent-secondary);
-      color: #ffffff;
-    }
-    .radio-active {
-      border: 2px solid var(--accent-primary) !important;
-      background-color: var(--bg-subtle);
-    }
-    .nav-pill-active {
-      background-color: var(--accent-primary);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(59, 7, 100, 0.18);
-    }
-    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
-      background-color: #222634;
-      color: #f1f5f9;
-      border-color: #3b4259;
+    .opsi-terpilih {
+      border-color: #581c87 !important;
+      background-color: #f3e8ff !important;
+      box-shadow: 0 0 0 2px rgba(88, 28, 135, 0.2);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TOP NAVBAR -->
-  <header class="theme-card sticky top-0 z-40 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
-      <!-- Baris 1: Logo Klik-Beranda + Pengaturan Tema & Aksi -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onclick="kembaliKeBerandaUtama()" class="flex items-center gap-3 text-left group focus:outline-none" title="Klik untuk kembali ke Beranda">
-          <div class="w-10 h-10 rounded-xl btn-primary flex items-center justify-center font-extrabold text-sm shadow group-hover:scale-105 transition-transform">
-            SKD
+  <!-- HEADER UTAMA -->
+  <header class="bg-[#2e064d] text-white border-b border-purple-900/50 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center font-extrabold text-white text-lg shadow">
+          CAT
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none">SIMULASI CAT SKD CPNS 2026</h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">
+              KepmenPANRB 674/2026
+            </span>
           </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-extrabold text-base md:text-lg tracking-tight group-hover:text-orange-600 transition-colors">
-                CAT SKD CPNS 2026
-              </span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">
-                KepmenPANRB No. 674/2026
-              </span>
-            </div>
-            <p class="text-xs theme-muted">Kisi-Kisi UUD 1945 • Karya <strong>Dafran Alhadj</strong></p>
-          </div>
-        </button>
-
-        <!-- Theme Switcher & Actions -->
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="flex items-center theme-subtle p-1 rounded-full border border-stone-300/60 text-xs font-semibold">
-            <button onclick="setTheme('plum')" id="btn-theme-plum" class="px-3 py-1 rounded-full transition">Plum</button>
-            <button onclick="setTheme('bkn')" id="btn-theme-bkn" class="px-3 py-1 rounded-full transition">CAT BKN</button>
-            <button onclick="setTheme('dark')" id="btn-theme-dark" class="px-3 py-1 rounded-full transition">🌙 Gelap</button>
-          </div>
-          <button onclick="toggleAudio()" id="btnAudio" class="theme-card px-3 py-1.5 rounded-xl text-xs font-bold hover:opacity-80 transition" title="Aktifkan/Matikan Efek Suara">
-            🔊 Suara: ON
-          </button>
-          <button onclick="shareLink()" class="theme-card px-3 py-1.5 rounded-xl text-xs font-bold hover:opacity-80 transition flex items-center gap-1.5">
-            🔗 Bagikan Link
-          </button>
-          <button id="btnInstallPWA" onclick="installPWA()" class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5 shadow-sm">
-            ⬇ Unduh Offline
-          </button>
+          <p class="text-xs text-purple-200 mt-0.5">Computer Assisted Test • TWK • TIU • TKP (330 Butir Soal)</p>
         </div>
       </div>
 
-      <!-- Baris 2: Menu Navigasi Halaman Utama -->
-      <nav id="mainMenuBar" class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-stone-200/60 text-xs font-bold">
-        <button type="button" onclick="bukaHalaman('beranda')" id="menu-beranda" class="nav-pill-active px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0">
-          🏛️ Beranda Simulasi
+      <div class="flex items-center gap-2.5">
+        <span id="statusSimpanBadge" class="hidden text-xs bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-1 rounded-lg font-medium">
+          Progres Tersimpan
+        </span>
+        <button onclick="kembaliKeBeranda()" id="btnBerandaHeader" class="hidden text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+          Beranda
         </button>
-        <button type="button" onclick="bukaHalaman('glosarium')" id="menu-glosarium" class="theme-subtle px-3.5 py-2 rounded-xl hover:opacity-85 transition flex items-center gap-1.5 shrink-0">
-          📚 Saku Materi & Glosarium
-        </button>
-        <button type="button" onclick="bukaHalaman('progres')" id="menu-progres" class="theme-subtle px-3.5 py-2 rounded-xl hover:opacity-85 transition flex items-center gap-1.5 shrink-0">
-          📈 Progres & Soal Salah
-          <span id="badgeMenuSalah" class="hidden px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px]">0</span>
-        </button>
-        <button type="button" onclick="bukaHalaman('dukungan')" id="menu-dukungan" class="theme-subtle px-3.5 py-2 rounded-xl hover:opacity-85 transition flex items-center gap-1.5 shrink-0">
-          ☕ Apresiasi & Info
-        </button>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
-    <!-- ==================== VIEW 1: BERANDA SIMULASI ==================== -->
-    <section id="view-beranda" class="space-y-6">
-      <!-- Hero Banner -->
-      <div class="hero-banner rounded-3xl p-6 md:p-8 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="max-w-2xl space-y-2.5">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="sapaanWaktu" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
-              ✦ Selamat Datang Pejuang NIP 2026
-            </span>
-            <span id="tanggalHariIniBadge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">
-              Standar UUD NRI 1945
-            </span>
-            <span id="streakBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-300/40">
-              🔥 Streak: 0 Hari
-            </span>
-          </div>
-          <h2 class="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight">
-            Simulasi CAT SKD CPNS 2026
-          </h2>
-          <p class="text-sm md:text-base text-white/90 leading-relaxed">
-            Perangkat latihan berbasis Computer Assisted Test (CAT) yang disusun oleh <strong class="text-amber-300">Dafran Alhadj</strong> mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945.
-          </p>
-        </div>
+    <!-- ==================== TAMPILAN 1: BERANDA / LOBBY ==================== -->
+    <section id="viewLobby" class="space-y-6">
 
-        <div class="grid grid-cols-3 gap-3 w-full lg:w-auto shrink-0">
-          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3.5 text-center min-w-[88px]">
-            <div class="text-xs font-bold text-amber-200">TWK</div>
-            <div class="text-2xl font-extrabold my-0.5">30</div>
-            <div class="text-[11px] text-white/80">PG: 65</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3.5 text-center min-w-[88px]">
-            <div class="text-xs font-bold text-amber-200">TIU</div>
-            <div class="text-2xl font-extrabold my-0.5">35</div>
-            <div class="text-[11px] text-white/80">PG: 80</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-3.5 text-center min-w-[88px]">
-            <div class="text-xs font-bold text-amber-200">TKP</div>
-            <div class="text-2xl font-extrabold my-0.5">45</div>
-            <div class="text-[11px] text-white/80">PG: 166</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bilah Cepat 4 Kartu Aksi -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <!-- Kartu Baru: Tantangan Kilat 10 Soal -->
-        <button type="button" onclick="mulaiTantanganKilat()" class="theme-card rounded-2xl p-4 text-left border-l-4 border-l-orange-500 hover:border-orange-500 transition flex items-center justify-between gap-2.5 shadow-xs">
-          <div>
-            <div class="text-[11px] font-extrabold text-orange-600 uppercase">⚡ DAILY SPRINT 8 MENIT</div>
-            <div class="text-sm font-extrabold mt-0.5">Tantangan Kilat 10 Soal</div>
-            <div class="text-xs theme-muted">3 TWK + 3 TIU + 4 TKP acak</div>
-          </div>
-          <span class="text-lg font-extrabold text-orange-600">→</span>
-        </button>
-
-        <button type="button" onclick="bukaHalaman('glosarium')" class="theme-card rounded-2xl p-4 text-left hover:border-purple-500 transition flex items-center justify-between gap-2.5 shadow-xs">
-          <div>
-            <div class="text-[11px] font-extrabold text-purple-600 uppercase">PEMANASAN 3 MENIT</div>
-            <div class="text-sm font-extrabold mt-0.5">📚 Saku Materi & Rumus</div>
-            <div class="text-xs theme-muted">Pasal UUD 1945 & trik cepat</div>
-          </div>
-          <span class="text-lg font-extrabold theme-muted">→</span>
-        </button>
-
-        <button type="button" onclick="bukaHalaman('progres')" class="theme-card rounded-2xl p-4 text-left hover:border-purple-500 transition flex items-center justify-between gap-2.5 shadow-xs">
-          <div>
-            <div class="text-[11px] font-extrabold text-purple-600 uppercase">EVALUASI MANDIRI</div>
-            <div class="text-sm font-extrabold mt-0.5">📈 Grafik Skor & Riwayat</div>
-            <div id="ringkasProgresMini" class="text-xs theme-muted">Lihat riwayat latihan Anda</div>
-          </div>
-          <span class="text-lg font-extrabold theme-muted">→</span>
-        </button>
-
-        <button type="button" onclick="mulaiLatihanSalah()" id="cardCepatSalah" class="theme-card rounded-2xl p-4 text-left hover:border-red-500 transition flex items-center justify-between gap-2.5 shadow-xs">
-          <div>
-            <div class="text-[11px] font-extrabold text-red-600 uppercase">PERBAIKAN TARGET</div>
-            <div class="text-sm font-extrabold mt-0.5">🎯 Tuntaskan Soal Keliru</div>
-            <div id="infoJumlahSalahMini" class="text-xs theme-muted">Otomatis terisi setelah sesi</div>
-          </div>
-          <span class="text-lg font-extrabold theme-muted">→</span>
-        </button>
-      </div>
-
-      <!-- Two Columns Setup -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Column: Langkah Pertama -->
-        <div class="lg:col-span-5 theme-card rounded-3xl p-6 shadow-sm space-y-4">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">LANGKAH PERTAMA</span>
-            <h3 class="text-lg font-extrabold mt-0.5">Data Peserta & Metode Latihan</h3>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold mb-1.5">Nama Peserta <span class="text-red-500">*</span></label>
-            <input type="text" id="inputNama" placeholder="Masukkan nama lengkap Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold mb-1.5">Target Instansi / Formasi</label>
-              <input type="text" id="inputInstansi" placeholder="Contoh: Dosen / Guru" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1.5">Target Skor Sesi Ini</label>
-              <input type="number" id="inputTargetSkor" value="420" min="50" max="550" step="5" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-600" />
-            </div>
-          </div>
-
-          <!-- Pilihan Paket Bank Soal -->
-          <div>
-            <label class="block text-xs font-bold mb-1.5">Pilih Paket Bank Soal</label>
-            <select id="seriPaket" onchange="updateRingkasan()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-600">
-              <option value="1">Paket 01 — Standar BKN</option>
-              <option value="2">Paket 02 — Standar BKN</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold mb-2">Metode Pengerjaan</label>
-            <div class="space-y-2.5">
-              <label id="card-mode-ujian" onclick="pilihMode('ujian')" class="block p-3.5 rounded-2xl border border-stone-300 cursor-pointer radio-active transition">
-                <div class="flex items-center gap-2.5">
-                  <input type="radio" name="modeKerja" value="ujian" checked class="accent-purple-800" />
-                  <span class="font-bold text-sm">Ujian CAT Resmi</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md btn-primary">Timer Aktif</span>
-                </div>
-                <p class="text-xs theme-muted mt-1 ml-6">Simulasi waktu hitung mundur. Skor & pembahasan tampil di akhir sesi.</p>
-              </label>
-
-              <label id="card-mode-belajar" onclick="pilihMode('belajar')" class="block p-3.5 rounded-2xl border border-stone-300 cursor-pointer transition">
-                <div class="flex items-center gap-2.5">
-                  <input type="radio" name="modeKerja" value="belajar" class="accent-purple-800" />
-                  <span class="font-bold text-sm">Belajar Interaktif</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Pembahasan Langsung</span>
-                </div>
-                <p class="text-xs theme-muted mt-1 ml-6">Kunci jawaban, bobot poin TKP, dan pembahasan langsung terbuka setiap klik opsi.</p>
-              </label>
-            </div>
-          </div>
-
-          <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
-            <input type="checkbox" id="acakSoal" class="w-4 h-4 accent-purple-800 rounded" />
-            <span class="text-xs font-semibold">Acak urutan butir soal di dalam tiap subtes (anti-hafal nomor)</span>
-          </label>
-
-          <div class="pt-2 border-t border-stone-200/70 space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="theme-muted">Paket Terpilih:</span>
-              <span id="labelRingkasan" class="font-extrabold">Paket 01 • Standar BKN (110 Soal • 100 Menit)</span>
-            </div>
-            <button onclick="mulaiUjian()" class="w-full py-3.5 rounded-2xl btn-cta font-extrabold text-sm shadow-md hover:opacity-95 transition">
-              Mulai Sesi Sekarang →
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Column: Langkah Kedua -->
-        <div class="lg:col-span-7 theme-card rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">LANGKAH KEDUA</span>
-                <h3 class="text-lg font-extrabold mt-0.5">Pilih Paket Soal atau Latihan Subtes</h3>
-              </div>
-
-              <div class="flex items-center theme-subtle p-1 rounded-full border border-stone-300/60 text-xs font-bold">
-                <button onclick="switchTab('gabungan')" id="tab-gabungan" class="px-3.5 py-1.5 rounded-full btn-primary transition">Paket Gabungan</button>
-                <button onclick="switchTab('subtes')" id="tab-subtes" class="px-3.5 py-1.5 rounded-full transition">Per Subtes (TWK/TIU/TKP)</button>
-              </div>
-            </div>
-
-            <!-- Tab 1: Paket Gabungan -->
-            <div id="panel-gabungan" class="space-y-3">
-              <div onclick="pilihPaket('full', 110, 100, 'Standar BKN')" id="pkt-full" class="p-4 rounded-2xl border border-stone-300 cursor-pointer radio-active transition flex items-center justify-between gap-4">
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-extrabold text-sm">● Paket Standar BKN — Full SKD</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">REKOMENDASI</span>
-                  </div>
-                  <p class="text-xs theme-muted mt-1">Komposisi resmi: 30 TWK + 35 TIU + 45 TKP (Skor Maksimal 550 Poin).</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="inline-block px-3 py-1 rounded-lg btn-primary text-xs font-extrabold">100 Menit</span>
-                  <div class="text-[11px] theme-muted mt-1">Ambang Batas Resmi</div>
-                </div>
-              </div>
-
-              <div onclick="pilihPaket('intensif', 100, 90, 'Tryout Intensif')" id="pkt-intensif" class="p-4 rounded-2xl border border-stone-300 cursor-pointer transition flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-extrabold text-sm">● Paket Tryout Intensif (100 Soal)</div>
-                  <p class="text-xs theme-muted mt-1">Komposisi: 30 TWK + 35 TIU + 35 TKP (Skor Maksimal 500 Poin).</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="inline-block px-3 py-1 rounded-lg theme-subtle text-xs font-extrabold">90 Menit</span>
-                  <div class="text-[11px] theme-muted mt-1">Target Proporsional</div>
-                </div>
-              </div>
-
-              <div onclick="pilihPaket('cepat', 50, 45, 'Latihan Cepat')" id="pkt-cepat" class="p-4 rounded-2xl border border-stone-300 cursor-pointer transition flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-extrabold text-sm">● Sesi Latihan Cepat (50 Soal)</div>
-                  <p class="text-xs theme-muted mt-1">Komposisi: 15 TWK + 15 TIU + 20 TKP (Skor Maksimal 250 Poin).</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="inline-block px-3 py-1 rounded-lg theme-subtle text-xs font-extrabold">45 Menit</span>
-                  <div class="text-[11px] theme-muted mt-1">Latihan Harian</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 2: Per Subtes -->
-            <div id="panel-subtes" class="hidden space-y-3">
-              <div onclick="pilihPaket('twk', 30, 30, 'Fokus TWK')" id="pkt-twk" class="p-4 rounded-2xl border border-stone-300 cursor-pointer transition flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-extrabold text-sm">● Fokus Tes Wawasan Kebangsaan (30 Soal TWK)</div>
-                  <p class="text-xs theme-muted mt-1">Nasionalisme, Integritas, Bela Negara, Pilar Negara UUD 1945, Bahasa Negara.</p>
-                </div>
-                <span class="px-3 py-1 rounded-lg theme-subtle text-xs font-extrabold shrink-0">30 Menit</span>
-              </div>
-
-              <div onclick="pilihPaket('tiu', 35, 35, 'Fokus TIU')" id="pkt-tiu" class="p-4 rounded-2xl border border-stone-300 cursor-pointer transition flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-extrabold text-sm">● Fokus Tes Intelegensi Umum (35 Soal TIU)</div>
-                  <p class="text-xs theme-muted mt-1">Analogi, Silogisme, Analitis, Numerik Berhitung/Deret/Cerita, dan Figural SVG.</p>
-                </div>
-                <span class="px-3 py-1 rounded-lg theme-subtle text-xs font-extrabold shrink-0">35 Menit</span>
-              </div>
-
-              <div onclick="pilihPaket('tkp', 45, 35, 'Fokus TKP')" id="pkt-tkp" class="p-4 rounded-2xl border border-stone-300 cursor-pointer transition flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-extrabold text-sm">● Fokus Tes Karakteristik Pribadi (45 Soal TKP)</div>
-                  <p class="text-xs theme-muted mt-1">Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme.</p>
-                </div>
-                <span class="px-3 py-1 rounded-lg theme-subtle text-xs font-extrabold shrink-0">35 Menit</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-stone-200/70 space-y-2">
-            <p class="text-xs theme-muted">
-              * Pintasan Keyboard saat ujian di laptop: Tekan <kbd class="px-1.5 py-0.5 rounded border text-[11px]">A–E</kbd> untuk menjawab, <kbd class="px-1.5 py-0.5 rounded border text-[11px]">←</kbd> / <kbd class="px-1.5 py-0.5 rounded border text-[11px]">→</kbd> untuk pindah soal, <kbd class="px-1.5 py-0.5 rounded border text-[11px]">R</kbd> untuk menandai ragu.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW B: SAKU MATERI & GLOSARIUM ==================== -->
-    <section id="view-glosarium" class="hidden space-y-5">
-      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/70 pb-4">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">SAKU MATERI INTI SKD</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">📚 Glosarium Pasal UUD 1945, Rumus TIU & Trik TKP</h2>
-            <p class="text-xs theme-muted mt-1">Gunakan pencarian kata kunci cepat sebelum memulai simulasi CAT.</p>
-          </div>
-          <button type="button" onclick="bukaHalaman('beranda')" class="px-4 py-2 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
-            ← Kembali ke Beranda
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <input type="text" id="cariGlosarium" oninput="renderGlosarium()" placeholder="Cari materi (contoh: Pasal 28, silogisme, perbandingan, pelayanan publik)..." class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600" />
-          <div class="flex items-center gap-1.5 text-xs font-bold">
-            <button onclick="setTabGlosarium('ALL')" id="glos-tab-ALL" class="px-3.5 py-2 rounded-xl btn-primary">Semua</button>
-            <button onclick="setTabGlosarium('TWK')" id="glos-tab-TWK" class="px-3.5 py-2 rounded-xl theme-subtle">TWK</button>
-            <button onclick="setTabGlosarium('TIU')" id="glos-tab-TIU" class="px-3.5 py-2 rounded-xl theme-subtle">TIU</button>
-            <button onclick="setTabGlosarium('TKP')" id="glos-tab-TKP" class="px-3.5 py-2 rounded-xl theme-subtle">TKP</button>
-          </div>
-        </div>
-
-        <div id="daftarGlosarium" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW C: PROGRES & SOAL SALAH ==================== -->
-    <section id="view-progres" class="hidden space-y-5">
-      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/70 pb-4">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">REKAM JEJAK & EVALUASI</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">📈 Progres Latihan & Bank Soal Keliru</h2>
-            <p class="text-xs theme-muted mt-1">Tersimpan otomatis di perangkat Anda untuk memantau kenaikan skor tiap sesi.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="hapusRiwayatLokal()" class="px-3.5 py-2 rounded-xl theme-subtle text-xs font-bold hover:text-red-600 transition">
-              Reset Riwayat
-            </button>
-            <button type="button" onclick="bukaHalaman('beranda')" class="px-4 py-2 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
-              ← Kembali ke Beranda
-            </button>
-          </div>
-        </div>
-
-        <div id="kontenProgresKosong" class="text-center py-10 space-y-3">
-          <div class="text-3xl">📊</div>
-          <h3 class="font-extrabold text-base">Belum Ada Riwayat Sesi Tersimpan</h3>
-          <p class="text-xs theme-muted max-w-md mx-auto">Selesaikan minimal satu sesi latihan di Beranda Simulasi untuk melihat grafik tren skor dan daftar soal yang perlu diulang.</p>
-          <button type="button" onclick="bukaHalaman('beranda')" class="px-5 py-2.5 rounded-xl btn-cta text-xs font-extrabold">
-            Mulai Latihan Pertama →
-          </button>
-        </div>
-
-        <div id="kontenProgresIsi" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-6 theme-subtle rounded-3xl p-5 border border-stone-300/60 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">SESI TERAKHIR</span>
-              <h3 id="infoSesiTerakhir" class="text-lg font-extrabold"></h3>
-              <p id="detailSesiTerakhir" class="text-xs theme-muted"></p>
-              <p id="catatanSesiTerakhir" class="text-xs italic text-purple-700 dark:text-purple-300 pt-1"></p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-stone-300/50">
-              <button onclick="mulaiUjian()" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold hover:opacity-90 transition">
-                ↻ Ulangi Paket Sama
-              </button>
-              <button id="btnMulaiSalah" onclick="mulaiLatihanSalah()" class="hidden px-4 py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold hover:bg-red-700 transition shadow-sm">
-                🎯 Latih <span id="jumlahSoalSalahBadge">0</span> Soal Salah/Kurang
-              </button>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 theme-subtle rounded-3xl p-5 border border-stone-300/60 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold">Grafik Skor 5 Sesi Terakhir</h3>
-              <span class="text-[11px] theme-muted">Hijau = Lulus PG</span>
-            </div>
-            <div id="wadahGrafikRiwayat" class="grid grid-cols-5 gap-2 items-end h-36 pt-3 px-2 theme-card rounded-2xl p-3"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW D: APRESIASI & INFO ==================== -->
-    <section id="view-dukungan" class="hidden space-y-5">
-      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/70 pb-4">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">TENTANG PERANGKAT</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">☕ Informasi Simulasi & Dukungan Bank Soal</h2>
-          </div>
-          <button type="button" onclick="bukaHalaman('beranda')" class="px-4 py-2 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
-            ← Kembali ke Beranda
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
-          <div class="theme-subtle rounded-2xl p-5 border border-stone-300/60 space-y-2">
-            <h3 class="font-extrabold text-base">Acuan Penyusunan Soal & Sistem</h3>
-            <p class="text-xs theme-muted">
-              Perangkat latihan berbasis Computer Assisted Test (CAT) ini dikembangkan oleh <strong>Dafran Alhadj</strong> dengan mengacu pada kisi-kisi resmi Seleksi Kompetensi Dasar (SKD) CPNS dan UUD NRI Tahun 1945, dilengkapi mode ujian waktu nyata, pembahasan interaktif, diagnostik sub-materi, serta penyimpanan progres mandiri di browser.
-            </p>
-          </div>
-
-          <div class="theme-subtle rounded-2xl p-5 border border-stone-300/60 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <h3 class="font-extrabold text-base">💛 Dukung Pengembangan Bank Soal Baru</h3>
-              <p class="text-xs theme-muted">
-                Seluruh fitur simulasi dan pembahasan dapat diakses secara gratis. Dukungan sukarela Anda membantu penambahan paket soal baru dan pemeliharaan sistem.
-              </p>
-            </div>
-            <div>
-              <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="inline-block px-5 py-2.5 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition shadow-sm">
-                ☕ Traktir Kopi / Dukungan via Saweria
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: RUANG UJIAN CAT ==================== -->
-    <section id="view-exam" class="hidden space-y-4">
-      <!-- Top Exam Bar -->
-      <div class="theme-card rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <!-- Banner Peringatan Pemulihan Sesi (Jika ada ujian yang belum selesai) -->
+      <div id="bannerPulihkanSesi" class="hidden glass-card rounded-2xl p-4 border-l-4 border-l-orange-500 bg-orange-50/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div class="text-xs theme-muted" id="examUserInfo">Peserta • Paket</div>
-          <div class="flex items-center gap-2 mt-0.5">
-            <span id="examKategoriBadge" class="px-2.5 py-0.5 rounded-lg btn-primary text-xs font-extrabold">TWK</span>
-            <span id="examTopikBadge" class="text-xs font-bold theme-muted">Topik</span>
-          </div>
+          <p class="text-xs font-bold uppercase tracking-wider text-orange-700">Sesi Ujian Belum Selesai Ditemukan</p>
+          <p id="teksInfoSesiTersimpan" class="text-sm text-stone-700 mt-0.5">Anda memiliki sesi simulasi yang tersimpan otomatis di perangkat ini.</p>
         </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <button onclick="toggleFullscreen()" class="theme-subtle px-3 py-2 rounded-xl border border-stone-300/60 text-xs font-bold hover:opacity-80 transition" title="Mode Fokus Layar Penuh">
-            ⛶ Layar Penuh
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="pulihkanSesiTersimpan()" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold shadow transition">
+            Lanjutkan Ujian
           </button>
-
-          <div class="flex items-center theme-subtle rounded-xl p-1 border border-stone-300/60 text-xs font-bold">
-            <button onclick="ubahFont(-1)" class="px-2.5 py-1 hover:opacity-75" title="Perkecil Teks">A-</button>
-            <button onclick="ubahFont(1)" class="px-2.5 py-1 hover:opacity-75" title="Perbesar Teks">A+</button>
-          </div>
-
-          <div id="timerBox" class="px-4 py-2 rounded-xl theme-subtle font-mono font-extrabold text-base border border-stone-300/60">
-            ⏱ <span id="timerDisplay">100:00</span>
-          </div>
-
-          <button onclick="konfirmasiSelesai()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition shadow-sm">
-            ✔ Selesai Ujian
+          <button onclick="hapusSesiTersimpan()" class="px-3 py-2 rounded-xl bg-white hover:bg-stone-100 text-stone-600 border border-stone-300 text-xs sm:text-sm font-semibold transition">
+            Hapus
           </button>
         </div>
       </div>
 
-      <!-- Main Exam Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Question Area -->
-        <div class="lg:col-span-8 theme-card rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-stone-200/70 pb-3">
-              <span class="font-extrabold text-sm">Soal Nomor <span id="nomorAktif">1</span> dari <span id="totalSoalLabel">110</span></span>
-              <button onclick="toggleRagu()" id="btnRagu" class="px-3 py-1 rounded-lg border border-amber-400 text-amber-700 text-xs font-bold hover:bg-amber-50 transition">
-                ⚑ Tandai Ragu-Ragu
-              </button>
+      <!-- Hero & Pengaturan Simulasi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Kiri: Konfigurasi Ujian -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-900">
+              Standar Resmi BKN 2026
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-3 leading-tight">
+              Latihan CAT SKD Berbasis Kisi-Kisi Terbaru
+            </h2>
+            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+              Dilengkapi 3 paket lengkap (330 soal HOTS), penyajian rumus matematis presisi, figural matriks vektor, pengacakan soal & opsi jawaban, serta analisis kelulusan ambang batas.
+            </p>
+          </div>
+
+          <!-- Form Pengaturan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="sm:col-span-2">
+              <label for="namaPeserta" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Nama Peserta Ujian
+              </label>
+              <input type="text" id="namaPeserta" placeholder="Masukkan nama lengkap Anda..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-600" />
             </div>
 
-            <div id="teksSoal" class="text-base leading-relaxed whitespace-pre-line"></div>
+            <div>
+              <label for="seriPaket" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Pilih Paket Soal
+              </label>
+              <select id="seriPaket" onchange="updateRingkasan()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <option value="1">Paket 01 — Standar BKN</option>
+                <option value="2">Paket 02 — Standar BKN</option>
+                <option value="3" selected>Paket 03 — HOTS KepmenPANRB 674/2026</option>
+              </select>
+            </div>
 
-            <div id="wadahOpsi" class="space-y-2.5 pt-2"></div>
+            <div>
+              <label for="modeUjian" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Mode Pengerjaan
+              </label>
+              <select id="modeUjian" onchange="updateRingkasan()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <option value="ALL">Simulasi Penuh (110 Soal • 100 Menit)</option>
+                <option value="TWK">Fokus TWK (30 Soal • 30 Menit)</option>
+                <option value="TIU">Fokus TIU (35 Soal • 35 Menit)</option>
+                <option value="TKP">Fokus TKP (45 Soal • 35 Menit)</option>
+              </select>
+            </div>
 
-            <!-- Pembahasan Langsung (Khusus Mode Belajar Interaktif) -->
-            <div id="boxPembahasanLangsung" class="hidden p-4 rounded-2xl theme-subtle border border-purple-300/60 space-y-1.5 text-sm">
-              <div class="font-extrabold text-purple-800 dark:text-purple-300">💡 Pembahasan & Kunci Jawaban:</div>
-              <p id="isiPembahasanLangsung" class="leading-relaxed"></p>
+            <div>
+              <label for="jalurFormasi" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Kategori Formasi (Ambang Batas)
+              </label>
+              <select id="jalurFormasi" onchange="updateRingkasan()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <option value="UMUM">Umum (TWK 65 • TIU 80 • TKP 166)</option>
+                <option value="CUMLAUDE">Cumlaude / Diaspora (TIU 85 • Total 311)</option>
+                <option value="DISABILITAS">Penyandang Disabilitas (TIU 60 • Total 286)</option>
+                <option value="PUTRA_PAPUA">Putra/Putri Papua (TIU 60 • Total 286)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col justify-center gap-2 pt-1">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="acakSoal" checked class="w-4 h-4 rounded text-purple-700 focus:ring-purple-600" />
+                <span class="text-xs font-semibold text-stone-700">Acak Urutan Soal per Subtes</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="acakOpsi" checked class="w-4 h-4 rounded text-purple-700 focus:ring-purple-600" />
+                <span class="text-xs font-semibold text-stone-700">Acak Pilihan Jawaban (A–E)</span>
+              </label>
             </div>
           </div>
 
-          <!-- Navigation Buttons -->
-          <div class="flex items-center justify-between pt-4 border-t border-stone-200/70">
-            <button onclick="pindahSoal(-1)" id="btnPrev" class="px-4 py-2.5 rounded-xl theme-subtle text-xs font-extrabold hover:opacity-80 transition">
+          <!-- Ringkasan Konfigurasi -->
+          <div id="boxRingkasan" class="rounded-2xl bg-purple-50/90 border border-purple-200 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <span class="text-stone-500 font-medium">Konfigurasi Aktif:</span>
+              <p id="teksRingkasan" class="font-bold text-purple-950 text-sm mt-0.5">Paket 03 • 110 Soal • Waktu 100 Menit</p>
+            </div>
+            <div id="statusBankSoal" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold">
+              Bank Soal Siap (110 Butir)
+            </div>
+          </div>
+
+          <!-- Tombol Mulai -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button onclick="mulaiSimulasi()" class="flex-1 py-3.5 px-6 rounded-2xl bg-[#3b0764] hover:bg-[#4c0d7d] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-purple-900/20 transition flex items-center justify-center gap-2">
+              <span>Mulai Simulasi Ujian</span>
+              <span>→</span>
+            </button>
+            <button onclick="mulaiTantanganKilat()" class="py-3.5 px-5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow-lg shadow-orange-500/20 transition flex items-center justify-center gap-2">
+              <span>⚡ Tantangan Kilat (10 Soal)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Info Kisi-Kisi & Riwayat Nilai -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- Kartu Kisi-Kisi Terbaru -->
+          <div class="glass-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-base text-stone-900">Kisi-Kisi SKD KepmenPANRB 674/2026</h3>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Terbaru</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200">
+                <div class="flex justify-between font-bold text-purple-950">
+                  <span>1. Tes Wawasan Kebangsaan (TWK)</span>
+                  <span>30 Soal • Maks 150</span>
+                </div>
+                <p class="text-stone-600 mt-1 leading-relaxed">
+                  Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), dan Bahasa Indonesia (evaluasi & refleksi informasi).
+                </p>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200">
+                <div class="flex justify-between font-bold text-purple-950">
+                  <span>2. Tes Intelegensi Umum (TIU)</span>
+                  <span>35 Soal • Maks 175</span>
+                </div>
+                <p class="text-stone-600 mt-1 leading-relaxed">
+                  Verbal (Silogisme, Penalaran Induktif, Analitis), Numerik (Berhitung, Deret, Perbandingan Kuantitatif, Soal Cerita), dan Figural (Serial, Analogi, Penalaran Matriks).
+                </p>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200">
+                <div class="flex justify-between font-bold text-purple-950">
+                  <span>3. Tes Karakteristik Pribadi (TKP)</span>
+                  <span>45 Soal • Maks 225</span>
+                </div>
+                <p class="text-stone-600 mt-1 leading-relaxed">
+                  Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi terhadap Perkembangan TIK, Profesionalisme, dan Anti-Radikalisme (skala bobot 1–5).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Riwayat Skor -->
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-base text-stone-900">Riwayat Hasil Simulasi</h3>
+              <button onclick="hapusRiwayatSkor()" class="text-xs font-semibold text-rose-600 hover:underline">Reset</button>
+            </div>
+            <div id="listRiwayatSkor" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs">
+              <p class="text-stone-500 italic">Belum ada riwayat simulasi tersimpan.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAMPILAN 2: RUANG UJIAN CAT ==================== -->
+    <section id="viewExam" class="hidden space-y-4">
+
+      <!-- Bilah Atas Ujian (Identitas, Subtes, Timer, Selesai) -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span id="badgeKategoriSoal" class="px-3 py-1 rounded-xl bg-purple-900 text-white font-extrabold text-xs tracking-wider">
+            TWK
+          </span>
+          <div>
+            <p id="labelPesertaAktif" class="text-xs font-bold text-stone-800">Peserta: Kandidat ASN</p>
+            <p id="labelInfoPaketAktif" class="text-[11px] text-stone-500">Paket 03 • Soal 1 dari 110</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-xl bg-stone-900 text-white flex items-center gap-2.5 shadow-inner">
+            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Sisa Waktu</span>
+            <span id="tampilanTimer" class="font-mono-code font-bold text-base sm:text-lg text-amber-400">01:40:00</span>
+          </div>
+
+          <button onclick="konfirmasiSelesaiUjian()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow transition">
+            Selesai Ujian
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Utama Ruang Ujian: Kiri (Soal) & Kanan (Navigasi Nomor) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Panel Soal (8 Kolom) -->
+        <div class="lg:col-span-8 glass-card rounded-3xl p-5 sm:p-7 space-y-6">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span id="nomorSoalJudul" class="text-base sm:text-lg font-extrabold text-purple-950">Soal Nomor 1</span>
+              <span id="topikSoalBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-stone-100 text-stone-600 border border-stone-200">
+                Topik
+              </span>
+            </div>
+
+            <button onclick="toggleRaguRagu()" id="btnRaguRagu" class="px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-bold transition">
+              ⚑ Tandai Ragu-Ragu
+            </button>
+          </div>
+
+          <!-- Teks Soal -->
+          <div id="kontenTeksSoal" class="text-sm sm:text-base text-stone-800 leading-relaxed whitespace-pre-line font-medium">
+            Memuat soal...
+          </div>
+
+          <!-- Pilihan Jawaban A - E -->
+          <div id="wadahPilihanJawaban" class="space-y-3">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <!-- Tombol Navigasi Bawah -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-200">
+            <button onclick="pindahSoal(-1)" id="btnSebelumnya" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-stone-700 font-bold text-xs sm:text-sm transition disabled:opacity-40">
               ← Sebelumnya
             </button>
-            <button onclick="hapusJawaban()" class="px-3 py-2 text-xs font-semibold theme-muted hover:text-red-600 transition">
-              Hapus Pilihan
+
+            <button onclick="hapusJawabanSoalIni()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition">
+              Kosongkan Jawaban
             </button>
-            <button onclick="pindahSoal(1)" id="btnNext" class="px-5 py-2.5 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
-              Selanjutnya →
+
+            <button onclick="pindahSoal(1)" id="btnBerikutnya" class="px-5 py-2.5 rounded-xl bg-[#3b0764] hover:bg-[#4c0d7d] text-white font-bold text-xs sm:text-sm shadow transition">
+              Simpan & Lanjutkan →
             </button>
           </div>
         </div>
 
-        <!-- Question Grid Matrix + Filter Cepat + Progres -->
-        <div class="lg:col-span-4 theme-card rounded-3xl p-5 shadow-sm space-y-3.5 h-fit">
+        <!-- Panel Navigasi Nomor (4 Kolom) -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h4 class="font-extrabold text-sm">Navigasi Nomor Soal</h4>
-            <span id="statTerjawab" class="text-xs font-bold theme-muted">0/110 Dijawab</span>
+            <h3 class="font-extrabold text-sm text-stone-900">Navigasi Nomor Soal</h3>
+            <span id="ringkasanTerjawab" class="text-xs font-bold text-purple-900">0 / 110 Dijawab</span>
           </div>
 
-          <!-- Bar Progres Pengerjaan -->
-          <div class="space-y-1">
-            <div class="flex justify-between text-[11px] font-semibold theme-muted">
-              <span>Progres Terjawab</span>
-              <span id="persenProgres">0%</span>
+          <!-- Filter Cepat Subtes di Navigasi -->
+          <div id="tabSubtesNavigasi" class="flex gap-1.5 text-xs">
+            <button onclick="lompatKeSubtes('ALL')" class="flex-1 py-1.5 rounded-lg bg-purple-100 text-purple-950 font-bold">Semua</button>
+            <button onclick="lompatKeSubtes('TWK')" class="flex-1 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold">TWK</button>
+            <button onclick="lompatKeSubtes('TIU')" class="flex-1 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold">TIU</button>
+            <button onclick="lompatKeSubtes('TKP')" class="flex-1 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold">TKP</button>
+          </div>
+
+          <!-- Grid Tombol Nomor -->
+          <div id="gridNomorSoal" class="nav-btn-grid grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-stone-200 text-[11px] font-semibold text-stone-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+              <span>Dijawab</span>
             </div>
-            <div class="w-full h-2 rounded-full theme-subtle overflow-hidden border border-stone-300/40">
-              <div id="barProgres" class="h-full bg-emerald-600 transition-all duration-200" style="width: 0%"></div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+              <span>Ragu-ragu</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span>
+              <span>Kosong</span>
             </div>
           </div>
-
-          <!-- Filter Cepat Ragu / Kosong -->
-          <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
-            <button type="button" onclick="setFilterNomor('all')" id="flt-all" class="py-1.5 px-2 rounded-lg btn-primary transition">Semua</button>
-            <button type="button" onclick="setFilterNomor('ragu')" id="flt-ragu" class="py-1.5 px-2 rounded-lg theme-subtle transition">⚑ Ragu</button>
-            <button type="button" onclick="setFilterNomor('kosong')" id="flt-kosong" class="py-1.5 px-2 rounded-lg theme-subtle transition">Kosong</button>
-          </div>
-
-          <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Dijawab</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-stone-400 inline-block"></span> Kosong</span>
-          </div>
-
-          <div id="gridNomor" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
+
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: HASIL & PEMBAHASAN ==================== -->
-    <section id="view-result" class="hidden space-y-6">
-      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200/70 pb-5">
+    <!-- ==================== TAMPILAN 3: HASIL & PEMBAHASAN ==================== -->
+    <section id="viewResult" class="hidden space-y-6">
+
+      <!-- Kartu Ringkasan Skor Akhir -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-5">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">LAPORAN HASIL SIMULASI CAT</span>
-            <h2 id="resNama" class="text-2xl font-extrabold mt-1">Nama Peserta</h2>
-            <p id="resMeta" class="text-xs theme-muted mt-0.5">Instansi • Paket Soal</p>
-            <p id="resTargetInfo" class="text-xs font-semibold text-purple-700 dark:text-purple-300 mt-1"></p>
+            <span id="hasilBadgeStatus" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-900">
+              MEMENUHI NILAI AMBANG BATAS
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-2">Hasil Evaluasi Simulasi CAT SKD</h2>
+            <p id="hasilSubJudul" class="text-sm text-stone-600 mt-1">Peserta: Kandidat ASN • Paket 03</p>
           </div>
-          <div id="resBadgeStatus" class="px-5 py-2.5 rounded-2xl font-extrabold text-sm"></div>
-        </div>
 
-        <!-- Score Cards -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="theme-subtle rounded-2xl p-4 border border-stone-300/50">
-            <div class="text-xs font-bold theme-muted">Skor TWK (PG: 65)</div>
-            <div id="resTWK" class="text-3xl font-extrabold mt-1">0</div>
-            <div id="statusTWK" class="text-xs font-bold mt-1"></div>
-          </div>
-          <div class="theme-subtle rounded-2xl p-4 border border-stone-300/50">
-            <div class="text-xs font-bold theme-muted">Skor TIU (PG: 80)</div>
-            <div id="resTIU" class="text-3xl font-extrabold mt-1">0</div>
-            <div id="statusTIU" class="text-xs font-bold mt-1"></div>
-          </div>
-          <div class="theme-subtle rounded-2xl p-4 border border-stone-300/50">
-            <div class="text-xs font-bold theme-muted">Skor TKP (PG: 166)</div>
-            <div id="resTKP" class="text-3xl font-extrabold mt-1">0</div>
-            <div id="statusTKP" class="text-xs font-bold mt-1"></div>
-          </div>
-          <div class="btn-primary rounded-2xl p-4 shadow">
-            <div class="text-xs font-bold text-white/80">TOTAL SKOR SKD</div>
-            <div id="resTotal" class="text-3xl font-extrabold mt-1">0</div>
-            <div id="resSyncStatus" class="text-[11px] text-amber-300 mt-1">Menyimpan rekap...</div>
+          <div class="text-left md:text-right bg-purple-950 text-white px-6 py-4 rounded-2xl shadow-lg">
+            <p class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Total Skor SKD</p>
+            <p id="hasilTotalSkor" class="text-3xl sm:text-4xl font-extrabold text-amber-400 mt-0.5">0 <span class="text-base font-normal text-purple-200">/ 550</span></p>
           </div>
         </div>
 
-        <!-- Diagnostik Sub-Materi -->
-        <div class="space-y-3">
-          <h3 class="font-extrabold text-base">📊 Diagnostik Penguasaan Per Sub-Materi</h3>
-          <div id="diagnostikTopik" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <!-- Rincian Per Subtes -->
+        <div id="gridRincianSubtes" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Diisi dinamis oleh JS -->
         </div>
 
-        <!-- Catatan Refleksi Belajar -->
-        <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label for="inputCatatanRefleksi" class="text-xs font-extrabold">✍️ Catatan Refleksi & Fokus Materi Berikutnya</label>
-            <button type="button" onclick="simpanCatatanRefleksi()" class="px-3 py-1 rounded-lg btn-primary text-[11px] font-bold hover:opacity-90 transition">
-              Simpan Catatan
+        <!-- Tombol Aksi Hasil -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterPembahasan('ALL')" id="btnFilterAll" class="px-4 py-2 rounded-xl bg-purple-900 text-white text-xs font-bold">
+              Semua Pembahasan
+            </button>
+            <button onclick="filterPembahasan('SALAH')" id="btnFilterSalah" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">
+              Perlu Evaluasi (Skor &lt; 5)
+            </button>
+            <button onclick="filterPembahasan('TWK')" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">
+              TWK
+            </button>
+            <button onclick="filterPembahasan('TIU')" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">
+              TIU
+            </button>
+            <button onclick="filterPembahasan('TKP')" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">
+              TKP
             </button>
           </div>
-          <textarea id="inputCatatanRefleksi" rows="2" placeholder="Contoh: Ulangi silogisme & deret angka, perhatikan ketelitian baca soal TKP..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-purple-600"></textarea>
-          <p id="statusCatatanRefleksi" class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold"></p>
-        </div>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button onclick="bukaHalaman('beranda')" class="px-5 py-3 rounded-2xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
-            ← Kembali ke Beranda
+          <button onclick="kembaliKeBeranda()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold shadow transition">
+            Ulangi / Pilih Paket Lain
           </button>
-          <button id="btnUlangiSalahHasil" onclick="mulaiLatihanSalah()" class="hidden px-5 py-3 rounded-2xl bg-red-600 text-white text-xs font-extrabold hover:bg-red-700 transition shadow-sm">
-            🎯 Latih Soal yang Salah
-          </button>
-          <button onclick="unduhKartuSkor()" class="px-5 py-3 rounded-2xl btn-cta text-xs font-extrabold hover:opacity-90 transition shadow-sm">
-            🖼️ Unduh Kartu Skor (PNG)
-          </button>
-          <button onclick="salinRingkasanSkor()" id="btnSalinSkor" class="px-5 py-3 rounded-2xl theme-subtle border border-stone-300/70 text-xs font-extrabold hover:opacity-85 transition">
-            📋 Salin Ringkasan
-          </button>
-          <button onclick="shareHasilWA()" class="px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition">
-            📲 Bagikan Skor ke WhatsApp
-          </button>
-        </div>
-
-        <canvas id="kartuSkorCanvas" width="900" height="500" class="hidden"></canvas>
-
-        <!-- Kotak Apresiasi Sukarela -->
-        <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs leading-relaxed">
-            <strong class="block text-sm">☕ Merasa terbantu dengan simulasi & pembahasan gratis ini?</strong>
-            <span class="theme-muted">Dukung pengembangan bank soal baru dan pemeliharaan sistem belajar mandiri karya Dafran Alhadj.</span>
-          </div>
-          <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition shrink-0">
-            💛 Traktir Kopi / Dukungan
-          </a>
         </div>
       </div>
 
-      <!-- Review Pembahasan Lengkap -->
-      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="font-extrabold text-lg">📖 Pembahasan Lengkap Seluruh Butir Soal</h3>
-          <select id="filterReview" onchange="renderReview()" class="px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold">
-            <option value="all">Tampilkan Semua Soal</option>
-            <option value="salah">Hanya Jawaban Salah / Belum Maksimal</option>
-            <option value="TWK">Subtes TWK</option>
-            <option value="TIU">Subtes TIU</option>
-            <option value="TKP">Subtes TKP</option>
-          </select>
-        </div>
-        <div id="wadahReview" class="space-y-4"></div>
+      <!-- Daftar Pembahasan Lengkap -->
+      <div id="wadahPembahasan" class="space-y-4">
+        <!-- Diisi dinamis oleh JS -->
       </div>
+
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="theme-card border-t mt-10 py-5 px-4 text-xs theme-muted">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div>
-        © 2026 <strong>CAT SKD CPNS 2026</strong> • Dikembangkan oleh <strong>Dafran Alhadj</strong> (Berbasis Kisi-Kisi UUD NRI 1945 & KepmenPANRB).
-      </div>
-      <div class="flex items-center gap-4">
-        <button type="button" onclick="bukaHalaman('beranda')" class="font-bold hover:underline">Beranda</button>
-        <button type="button" onclick="bukaHalaman('glosarium')" class="font-bold hover:underline">Glosarium</button>
-        <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="font-bold text-orange-600 hover:underline">☕ Dukung Bank Soal</a>
-      </div>
-    </div>
+  <footer class="bg-white border-t border-stone-200 py-4 px-4 text-center text-xs text-stone-500 mt-10">
+    Simulasi CAT SKD CPNS 2026 • Selaras Kisi-Kisi KepmenPANRB Nomor 674 Tahun 2026 • Penyimpanan Progres Otomatis Lokal
   </footer>
 
-  <!-- MUAT BANK SOAL PAKET 01 & PAKET 02 -->
+  <!-- MUAT BANK SOAL PAKET 01, 02 & 03 -->
   <script src="soal_twk.js"></script>
   <script src="soal_tiu.js"></script>
   <script src="soal_tkp.js"></script>
   <script src="paket2_twk.js"></script>
   <script src="paket2_tiu.js"></script>
   <script src="paket2_tkp.js"></script>
+  <script src="paket3_twk.js"></script>
+  <script src="paket3_tiu.js"></script>
+  <script src="paket3_tkp.js"></script>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhWxdUpw8iZYgxTaO77Qz_sPu77Z-rOE1JbMVfFJJ6Qff6z-rA1prJBhE16Ovp2DDw/exec";
+    // ==================== KONSTANTA & STATE GLOBAL ====================
+    const STORAGE_SESI_KEY = "cat_skd_2026_sesi_aktif_v7";
+    const STORAGE_RIWAYAT_KEY = "cat_skd_2026_riwayat_skor_v7";
 
-    // Navigasi Halaman & Logo Klik-Beranda
-    const SEMUA_VIEW = ['view-beranda', 'view-glosarium', 'view-progres', 'view-dukungan', 'view-exam', 'view-result'];
-    const SEMUA_MENU = ['beranda', 'glosarium', 'progres', 'dukungan'];
+    const AMBANG_BATAS = {
+      UMUM: { nama: "Umum", twk: 65, tiu: 80, tkp: 166, total: null },
+      CUMLAUDE: { nama: "Cumlaude / Diaspora", twk: 0, tiu: 85, tkp: 0, total: 311 },
+      DISABILITAS: { nama: "Penyandang Disabilitas", twk: 0, tiu: 60, tkp: 0, total: 286 },
+      PUTRA_PAPUA: { nama: "Putra/Putri Papua", twk: 0, tiu: 60, tkp: 0, total: 286 }
+    };
 
-    function bukaHalaman(namaHalaman) {
-      SEMUA_VIEW.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-      });
+    let stateUjian = {
+      aktif: false,
+      peserta: "Kandidat ASN",
+      seri: "3",
+      mode: "ALL",
+      formasi: "UMUM",
+      soalList: [],
+      jawabanUser: {},
+      raguUser: {},
+      indeksAktif: 0,
+      sisaDetik: 6000,
+      durasiAwalDetik: 6000
+    };
 
-      const targetView = document.getElementById('view-' + namaHalaman);
-      if (targetView) targetView.classList.remove('hidden');
+    let intervalTimer = null;
 
-      const menuBar = document.getElementById('mainMenuBar');
-      if (namaHalaman === 'exam') {
-        menuBar.classList.add('hidden');
-      } else {
-        menuBar.classList.remove('hidden');
-      }
-
-      SEMUA_MENU.forEach(m => {
-        const btn = document.getElementById('menu-' + m);
-        if (!btn) return;
-        if (m === namaHalaman) {
-          btn.classList.add('nav-pill-active');
-          btn.classList.remove('theme-subtle');
-        } else {
-          btn.classList.remove('nav-pill-active');
-          btn.classList.add('theme-subtle');
-        }
-      });
-
-      if (namaHalaman === 'glosarium') renderGlosarium();
-      if (namaHalaman === 'progres') muatSesiTerakhir();
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function kembaliKeBerandaUtama() {
-      const sedangUjian = !document.getElementById('view-exam').classList.contains('hidden');
-      if (sedangUjian) {
-        if (!confirm("Anda sedang berada di ruang ujian. Keluar ke Beranda utama? (Sesi ujian saat ini akan dihentikan)")) {
-          return;
-        }
-        clearInterval(timerInterval);
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        }
-      }
-      bukaHalaman('beranda');
-    }
-
-    // Penghitung Streak Harian
-    function dapatkanKodeHari(offsetHari = 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetHari);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function perbaruiTampilanStreak() {
-      try {
-        const raw = localStorage.getItem('cat_daily_streak');
-        const badge = document.getElementById('streakBadge');
-        if (!raw) {
-          badge.textContent = "🔥 Streak: 0 Hari";
-          return;
-        }
-        const data = JSON.parse(raw);
-        const hariIni = dapatkanKodeHari(0);
-        const kemarin = dapatkanKodeHari(-1);
-        const aktif = (data.lastDate === hariIni || data.lastDate === kemarin) ? (data.count || 0) : 0;
-        badge.textContent = `🔥 Streak: ${aktif} Hari`;
-      } catch (e) {}
-    }
-
-    function catatLatihanHariIni() {
-      try {
-        const hariIni = dapatkanKodeHari(0);
-        const kemarin = dapatkanKodeHari(-1);
-        const raw = localStorage.getItem('cat_daily_streak');
-        let count = 1;
-        if (raw) {
-          const prev = JSON.parse(raw);
-          if (prev.lastDate === hariIni) {
-            count = prev.count || 1;
-          } else if (prev.lastDate === kemarin) {
-            count = (prev.count || 0) + 1;
-          }
-        }
-        localStorage.setItem('cat_daily_streak', JSON.stringify({ lastDate: hariIni, count }));
-        perbaruiTampilanStreak();
-      } catch (e) {}
-    }
-    perbaruiTampilanStreak();
-
-    // Data Glosarium & Rumus Cepat SKD
-    const DATA_GLOSARIUM = [
-      {
-        kat: "TWK",
-        judul: "Pasal Kunci UUD NRI 1945 (Identitas & Kedaulatan)",
-        isi: "Pasal 1 (Negara kesatuan berbentuk republik, kedaulatan rakyat, negara hukum); Pasal 27 ayat (3) & Pasal 30 (Hak dan kewajiban bela negara serta pertahanan keamanan rakyat semesta); Pasal 35–36C (Bendera Merah Putih, Bahasa Indonesia, Lambang Garuda Pancasila, Lagu Indonesia Raya)."
-      },
-      {
-        kat: "TWK",
-        judul: "Pasal Hak Asasi Manusia & Kesejahteraan Sosial",
-        isi: "Pasal 28A–28J (Rumpun HAM; Pasal 28J ayat 2 menegaskan pembatasan HAM oleh undang-undang demi menghormati hak orang lain); Pasal 31 (Pendidikan & anggaran minimal 20% APBN/APBD); Pasal 33 (Perekonomian disusun berdasar asas kekeluargaan); Pasal 34 (Fakir miskin & anak terlantar dipelihara negara)."
-      },
-      {
-        kat: "TWK",
-        judul: "Tata Urutan Peraturan Perundang-Undangan (UU No. 12/2011)",
-        isi: "1) UUD NRI Tahun 1945 → 2) Ketetapan MPR → 3) UU / Perppu → 4) Peraturan Pemerintah (PP) → 5) Peraturan Presiden (Perpres) → 6) Perda Provinsi → 7) Perda Kabupaten/Kota."
-      },
-      {
-        kat: "TIU",
-        judul: "Aturan Penarikan Kesimpulan Silogisme",
-        isi: "• Modus Ponens: Jika P → Q, dan P terjadi, maka Q.\n• Modus Tollens: Jika P → Q, dan ~Q terjadi, maka ~P.\n• Silogisme Hipotetis: Jika P → Q dan Q → R, maka P → R.\n• Ingkaran Kuantor: Negasi 'Semua A adalah B' yaitu 'Ada/Sebagian A bukan B'."
-      },
-      {
-        kat: "TIU",
-        judul: "Rumus Perbandingan Senilai, Berbalik Nilai & Jarak",
-        isi: "• Senilai (banyak barang vs harga): a₁/b₁ = a₂/b₂.\n• Berbalik Nilai (jumlah pekerja vs waktu selesai): a₁ × b₁ = a₂ × b₂.\n• Kecepatan Susul-Menyusul: t = Selisih Jarak / (v₂ - v₁). Berpapasan: t = Jarak Total / (v₁ + v₂)."
-      },
-      {
-        kat: "TIU",
-        judul: "Strategi Pola Deret Angka & Figural",
-        isi: "Cek selisih 1 tingkat terlebih dahulu; jika tidak teratur, cek lompat 1 atau lompat 2 larik (deret larik ganda), lalu cek pola Fibonacci (jumlah dua suku sebelumnya) atau kuadrat/kubik (n² ± 1). Pada soal figural, amati jumlah sisi, rotasi 45°/90°, serta pencerminan."
-      },
-      {
-        kat: "TKP",
-        judul: "Prinsip Poin 5: Pelayanan Publik & Jejaring Kerja",
-        isi: "Pilih opsi yang paling solutif, proaktif membantu masyarakat/rekan kerja sesuai SOP, ramah tanpa diskriminasi, serta mengutamakan koordinasi tim daripada bekerja sendiri secara tertutup."
-      },
-      {
-        kat: "TKP",
-        judul: "Prinsip Poin 5: Profesionalisme, TIK & Anti-Radikalisme",
-        isi: "• Profesionalisme: Tuntaskan tugas utama dengan integritas tinggi meski menghadapi tekanan atau konflik kepentingan.\n• TIK: Adaptif mempelajari sistem digital baru dan menjaga keamanan data instansi.\n• Anti-Radikalisme: Menjunjung tinggi Pancasila, toleransi keberagaman, dan tidak menyebarkan paham/informasi yang memecah belah NKRI."
-      }
-    ];
-    let tabGlosariumAktif = "ALL";
-
-    function setTabGlosarium(kat) {
-      tabGlosariumAktif = kat;
-      ['ALL', 'TWK', 'TIU', 'TKP'].forEach(k => {
-        const btn = document.getElementById('glos-tab-' + k);
-        if (k === kat) {
-          btn.classList.add('btn-primary');
-          btn.classList.remove('theme-subtle');
-        } else {
-          btn.classList.remove('btn-primary');
-          btn.classList.add('theme-subtle');
-        }
-      });
-      renderGlosarium();
-    }
-
-    function renderGlosarium() {
-      const q = (document.getElementById('cariGlosarium').value || '').toLowerCase().trim();
-      const wadah = document.getElementById('daftarGlosarium');
-      wadah.innerHTML = '';
-
-      const hasil = DATA_GLOSARIUM.filter(item => {
-        const cocokKat = tabGlosariumAktif === 'ALL' || item.kat === tabGlosariumAktif;
-        const cocokTeks = !q || item.judul.toLowerCase().includes(q) || item.isi.toLowerCase().includes(q);
-        return cocokKat && cocokTeks;
-      });
-
-      if (hasil.length === 0) {
-        wadah.innerHTML = `<div class="col-span-full text-center py-8 theme-muted">Materi dengan kata kunci tersebut tidak ditemukan.</div>`;
-        return;
-      }
-
-      hasil.forEach(item => {
-        wadah.innerHTML += `
-          <div class="p-4 rounded-2xl theme-subtle border border-stone-300/60 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md btn-primary text-[10px] font-extrabold">${item.kat}</span>
-              <h4 class="font-extrabold text-sm">${item.judul}</h4>
-            </div>
-            <p class="whitespace-pre-line theme-muted">${item.isi}</p>
-          </div>
-        `;
-      });
-    }
-
-    // State Aplikasi
-    let configPaket = { jenis: 'full', jumlah: 110, menit: 100, label: 'Standar BKN' };
-    let modePengerjaan = 'ujian';
-    let daftarSoal = [];
-    let jawabanUser = {};
-    let raguUser = {};
-    let filterNomorAktif = 'all';
-    let indeksAktif = 0;
-    let sisaDetik = 6000;
-    let timerInterval = null;
-    let ukuranFont = 16;
-    let deferredPrompt = null;
-    let audioAktif = true;
-    let hasilTerakhir = {};
-
-    // Sapaan Waktu & Tanggal Dinamis
-    function perbaruiSapaanWaktu() {
-      const now = new Date();
-      const jam = now.getHours();
-      let salam = "🌙 Selamat Malam Pejuang NIP 2026";
-      if (jam >= 4 && jam < 11) salam = "☀️ Selamat Pagi Pejuang NIP 2026";
-      else if (jam >= 11 && jam < 15) salam = "🌤️ Selamat Siang Pejuang NIP 2026";
-      else if (jam >= 15 && jam < 18) salam = "🌇 Selamat Sore Pejuang NIP 2026";
-      document.getElementById('sapaanWaktu').textContent = salam;
-
-      try {
-        const tglStr = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        document.getElementById('tanggalHariIniBadge').textContent = tglStr;
-      } catch (e) {}
-    }
-    perbaruiSapaanWaktu();
-
-    // Muat Ringkasan Sesi Terakhir, Riwayat Grafik & Daftar Soal Salah
-    function muatSesiTerakhir() {
-      try {
-        const raw = localStorage.getItem('cat_last_session');
-        const rawHistory = localStorage.getItem('cat_score_history');
-        const rawMistakes = localStorage.getItem('cat_mistake_bank');
-
-        const mistakes = rawMistakes ? JSON.parse(rawMistakes) : [];
-        const btnSalah = document.getElementById('btnMulaiSalah');
-        const badgeMenuSalah = document.getElementById('badgeMenuSalah');
-        const infoJumlahSalahMini = document.getElementById('infoJumlahSalahMini');
-
-        if (mistakes.length > 0) {
-          document.getElementById('jumlahSoalSalahBadge').textContent = mistakes.length;
-          btnSalah.classList.remove('hidden');
-          badgeMenuSalah.textContent = mistakes.length;
-          badgeMenuSalah.classList.remove('hidden');
-          infoJumlahSalahMini.textContent = `${mistakes.length} soal siap dituntaskan sekarang`;
-        } else {
-          btnSalah.classList.add('hidden');
-          badgeMenuSalah.classList.add('hidden');
-          infoJumlahSalahMini.textContent = "Otomatis terisi setelah sesi";
-        }
-
-        if (!raw) {
-          document.getElementById('kontenProgresKosong').classList.remove('hidden');
-          document.getElementById('kontenProgresIsi').classList.add('hidden');
-          return;
-        }
-
-        const data = JSON.parse(raw);
-        if (data.nama && data.nama !== 'Peserta Kilat') document.getElementById('inputNama').value = data.nama;
-        if (data.instansi && data.instansi !== 'Umum') document.getElementById('inputInstansi').value = data.instansi;
-        if (data.targetSkor) document.getElementById('inputTargetSkor').value = data.targetSkor;
-
-        document.getElementById('ringkasProgresMini').textContent = `Skor terakhir: ${data.total} (${data.paket})`;
-        document.getElementById('infoSesiTerakhir').textContent =
-          `${data.nama || 'Peserta'} — Total Skor ${data.total} (${data.paket})`;
-        document.getElementById('detailSesiTerakhir').textContent =
-          `TWK: ${data.twk} • TIU: ${data.tiu} • TKP: ${data.tkp} • Target: ${data.targetSkor || '-'}`;
-
-        const catatanEl = document.getElementById('catatanSesiTerakhir');
-        catatanEl.textContent = data.catatan ? `Catatan: "${data.catatan}"` : '';
-
-        const history = rawHistory ? JSON.parse(rawHistory) : [data];
-        const wadahGrafik = document.getElementById('wadahGrafikRiwayat');
-        wadahGrafik.innerHTML = '';
-        const maksSkor = Math.max(550, ...history.map(h => h.total || 0));
-
-        for (let idx = 0; idx < 5; idx++) {
-          const item = history[idx];
-          if (item) {
-            const tinggiPersen = Math.max(18, Math.round((item.total / maksSkor) * 100));
-            const warnaBatang = item.lulus ? 'bg-emerald-600' : 'btn-cta';
-            wadahGrafik.innerHTML += `
-              <div class="flex flex-col items-center justify-end h-full gap-1" title="${item.paket}: ${item.total}">
-                <span class="text-[10px] font-extrabold">${item.total}</span>
-                <div class="w-full max-w-[36px] rounded-t-lg ${warnaBatang} transition-all" style="height: ${tinggiPersen}%"></div>
-                <span class="text-[10px] theme-muted">Sesi ${idx + 1}</span>
-              </div>
-            `;
-          } else {
-            wadahGrafik.innerHTML += `
-              <div class="flex flex-col items-center justify-end h-full gap-1 opacity-35">
-                <span class="text-[10px]">-</span>
-                <div class="w-full max-w-[36px] h-3 rounded-t-lg bg-stone-400"></div>
-                <span class="text-[10px]">Sesi ${idx + 1}</span>
-              </div>
-            `;
-          }
-        }
-
-        document.getElementById('kontenProgresKosong').classList.add('hidden');
-        document.getElementById('kontenProgresIsi').classList.remove('hidden');
-      } catch (e) {}
-    }
-    muatSesiTerakhir();
-
-    function hapusRiwayatLokal() {
-      if (!confirm("Hapus riwayat grafik skor, streak harian, dan bank soal salah di browser ini?")) return;
-      localStorage.removeItem('cat_last_session');
-      localStorage.removeItem('cat_score_history');
-      localStorage.removeItem('cat_mistake_bank');
-      localStorage.removeItem('cat_daily_streak');
-      document.getElementById('ringkasProgresMini').textContent = "Lihat riwayat latihan Anda";
-      perbaruiTampilanStreak();
-      muatSesiTerakhir();
-    }
-
-    function simpanCatatanRefleksi() {
-      const catatan = document.getElementById('inputCatatanRefleksi').value.trim();
-      hasilTerakhir.catatan = catatan;
-      try {
-        const raw = localStorage.getItem('cat_last_session');
-        const data = raw ? JSON.parse(raw) : { ...hasilTerakhir };
-        data.catatan = catatan;
-        localStorage.setItem('cat_last_session', JSON.stringify(data));
-        muatSesiTerakhir();
-        document.getElementById('statusCatatanRefleksi').textContent = "✔ Catatan refleksi tersimpan di browser.";
-      } catch (e) {}
-    }
-
-    // Web Audio API
-    let audioCtx = null;
-    function bunyiNada(freq = 520, durasi = 0.06, tipe = 'sine') {
-      if (!audioAktif) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = tipe;
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durasi);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + durasi);
-      } catch (e) {}
-    }
-
-    function toggleAudio() {
-      audioAktif = !audioAktif;
-      document.getElementById('btnAudio').textContent = audioAktif ? '🔊 Suara: ON' : '🔇 Suara: OFF';
-      if (audioAktif) bunyiNada(660, 0.08);
-    }
-
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-
-    // PWA Install Handler
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
+    // ==================== INISIALISASI HALAMAN ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      updateRingkasan();
+      muatRiwayatSkor();
+      cekSesiTersimpan();
+      renderMatematika();
     });
 
-    function installPWA() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
-      } else {
-        alert("Untuk menginstal mode offline:\n• Di Chrome/Edge Laptop: Klik ikon layar/instal di ujung kanan bilah alamat URL.\n• Di HP Android/iOS: Ketuk menu titik tiga (⋮) atau Share → pilih 'Tambahkan ke Layar Utama' (Add to Home Screen).");
-      }
-    }
-
-    // Tema Layar
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('cat_theme', theme);
-      ['plum', 'bkn', 'dark'].forEach(t => {
-        const btn = document.getElementById('btn-theme-' + t);
-        if (t === theme) {
-          btn.classList.add('btn-primary');
-        } else {
-          btn.classList.remove('btn-primary');
-        }
-      });
-    }
-    setTheme(localStorage.getItem('cat_theme') || 'plum');
-
-    function shareLink() {
-      const url = window.location.origin + window.location.pathname;
-      if (navigator.share) {
-        navigator.share({
-          title: 'Simulasi CAT SKD CPNS 2026 — Dafran Alhadj',
-          text: 'Perangkat latihan berbasis Computer Assisted Test (CAT) SKD CPNS 2026 mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945:',
-          url: url
+    function renderMatematika() {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
         });
-      } else {
-        navigator.clipboard.writeText(url);
-        alert("Tautan simulasi berhasil disalin ke clipboard:\n" + url);
       }
-    }
-
-    function pilihMode(mode) {
-      modePengerjaan = mode;
-      document.getElementById('card-mode-ujian').classList.toggle('radio-active', mode === 'ujian');
-      document.getElementById('card-mode-belajar').classList.toggle('radio-active', mode === 'belajar');
-      bunyiNada(480, 0.05);
-    }
-
-    function switchTab(tab) {
-      const isGab = tab === 'gabungan';
-      document.getElementById('panel-gabungan').classList.toggle('hidden', !isGab);
-      document.getElementById('panel-subtes').classList.toggle('hidden', isGab);
-      document.getElementById('tab-gabungan').classList.toggle('btn-primary', isGab);
-      document.getElementById('tab-subtes').classList.toggle('btn-primary', !isGab);
-      if (isGab) {
-        pilihPaket('full', 110, 100, 'Standar BKN');
-      } else {
-        pilihPaket('twk', 30, 30, 'Fokus TWK');
-      }
-    }
-
-    function pilihPaket(jenis, jumlah, menit, label) {
-      configPaket = { jenis, jumlah, menit, label };
-      ['full', 'intensif', 'cepat', 'twk', 'tiu', 'tkp'].forEach(id => {
-        const el = document.getElementById('pkt-' + id);
-        if (el) el.classList.toggle('radio-active', id === jenis);
-      });
-      updateRingkasan();
-      bunyiNada(500, 0.05);
-    }
-
-    function updateRingkasan() {
-      const seri = document.getElementById('seriPaket').value;
-      document.getElementById('labelRingkasan').textContent =
-        `Paket 0${seri} • ${configPaket.label} (${configPaket.jumlah} Soal • ${configPaket.menit} Menit)`;
     }
 
     function acakArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
+      const hasil = [...arr];
+      for (let i = hasil.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        [hasil[i], hasil[j]] = [hasil[j], hasil[i]];
       }
-      return copy;
+      return hasil;
     }
 
+    // ==================== AMBIL BANK SOAL PAKET 01, 02, 03 ====================
     function ambilBankSoal(pilihSeri) {
+      if (pilihSeri === "3") {
+        return {
+          twk: typeof PAKET3_TWK !== "undefined" ? PAKET3_TWK : [],
+          tiu: typeof PAKET3_TIU !== "undefined" ? PAKET3_TIU : [],
+          tkp: typeof PAKET3_TKP !== "undefined" ? PAKET3_TKP : []
+        };
+      }
       if (pilihSeri === "2") {
         return {
           twk: typeof PAKET2_TWK !== "undefined" ? PAKET2_TWK : [],
@@ -1245,638 +524,650 @@
       return { twk: p1TWK, tiu: p1TIU, tkp: p1TKP };
     }
 
-    // Tantangan Kilat 10 Soal (8 Menit) - Gabungan Acak Paket 01 & Paket 02
+    function updateRingkasan() {
+      const seri = document.getElementById("seriPaket").value;
+      const mode = document.getElementById("modeUjian").value;
+      const bank = ambilBankSoal(seri);
+
+      let jumlah = 0;
+      let menit = 100;
+      if (mode === "ALL") {
+        jumlah = bank.twk.length + bank.tiu.length + bank.tkp.length;
+        menit = 100;
+      } else if (mode === "TWK") {
+        jumlah = bank.twk.length;
+        menit = 30;
+      } else if (mode === "TIU") {
+        jumlah = bank.tiu.length;
+        menit = 35;
+      } else if (mode === "TKP") {
+        jumlah = bank.tkp.length;
+        menit = 35;
+      }
+
+      document.getElementById("teksRingkasan").textContent = `Paket 0${seri} • ${jumlah} Soal • Waktu ${menit} Menit`;
+
+      const statusEl = document.getElementById("statusBankSoal");
+      if (jumlah > 0) {
+        statusEl.textContent = `Bank Soal Siap (${jumlah} Butir)`;
+        statusEl.className = "px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold";
+      } else {
+        statusEl.textContent = "File Soal Belum Terdeteksi";
+        statusEl.className = "px-3 py-1.5 rounded-xl bg-rose-100 text-rose-900 font-bold";
+      }
+    }
+
+    // ==================== PERSIAPAN SOAL & MULAI UJIAN ====================
+    function siapkanButirSoal(daftarMentah, isAcakOpsi) {
+      const hurufKunci = ["A", "B", "C", "D", "E"];
+      return daftarMentah.map((item, idx) => {
+        let urutanHuruf = [...hurufKunci];
+        if (isAcakOpsi) {
+          urutanHuruf = acakArray(urutanHuruf);
+        }
+
+        const pilihanBaru = {};
+        const bobotBaru = {};
+        urutanHuruf.forEach((hurufAsli, posisiBaru) => {
+          const hurufTampil = hurufKunci[posisiBaru];
+          pilihanBaru[hurufTampil] = item.pilihan[hurufAsli];
+          bobotBaru[hurufTampil] = item.bobot[hurufAsli];
+        });
+
+        return {
+          id: idx + 1,
+          kategori: item.kategori,
+          topik: item.topik || item.kategori,
+          soal: item.soal,
+          pilihan: pilihanBaru,
+          bobot: bobotBaru,
+          pembahasan: item.pembahasan || "Tidak ada catatan pembahasan tambahan."
+        };
+      });
+    }
+
+    function mulaiSimulasi() {
+      const nama = document.getElementById("namaPeserta").value.trim() || "Kandidat ASN";
+      const seri = document.getElementById("seriPaket").value;
+      const mode = document.getElementById("modeUjian").value;
+      const formasi = document.getElementById("jalurFormasi").value;
+      const isAcakSoal = document.getElementById("acakSoal").checked;
+      const isAcakOpsi = document.getElementById("acakOpsi").checked;
+
+      const bank = ambilBankSoal(seri);
+      let twkList = isAcakSoal ? acakArray(bank.twk) : [...bank.twk];
+      let tiuList = isAcakSoal ? acakArray(bank.tiu) : [...bank.tiu];
+      let tkpList = isAcakSoal ? acakArray(bank.tkp) : [...bank.tkp];
+
+      let gabungan = [];
+      let durasiMenit = 100;
+
+      if (mode === "ALL") {
+        gabungan = [...twkList, ...tiuList, ...tkpList];
+        durasiMenit = 100;
+      } else if (mode === "TWK") {
+        gabungan = twkList;
+        durasiMenit = 30;
+      } else if (mode === "TIU") {
+        gabungan = tiuList;
+        durasiMenit = 35;
+      } else if (mode === "TKP") {
+        gabungan = tkpList;
+        durasiMenit = 35;
+      }
+
+      if (gabungan.length === 0) {
+        alert("Bank soal untuk paket ini belum ditemukan. Pastikan seluruh file .js paket soal berada di folder repository yang sama dengan index.html.");
+        return;
+      }
+
+      stateUjian = {
+        aktif: true,
+        peserta: nama,
+        seri: seri,
+        mode: mode,
+        formasi: formasi,
+        soalList: siapkanButirSoal(gabungan, isAcakOpsi),
+        jawabanUser: {},
+        raguUser: {},
+        indeksAktif: 0,
+        sisaDetik: durasiMenit * 60,
+        durasiAwalDetik: durasiMenit * 60
+      };
+
+      simpanSesiLokal();
+      tampilkanRuangUjian();
+    }
+
+    // Tantangan Kilat 10 Soal (8 Menit) - Gabungan Acak Paket 01, 02 & 03
     function mulaiTantanganKilat() {
+      const nama = document.getElementById("namaPeserta").value.trim() || "Kandidat ASN";
+      const formasi = document.getElementById("jalurFormasi").value;
+      const isAcakOpsi = document.getElementById("acakOpsi").checked;
+
       const bank1 = ambilBankSoal("1");
       const bank2 = ambilBankSoal("2");
+      const bank3 = ambilBankSoal("3");
 
-      const gabTWK = acakArray([...bank1.twk, ...bank2.twk]);
-      const gabTIU = acakArray([...bank1.tiu, ...bank2.tiu]);
-      const gabTKP = acakArray([...bank1.tkp, ...bank2.tkp]);
+      const gabTWK = acakArray([...bank1.twk, ...bank2.twk, ...bank3.twk]).slice(0, 3);
+      const gabTIU = acakArray([...bank1.tiu, ...bank2.tiu, ...bank3.tiu]).slice(0, 3);
+      const gabTKP = acakArray([...bank1.tkp, ...bank2.tkp, ...bank3.tkp]).slice(0, 4);
 
-      const soalKilat = [...gabTWK.slice(0, 3), ...gabTIU.slice(0, 3), ...gabTKP.slice(0, 4)];
-      if (soalKilat.length === 0) {
-        alert("Bank soal belum termuat. Silakan tekan Ctrl + Shift + R untuk memuat ulang halaman.");
+      const gabungan = [...gabTWK, ...gabTIU, ...gabTKP];
+      if (gabungan.length === 0) {
+        alert("Bank soal belum tersedia.");
         return;
       }
 
-      const namaInput = document.getElementById('inputNama').value.trim();
-      const nama = namaInput || "Peserta Kilat";
-      const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
+      stateUjian = {
+        aktif: true,
+        peserta: nama,
+        seri: "KILAT",
+        mode: "KILAT",
+        formasi: formasi,
+        soalList: siapkanButirSoal(gabungan, isAcakOpsi),
+        jawabanUser: {},
+        raguUser: {},
+        indeksAktif: 0,
+        sisaDetik: 8 * 60,
+        durasiAwalDetik: 8 * 60
+      };
 
-      daftarSoal = soalKilat;
-      jawabanUser = {};
-      raguUser = {};
-      filterNomorAktif = 'all';
-      indeksAktif = 0;
-      sisaDetik = 8 * 60;
-
-      document.getElementById('examUserInfo').textContent = `${nama} (${instansi}) • ⚡ Tantangan Kilat 10 Soal`;
-      document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
-
-      bukaHalaman('exam');
-      bunyiNada(720, 0.12);
-
-      if (modePengerjaan === 'ujian') {
-        document.getElementById('timerBox').classList.remove('hidden');
-        mulaiTimer();
-      } else {
-        document.getElementById('timerBox').classList.add('hidden');
-      }
-
-      sinkronTombolFilterNomor();
-      renderGridNomor();
-      tampilkanSoal(0);
+      simpanSesiLokal();
+      tampilkanRuangUjian();
     }
 
-    // Mode Khusus Latihan Soal Salah / Kurang Optimal
-    function mulaiLatihanSalah() {
-      const nama = document.getElementById('inputNama').value.trim() || "Peserta";
-      let mistakes = [];
-      try {
-        mistakes = JSON.parse(localStorage.getItem('cat_mistake_bank') || '[]');
-      } catch (e) {}
+    // ==================== KONTROL TAMPILAN RUANG UJIAN ====================
+    function tampilkanRuangUjian() {
+      document.getElementById("viewLobby").classList.add("hidden");
+      document.getElementById("viewResult").classList.add("hidden");
+      document.getElementById("viewExam").classList.remove("hidden");
+      document.getElementById("btnBerandaHeader").classList.remove("hidden");
+      document.getElementById("statusSimpanBadge").classList.remove("hidden");
 
-      if (mistakes.length === 0) {
-        alert("Belum ada daftar soal yang salah/kurang optimal. Selesaikan satu sesi latihan terlebih dahulu.");
-        return;
-      }
+      document.getElementById("labelPesertaAktif").textContent = `Peserta: ${stateUjian.peserta}`;
 
-      daftarSoal = mistakes;
-      jawabanUser = {};
-      raguUser = {};
-      filterNomorAktif = 'all';
-      indeksAktif = 0;
-      sisaDetik = Math.max(5, daftarSoal.length) * 60;
-
-      const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
-      document.getElementById('examUserInfo').textContent = `${nama} (${instansi}) • Mode Tuntaskan Soal Salah (${daftarSoal.length} Soal)`;
-      document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
-
-      bukaHalaman('exam');
-
-      bunyiNada(660, 0.12);
-      if (modePengerjaan === 'ujian') {
-        document.getElementById('timerBox').classList.remove('hidden');
-        mulaiTimer();
-      } else {
-        document.getElementById('timerBox').classList.add('hidden');
-      }
-
-      sinkronTombolFilterNomor();
-      renderGridNomor();
-      tampilkanSoal(0);
+      bangunGridNavigasi();
+      tampilkanSoal(stateUjian.indeksAktif);
+      jalankanTimer();
     }
 
-    function mulaiUjian() {
-      const nama = document.getElementById('inputNama').value.trim();
-      if (!nama) {
-        bukaHalaman('beranda');
-        alert("Silakan masukkan Nama Peserta terlebih dahulu.");
-        document.getElementById('inputNama').focus();
-        return;
-      }
+    function tampilkanSoal(indeks) {
+      if (indeks < 0 || indeks >= stateUjian.soalList.length) return;
+      stateUjian.indeksAktif = indeks;
+      const item = stateUjian.soalList[indeks];
+      const total = stateUjian.soalList.length;
 
-      const pilihSeri = document.getElementById('seriPaket').value;
-      const bank = ambilBankSoal(pilihSeri);
+      document.getElementById("badgeKategoriSoal").textContent = item.kategori;
+      const labelSeri = stateUjian.seri === "KILAT" ? "Tantangan Kilat" : `Paket 0${stateUjian.seri}`;
+      document.getElementById("labelInfoPaketAktif").textContent = `${labelSeri} • Soal ${indeks + 1} dari ${total}`;
+      document.getElementById("nomorSoalJudul").textContent = `Soal Nomor ${indeks + 1}`;
+      document.getElementById("topikSoalBadge").textContent = item.topik;
 
-      const isAcak = document.getElementById('acakSoal').checked;
-      let sTWK = isAcak ? acakArray(bank.twk) : [...bank.twk];
-      let sTIU = isAcak ? acakArray(bank.tiu) : [...bank.tiu];
-      let sTKP = isAcak ? acakArray(bank.tkp) : [...bank.tkp];
+      // Render Teks Soal (mendukung HTML SVG pada Figural TIU)
+      const kontenSoalEl = document.getElementById("kontenTeksSoal");
+      kontenSoalEl.innerHTML = item.soal;
 
-      if (configPaket.jenis === 'full') {
-        daftarSoal = [...sTWK.slice(0, 30), ...sTIU.slice(0, 35), ...sTKP.slice(0, 45)];
-      } else if (configPaket.jenis === 'intensif') {
-        daftarSoal = [...sTWK.slice(0, 30), ...sTIU.slice(0, 35), ...sTKP.slice(0, 35)];
-      } else if (configPaket.jenis === 'cepat') {
-        daftarSoal = [...sTWK.slice(0, 15), ...sTIU.slice(0, 15), ...sTKP.slice(0, 20)];
-      } else if (configPaket.jenis === 'twk') {
-        daftarSoal = sTWK.slice(0, 30);
-      } else if (configPaket.jenis === 'tiu') {
-        daftarSoal = sTIU.slice(0, 35);
-      } else if (configPaket.jenis === 'tkp') {
-        daftarSoal = sTKP.slice(0, 45);
-      }
-
-      if (daftarSoal.length === 0) {
-        alert("Bank soal belum termuat. Silakan tekan Ctrl + Shift + R untuk memuat ulang halaman.");
-        return;
-      }
-
-      jawabanUser = {};
-      raguUser = {};
-      filterNomorAktif = 'all';
-      indeksAktif = 0;
-      sisaDetik = configPaket.menit * 60;
-
-      const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
-      document.getElementById('examUserInfo').textContent = `${nama} (${instansi}) • Paket 0${pilihSeri} — ${configPaket.label}`;
-      document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
-
-      bukaHalaman('exam');
-
-      bunyiNada(660, 0.12);
-
-      if (modePengerjaan === 'ujian') {
-        document.getElementById('timerBox').classList.remove('hidden');
-        mulaiTimer();
+      // Status Ragu-Ragu
+      const btnRagu = document.getElementById("btnRaguRagu");
+      if (stateUjian.raguUser[indeks]) {
+        btnRagu.className = "px-3 py-1.5 rounded-xl border border-amber-500 bg-amber-400 text-stone-950 text-xs font-extrabold transition";
+        btnRagu.textContent = "⚑ Ditandai Ragu-Ragu";
       } else {
-        document.getElementById('timerBox').classList.add('hidden');
+        btnRagu.className = "px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-bold transition";
+        btnRagu.textContent = "⚑ Tandai Ragu-Ragu";
       }
 
-      sinkronTombolFilterNomor();
-      renderGridNomor();
-      tampilkanSoal(0);
+      // Render Pilihan Jawaban A-E
+      const wadahPilihan = document.getElementById("wadahPilihanJawaban");
+      wadahPilihan.innerHTML = "";
+      const jawabanTerpilih = stateUjian.jawabanUser[indeks];
+
+      ["A", "B", "C", "D", "E"].forEach((huruf) => {
+        const terpilih = jawabanTerpilih === huruf;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => pilihJawaban(huruf);
+        btn.className = `opsi-radio w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-start gap-3.5 ${
+          terpilih ? "opsi-terpilih border-purple-900" : "border-stone-200 bg-white"
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-extrabold text-xs ${
+            terpilih ? "bg-purple-900 text-white" : "bg-stone-100 text-stone-700"
+          }">${huruf}</span>
+          <span class="text-xs sm:text-sm text-stone-800 leading-relaxed pt-0.5">${item.pilihan[huruf]}</span>
+        `;
+        wadahPilihan.appendChild(btn);
+      });
+
+      // Tombol Sebelumnya / Berikutnya
+      document.getElementById("btnSebelumnya").disabled = indeks === 0;
+      const btnNext = document.getElementById("btnBerikutnya");
+      if (indeks === total - 1) {
+        btnNext.textContent = "Selesai & Lihat Hasil ✓";
+        btnNext.onclick = () => konfirmasiSelesaiUjian();
+      } else {
+        btnNext.textContent = "Simpan & Lanjutkan →";
+        btnNext.onclick = () => pindahSoal(1);
+      }
+
+      perbaruiTampilanGridNavigasi();
+      simpanSesiLokal();
+      renderMatematika();
     }
 
-    function mulaiTimer() {
-      clearInterval(timerInterval);
-      updateTampilanTimer();
-      timerInterval = setInterval(() => {
-        sisaDetik--;
-        updateTampilanTimer();
-        if (sisaDetik === 300) {
-          bunyiNada(880, 0.25, 'triangle');
+    function pilihJawaban(huruf) {
+      stateUjian.jawabanUser[stateUjian.indeksAktif] = huruf;
+      tampilkanSoal(stateUjian.indeksAktif);
+    }
+
+    function hapusJawabanSoalIni() {
+      delete stateUjian.jawabanUser[stateUjian.indeksAktif];
+      delete stateUjian.raguUser[stateUjian.indeksAktif];
+      tampilkanSoal(stateUjian.indeksAktif);
+    }
+
+    function toggleRaguRagu() {
+      const idx = stateUjian.indeksAktif;
+      if (stateUjian.raguUser[idx]) {
+        delete stateUjian.raguUser[idx];
+      } else {
+        stateUjian.raguUser[idx] = true;
+      }
+      tampilkanSoal(idx);
+    }
+
+    function pindahSoal(arah) {
+      const target = stateUjian.indeksAktif + arah;
+      if (target >= 0 && target < stateUjian.soalList.length) {
+        tampilkanSoal(target);
+      }
+    }
+
+    // ==================== NAVIGASI NOMOR & TIMER ====================
+    function bangunGridNavigasi() {
+      const grid = document.getElementById("gridNomorSoal");
+      grid.innerHTML = "";
+      stateUjian.soalList.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `navBtn_${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => tampilkanSoal(idx);
+        grid.appendChild(btn);
+      });
+      perbaruiTampilanGridNavigasi();
+    }
+
+    function perbaruiTampilanGridNavigasi() {
+      let jumlahTerjawab = 0;
+      stateUjian.soalList.forEach((_, idx) => {
+        const btn = document.getElementById(`navBtn_${idx}`);
+        if (!btn) return;
+
+        const sudahDijawab = Boolean(stateUjian.jawabanUser[idx]);
+        const ragu = Boolean(stateUjian.raguUser[idx]);
+        const aktif = idx === stateUjian.indeksAktif;
+
+        if (sudahDijawab) jumlahTerjawab++;
+
+        let warna = "bg-rose-500 text-white hover:bg-rose-600";
+        if (ragu) {
+          warna = "bg-amber-400 text-stone-950 hover:bg-amber-500";
+        } else if (sudahDijawab) {
+          warna = "bg-emerald-600 text-white hover:bg-emerald-700";
         }
-        if (sisaDetik <= 0) {
-          clearInterval(timerInterval);
-          alert("Waktu ujian telah habis! Jawaban Anda akan dikumpulkan otomatis.");
-          selesaiUjian();
+
+        const ringAktif = aktif ? "ring-2 ring-offset-2 ring-purple-900 scale-105" : "";
+        btn.className = `h-9 rounded-xl font-bold text-xs transition ${warna} ${ringAktif}`;
+      });
+
+      document.getElementById("ringkasanTerjawab").textContent = `${jumlahTerjawab} / ${stateUjian.soalList.length} Dijawab`;
+    }
+
+    function lompatKeSubtes(kategori) {
+      if (kategori === "ALL") {
+        tampilkanSoal(0);
+        return;
+      }
+      const idx = stateUjian.soalList.findIndex((s) => s.kategori === kategori);
+      if (idx !== -1) tampilkanSoal(idx);
+    }
+
+    function jalankanTimer() {
+      if (intervalTimer) clearInterval(intervalTimer);
+      perbaruiTeksTimer();
+
+      intervalTimer = setInterval(() => {
+        stateUjian.sisaDetik--;
+        perbaruiTeksTimer();
+
+        if (stateUjian.sisaDetik % 5 === 0) {
+          simpanSesiLokal();
+        }
+
+        if (stateUjian.sisaDetik <= 0) {
+          clearInterval(intervalTimer);
+          alert("Waktu ujian telah habis! Sistem akan menghitung skor Anda secara otomatis.");
+          selesaikanUjian();
         }
       }, 1000);
     }
 
-    function updateTampilanTimer() {
-      const m = Math.floor(sisaDetik / 60);
-      const d = sisaDetik % 60;
-      document.getElementById('timerDisplay').textContent =
-        `${String(m).padStart(2, '0')}:${String(d).padStart(2, '0')}`;
-      const box = document.getElementById('timerBox');
-      if (sisaDetik <= 300) {
-        box.classList.add('bg-red-600', 'text-white');
+    function perbaruiTeksTimer() {
+      const sisa = Math.max(0, stateUjian.sisaDetik);
+      const jam = Math.floor(sisa / 3600);
+      const menit = Math.floor((sisa % 3600) / 60);
+      const detik = sisa % 60;
+
+      const format = `${String(jam).padStart(2, "0")}:${String(menit).padStart(2, "0")}:${String(detik).padStart(2, "0")}`;
+      const el = document.getElementById("tampilanTimer");
+      el.textContent = format;
+
+      if (sisa <= 300) {
+        el.className = "font-mono-code font-bold text-base sm:text-lg text-rose-400 animate-pulse";
       } else {
-        box.classList.remove('bg-red-600', 'text-white');
+        el.className = "font-mono-code font-bold text-base sm:text-lg text-amber-400";
       }
     }
 
-    function ubahFont(delta) {
-      ukuranFont = Math.min(22, Math.max(13, ukuranFont + delta));
-      document.getElementById('teksSoal').style.fontSize = ukuranFont + 'px';
-    }
-
-    function tampilkanSoal(idx) {
-      indeksAktif = idx;
-      const item = daftarSoal[idx];
-      document.getElementById('nomorAktif').textContent = idx + 1;
-      document.getElementById('examKategoriBadge').textContent = item.kategori;
-      document.getElementById('examTopikBadge').textContent = item.topik || item.kategori;
-
-      const teksEl = document.getElementById('teksSoal');
-      teksEl.style.fontSize = ukuranFont + 'px';
-      teksEl.innerHTML = item.soal;
-
-      const wadah = document.getElementById('wadahOpsi');
-      wadah.innerHTML = '';
-      const opsiHuruf = ['A', 'B', 'C', 'D', 'E'];
-      const jwbSekarang = jawabanUser[idx];
-
-      opsiHuruf.forEach(huruf => {
-        if (!item.pilihan[huruf]) return;
-        const terpilih = jwbSekarang === huruf;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => pilihJawaban(huruf);
-        btn.className = `w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 ${
-          terpilih ? 'radio-active font-semibold' : 'border-stone-300/80 hover:opacity-85'
-        }`;
-        btn.innerHTML = `
-          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
-            terpilih ? 'btn-primary' : 'theme-subtle'
-          }">${huruf}</span>
-          <span class="text-sm leading-relaxed pt-0.5">${item.pilihan[huruf]}</span>
-        `;
-        wadah.appendChild(btn);
-      });
-
-      const boxBelajar = document.getElementById('boxPembahasanLangsung');
-      if (modePengerjaan === 'belajar' && jwbSekarang) {
-        boxBelajar.classList.remove('hidden');
-        const infoSkor = item.kategori === 'TKP'
-          ? `Poin pilihan Anda (${jwbSekarang}): <strong>${item.bobot[jwbSekarang]}</strong> | Opsi Poin 5: <strong>${Object.keys(item.bobot).find(k => item.bobot[k] === 5)}</strong>`
-          : `Kunci Jawaban Benar: <strong>${Object.keys(item.bobot).find(k => item.bobot[k] === 5)}</strong>`;
-        document.getElementById('isiPembahasanLangsung').innerHTML = `${infoSkor}<br/>${item.pembahasan || ''}`;
-      } else {
-        boxBelajar.classList.add('hidden');
-      }
-
-      document.getElementById('btnPrev').disabled = idx === 0;
-      document.getElementById('btnNext').textContent = idx === daftarSoal.length - 1 ? 'Selesai ✔' : 'Selanjutnya →';
-      renderGridNomor();
-
-      if (window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise();
+    // ==================== PENYIMPANAN OTOMATIS LOKAL ====================
+    function simpanSesiLokal() {
+      if (!stateUjian.aktif) return;
+      try {
+        localStorage.setItem(STORAGE_SESI_KEY, JSON.stringify(stateUjian));
+      } catch (e) {
+        console.warn("Gagal menyimpan sesi lokal:", e);
       }
     }
 
-    function pilihJawaban(huruf) {
-      jawabanUser[indeksAktif] = huruf;
-      bunyiNada(560, 0.05);
-      tampilkanSoal(indeksAktif);
-    }
-
-    function hapusJawaban() {
-      delete jawabanUser[indeksAktif];
-      bunyiNada(360, 0.05);
-      tampilkanSoal(indeksAktif);
-    }
-
-    function toggleRagu() {
-      raguUser[indeksAktif] = !raguUser[indeksAktif];
-      bunyiNada(440, 0.06);
-      renderGridNomor();
-    }
-
-    function pindahSoal(arah) {
-      const target = indeksAktif + arah;
-      if (target >= 0 && target < daftarSoal.length) {
-        bunyiNada(420, 0.04);
-        tampilkanSoal(target);
-      } else if (target >= daftarSoal.length) {
-        konfirmasiSelesai();
-      }
-    }
-
-    function setFilterNomor(mode) {
-      filterNomorAktif = mode;
-      sinkronTombolFilterNomor();
-      renderGridNomor();
-      bunyiNada(460, 0.04);
-    }
-
-    function sinkronTombolFilterNomor() {
-      ['all', 'ragu', 'kosong'].forEach(k => {
-        const btn = document.getElementById('flt-' + k);
-        if (!btn) return;
-        if (k === filterNomorAktif) {
-          btn.classList.add('btn-primary');
-          btn.classList.remove('theme-subtle');
-        } else {
-          btn.classList.remove('btn-primary');
-          btn.classList.add('theme-subtle');
+    function cekSesiTersimpan() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESI_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && data.aktif && Array.isArray(data.soalList) && data.soalList.length > 0) {
+          const terisi = Object.keys(data.jawabanUser || {}).length;
+          const labelPaket = data.seri === "KILAT" ? "Tantangan Kilat" : `Paket 0${data.seri}`;
+          document.getElementById("teksInfoSesiTersimpan").textContent =
+            `Peserta: ${data.peserta} • ${labelPaket} (${terisi}/${data.soalList.length} soal dijawab).`;
+          document.getElementById("bannerPulihkanSesi").classList.remove("hidden");
         }
-      });
-    }
-
-    function renderGridNomor() {
-      const grid = document.getElementById('gridNomor');
-      grid.innerHTML = '';
-      let terjawab = 0;
-      let tampilCount = 0;
-
-      daftarSoal.forEach((_, i) => {
-        const sudahJawab = Boolean(jawabanUser[i]);
-        const isRagu = Boolean(raguUser[i]);
-        if (sudahJawab) terjawab++;
-
-        const lolosFilter =
-          filterNomorAktif === 'all' ||
-          (filterNomorAktif === 'ragu' && isRagu) ||
-          (filterNomorAktif === 'kosong' && !sudahJawab);
-
-        if (!lolosFilter) return;
-        tampilCount++;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => tampilkanSoal(i);
-        btn.textContent = i + 1;
-
-        let warna = 'border border-stone-300';
-        if (isRagu) {
-          warna = 'bg-amber-400 text-stone-900 border-amber-500';
-        } else if (sudahJawab) {
-          warna = 'bg-emerald-600 text-white border-emerald-700';
-        }
-        if (i === indeksAktif) {
-          warna += ' ring-2 ring-purple-600 ring-offset-1';
-        }
-
-        btn.className = `h-9 rounded-lg text-xs font-extrabold transition ${warna}`;
-        grid.appendChild(btn);
-      });
-
-      if (tampilCount === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs theme-muted">Tidak ada nomor soal pada filter ini.</div>`;
+      } catch (e) {
+        localStorage.removeItem(STORAGE_SESI_KEY);
       }
-
-      const persen = daftarSoal.length > 0 ? Math.round((terjawab / daftarSoal.length) * 100) : 0;
-      document.getElementById('statTerjawab').textContent = `${terjawab}/${daftarSoal.length} Dijawab`;
-      document.getElementById('persenProgres').textContent = `${persen}%`;
-      document.getElementById('barProgres').style.width = `${persen}%`;
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (document.getElementById('view-exam').classList.contains('hidden')) return;
-      const key = e.key.toUpperCase();
-      if (['A', 'B', 'C', 'D', 'E'].includes(key)) pilihJawaban(key);
-      if (e.key === 'ArrowRight') pindahSoal(1);
-      if (e.key === 'ArrowLeft') pindahSoal(-1);
-      if (key === 'R') toggleRagu();
-    });
-
-    function konfirmasiSelesai() {
-      const terjawab = Object.keys(jawabanUser).length;
-      const belum = daftarSoal.length - terjawab;
-      const pesan = belum > 0
-        ? `Masih ada ${belum} soal yang belum dijawab. Yakin ingin mengakhiri ujian sekarang?`
-        : `Semua ${daftarSoal.length} soal telah dijawab. Akhiri ujian dan lihat hasil skor?`;
-      if (confirm(pesan)) selesaiUjian();
-    }
-
-    function selesaiUjian() {
-      clearInterval(timerInterval);
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
+    function pulihkanSesiTersimpan() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESI_KEY);
+        if (!raw) return;
+        stateUjian = JSON.parse(raw);
+        document.getElementById("bannerPulihkanSesi").classList.add("hidden");
+        tampilkanRuangUjian();
+      } catch (e) {
+        alert("Data sesi tidak dapat dipulihkan.");
       }
+    }
 
-      let skorTWK = 0, skorTIU = 0, skorTKP = 0;
-      const statTopik = {};
-      const daftarSalahBaru = [];
+    function hapusSesiTersimpan() {
+      localStorage.removeItem(STORAGE_SESI_KEY);
+      document.getElementById("bannerPulihkanSesi").classList.add("hidden");
+    }
 
-      daftarSoal.forEach((item, i) => {
-        const jwb = jawabanUser[i];
+    // ==================== PENILAIAN & HASIL AKHIR ====================
+    function konfirmasiSelesaiUjian() {
+      const total = stateUjian.soalList.length;
+      const terjawab = Object.keys(stateUjian.jawabanUser).length;
+      const kosong = total - terjawab;
+
+      const pesan = kosong > 0
+        ? `Masih ada ${kosong} soal yang belum dijawab. Apakah Anda yakin ingin mengakhiri ujian sekarang?`
+        : "Seluruh soal telah dijawab. Akhiri ujian dan lihat analisis hasil sekarang?";
+
+      if (confirm(pesan)) {
+        selesaikanUjian();
+      }
+    }
+
+    function selesaikanUjian() {
+      if (intervalTimer) clearInterval(intervalTimer);
+      stateUjian.aktif = false;
+      localStorage.removeItem(STORAGE_SESI_KEY);
+
+      let skorTWK = 0, maksTWK = 0;
+      let skorTIU = 0, maksTIU = 0;
+      let skorTKP = 0, maksTKP = 0;
+
+      stateUjian.soalList.forEach((item, idx) => {
+        const jwb = stateUjian.jawabanUser[idx];
         const poin = jwb ? (item.bobot[jwb] || 0) : 0;
-        if (item.kategori === 'TWK') skorTWK += poin;
-        if (item.kategori === 'TIU') skorTIU += poin;
-        if (item.kategori === 'TKP') skorTKP += poin;
 
-        if (poin < 5) {
-          daftarSalahBaru.push(item);
+        if (item.kategori === "TWK") {
+          skorTWK += poin;
+          maksTWK += 5;
+        } else if (item.kategori === "TIU") {
+          skorTIU += poin;
+          maksTIU += 5;
+        } else if (item.kategori === "TKP") {
+          skorTKP += poin;
+          maksTKP += 5;
         }
-
-        const topik = item.topik || item.kategori;
-        if (!statTopik[topik]) statTopik[topik] = { peroleh: 0, maks: 0 };
-        statTopik[topik].peroleh += poin;
-        statTopik[topik].maks += 5;
       });
 
       const totalSkor = skorTWK + skorTIU + skorTKP;
-      const isKilat = daftarSoal.length === 10 && document.getElementById('examUserInfo').textContent.includes('Tantangan Kilat');
-      const nama = document.getElementById('inputNama').value.trim() || (isKilat ? "Peserta Kilat" : "Peserta");
-      const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
-      const targetSkor = isKilat ? 40 : (parseInt(document.getElementById('inputTargetSkor').value, 10) || 420);
-      const pilihSeri = document.getElementById('seriPaket').value;
-      const labelPaket = isKilat ? "Tantangan Kilat (10 Soal)" : `Paket 0${pilihSeri} • ${configPaket.label}`;
+      const totalMaks = maksTWK + maksTIU + maksTKP;
 
-      const lulusPG = (!isKilat && configPaket.jenis === 'full' && daftarSoal.length === 110)
-        ? (skorTWK >= 65 && skorTIU >= 80 && skorTKP >= 166)
-        : (totalSkor >= Math.round(daftarSoal.length * 5 * 0.6));
+      // Evaluasi Ambang Batas (Passing Grade)
+      const pg = AMBANG_BATAS[stateUjian.formasi] || AMBANG_BATAS.UMUM;
+      let lulusPG = true;
 
-      hasilTerakhir = {
-        nama,
-        instansi,
-        paket: labelPaket,
+      if (stateUjian.mode === "ALL") {
+        if (stateUjian.formasi === "UMUM") {
+          lulusPG = skorTWK >= pg.twk && skorTIU >= pg.tiu && skorTKP >= pg.tkp;
+        } else {
+          lulusPG = skorTIU >= pg.tiu && totalSkor >= pg.total;
+        }
+      } else if (stateUjian.mode === "TWK") {
+        lulusPG = skorTWK >= (pg.twk || 65);
+      } else if (stateUjian.mode === "TIU") {
+        lulusPG = skorTIU >= pg.tiu;
+      } else if (stateUjian.mode === "TKP") {
+        lulusPG = skorTKP >= (pg.tkp || 166);
+      } else {
+        lulusPG = totalSkor >= Math.round(totalMaks * 0.7);
+      }
+
+      // Simpan ke Riwayat Skor
+      simpanRiwayatSkor({
+        tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        peserta: stateUjian.peserta,
+        paket: stateUjian.seri === "KILAT" ? "Kilat" : `Paket 0${stateUjian.seri}`,
+        mode: stateUjian.mode,
         twk: skorTWK,
         tiu: skorTIU,
         tkp: skorTKP,
         total: totalSkor,
-        targetSkor,
-        lulus: lulusPG,
-        catatan: ''
-      };
-
-      document.getElementById('inputCatatanRefleksi').value = '';
-      document.getElementById('statusCatatanRefleksi').textContent = '';
-
-      catatLatihanHariIni();
-
-      try {
-        localStorage.setItem('cat_last_session', JSON.stringify(hasilTerakhir));
-        localStorage.setItem('cat_mistake_bank', JSON.stringify(daftarSalahBaru));
-
-        const history = JSON.parse(localStorage.getItem('cat_score_history') || '[]');
-        history.push(hasilTerakhir);
-        if (history.length > 5) history.shift();
-        localStorage.setItem('cat_score_history', JSON.stringify(history));
-
-        muatSesiTerakhir();
-      } catch (e) {}
-
-      const btnUlangiSalahHasil = document.getElementById('btnUlangiSalahHasil');
-      if (daftarSalahBaru.length > 0) {
-        btnUlangiSalahHasil.textContent = `🎯 Latih ${daftarSalahBaru.length} Soal Salah/Kurang`;
-        btnUlangiSalahHasil.classList.remove('hidden');
-      } else {
-        btnUlangiSalahHasil.classList.add('hidden');
-      }
-
-      bunyiNada(784, 0.15);
-      setTimeout(() => bunyiNada(1046, 0.25), 140);
-
-      document.getElementById('resNama').textContent = nama;
-      document.getElementById('resMeta').textContent = `${instansi} • ${labelPaket}`;
-
-      const selisihTarget = totalSkor - targetSkor;
-      document.getElementById('resTargetInfo').textContent = selisihTarget >= 0
-        ? `Target Sesi: ${targetSkor} • Tercapai (+${selisihTarget} poin dari target)`
-        : `Target Sesi: ${targetSkor} • Kurang ${Math.abs(selisihTarget)} poin dari target`;
-
-      document.getElementById('resTWK').textContent = skorTWK;
-      document.getElementById('resTIU').textContent = skorTIU;
-      document.getElementById('resTKP').textContent = skorTKP;
-      document.getElementById('resTotal').textContent = totalSkor;
-
-      if (daftarSoal.length === 110 && !isKilat) {
-        document.getElementById('statusTWK').innerHTML = skorTWK >= 65 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
-        document.getElementById('statusTIU').innerHTML = skorTIU >= 80 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
-        document.getElementById('statusTKP').innerHTML = skorTKP >= 166 ? '<span class="text-emerald-600">✔ Memenuhi PG</span>' : '<span class="text-red-500">✘ Di bawah PG</span>';
-      } else {
-        document.getElementById('statusTWK').innerHTML = '<span class="theme-muted">Sesi Parsial</span>';
-        document.getElementById('statusTIU').innerHTML = '<span class="theme-muted">Sesi Parsial</span>';
-        document.getElementById('statusTKP').innerHTML = '<span class="theme-muted">Sesi Parsial</span>';
-      }
-
-      const badge = document.getElementById('resBadgeStatus');
-      if (lulusPG) {
-        badge.textContent = "🎉 MEMENUHI TARGET / AMBANG BATAS";
-        badge.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
-      } else {
-        badge.textContent = "⚠️ PERLU PENINGKATAN SKOR";
-        badge.className = "px-5 py-2.5 rounded-2xl font-extrabold text-sm bg-amber-100 text-amber-800 border border-amber-300";
-      }
-
-      const diagEl = document.getElementById('diagnostikTopik');
-      diagEl.innerHTML = '';
-      Object.entries(statTopik).forEach(([topik, val]) => {
-        const persen = Math.round((val.peroleh / val.maks) * 100);
-        const warnaBar = persen >= 75 ? 'bg-emerald-500' : (persen >= 55 ? 'bg-amber-500' : 'bg-red-500');
-        diagEl.innerHTML += `
-          <div class="theme-subtle p-3.5 rounded-2xl border border-stone-300/50 space-y-1.5">
-            <div class="flex justify-between text-xs font-bold">
-              <span>${topik}</span>
-              <span>${val.peroleh}/${val.maks} (${persen}%)</span>
-            </div>
-            <div class="w-full h-2 bg-stone-300/60 rounded-full overflow-hidden">
-              <div class="h-full ${warnaBar}" style="width: ${persen}%"></div>
-            </div>
-          </div>
-        `;
+        maks: totalMaks,
+        lulus: lulusPG
       });
 
-      if (GOOGLE_SCRIPT_URL) {
-        fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            nama,
-            instansi,
-            paket: labelPaket,
-            twk: skorTWK,
-            tiu: skorTIU,
-            tkp: skorTKP,
-            total: totalSkor,
-            status: lulusPG ? "LULUS PG" : "BELUM LULUS"
-          })
-        }).then(() => {
-          document.getElementById('resSyncStatus').textContent = "✔ Tersinkron ke Google Sheets";
-        }).catch(() => {});
+      // Tampilkan Tampilan Hasil
+      document.getElementById("viewLobby").classList.add("hidden");
+      document.getElementById("viewExam").classList.add("hidden");
+      document.getElementById("viewResult").classList.remove("hidden");
+      document.getElementById("statusSimpanBadge").classList.add("hidden");
+
+      const badgeStatus = document.getElementById("hasilBadgeStatus");
+      if (lulusPG) {
+        badgeStatus.textContent = "✓ MEMENUHI NILAI AMBANG BATAS (LULUS PG)";
+        badgeStatus.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-900";
+      } else {
+        badgeStatus.textContent = "✕ BELUM MEMENUHI NILAI AMBANG BATAS";
+        badgeStatus.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-900";
       }
 
-      bukaHalaman('result');
-      renderReview();
-    }
+      const labelPaket = stateUjian.seri === "KILAT" ? "Tantangan Kilat" : `Paket 0${stateUjian.seri}`;
+      document.getElementById("hasilSubJudul").textContent =
+        `Peserta: ${stateUjian.peserta} • ${labelPaket} • Formasi ${pg.nama}`;
+      document.getElementById("hasilTotalSkor").innerHTML =
+        `${totalSkor} <span class="text-base font-normal text-purple-200">/ ${totalMaks}</span>`;
 
-    // Generator Kartu Skor PNG (HTML5 Canvas)
-    function unduhKartuSkor() {
-      const canvas = document.getElementById('kartuSkorCanvas');
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createLinearGradient(0, 0, 900, 500);
-      grad.addColorStop(0, '#2e0652');
-      grad.addColorStop(0.6, '#4c1d95');
-      grad.addColorStop(1, '#9a3412');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 900, 500);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.fillRect(36, 36, 828, 428);
-
-      ctx.fillStyle = '#fcd34d';
-      ctx.font = 'bold 18px sans-serif';
-      ctx.fillText('HASIL SIMULASI CAT SKD CPNS 2026', 68, 86);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 36px sans-serif';
-      ctx.fillText(hasilTerakhir.nama || 'Peserta Simulasi', 68, 136);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.font = '18px sans-serif';
-      ctx.fillText(`${hasilTerakhir.instansi}  •  ${hasilTerakhir.paket}`, 68, 170);
-
-      const kotak = [
-        { label: 'TWK (PG 65)', nilai: hasilTerakhir.twk, x: 68, bg: 'rgba(255,255,255,0.14)' },
-        { label: 'TIU (PG 80)', nilai: hasilTerakhir.tiu, x: 266, bg: 'rgba(255,255,255,0.14)' },
-        { label: 'TKP (PG 166)', nilai: hasilTerakhir.tkp, x: 464, bg: 'rgba(255,255,255,0.14)' },
-        { label: 'TOTAL SKOR', nilai: hasilTerakhir.total, x: 662, bg: '#ea580c' }
+      // Render Kartu Rincian Subtes
+      const gridSubtes = document.getElementById("gridRincianSubtes");
+      const kartuData = [
+        { nama: "Tes Wawasan Kebangsaan (TWK)", skor: skorTWK, maks: maksTWK, batas: pg.twk },
+        { nama: "Tes Intelegensi Umum (TIU)", skor: skorTIU, maks: maksTIU, batas: pg.tiu },
+        { nama: "Tes Karakteristik Pribadi (TKP)", skor: skorTKP, maks: maksTKP, batas: pg.tkp }
       ];
 
-      kotak.forEach(k => {
-        ctx.fillStyle = k.bg;
-        ctx.fillRect(k.x, 205, 172, 135);
-        ctx.fillStyle = '#fde68a';
-        ctx.font = 'bold 15px sans-serif';
-        ctx.fillText(k.label, k.x + 20, 240);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 46px sans-serif';
-        ctx.fillText(String(k.nilai), k.x + 20, 305);
-      });
-
-      ctx.fillStyle = hasilTerakhir.lulus ? '#6ee7b7' : '#fcd34d';
-      ctx.font = 'bold 20px sans-serif';
-      ctx.fillText(
-        hasilTerakhir.lulus ? 'STATUS: MEMENUHI TARGET / AMBANG BATAS' : 'STATUS: PERLU PENINGKATAN SKOR',
-        68, 390
-      );
-
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
-      ctx.font = '15px sans-serif';
-      ctx.fillText('Karya Dafran Alhadj • dafranalhadj9.github.io/CAT-SKD-CPNS-2026', 68, 432);
-
-      const link = document.createElement('a');
-      link.download = `Kartu_Skor_SKD_${(hasilTerakhir.nama || 'Peserta').replace(/\s+/g, '_')}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    }
-
-    function renderReview() {
-      const filter = document.getElementById('filterReview').value;
-      const wadah = document.getElementById('wadahReview');
-      wadah.innerHTML = '';
-
-      daftarSoal.forEach((item, i) => {
-        const jwb = jawabanUser[i];
-        const poin = jwb ? (item.bobot[jwb] || 0) : 0;
-        const kunci = Object.keys(item.bobot).find(k => item.bobot[k] === 5);
-
-        if (filter === 'salah' && poin === 5) return;
-        if (['TWK', 'TIU', 'TKP'].includes(filter) && item.kategori !== filter) return;
-
-        const statusBadge = poin === 5
-          ? '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold">✔ Optimal (+5)</span>'
-          : `<span class="px-2.5 py-0.5 rounded-md bg-red-100 text-red-800 text-xs font-extrabold">Skor Anda: +${poin} (Optimal: ${kunci})</span>`;
-
-        wadah.innerHTML += `
-          <div class="p-4 rounded-2xl border border-stone-300/70 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold">No. ${i + 1} • ${item.kategori} (${item.topik || ''})</span>
-              ${statusBadge}
-            </div>
-            <div class="text-sm leading-relaxed whitespace-pre-line">${item.soal}</div>
-            <div class="text-xs theme-muted">
-              Jawaban Anda: <strong>${jwb ? jwb + '. ' + item.pilihan[jwb] : 'Tidak dijawab'}</strong><br/>
-              Kunci Jawaban Poin 5: <strong class="text-emerald-700 dark:text-emerald-400">${kunci}. ${item.pilihan[kunci]}</strong>
-            </div>
-            <div class="p-3 rounded-xl theme-subtle text-xs leading-relaxed">
-              <strong>Pembahasan:</strong> ${item.pembahasan || '-'}
+      gridSubtes.innerHTML = kartuData.map((k) => {
+        if (k.maks === 0) return "";
+        const aman = k.batas ? k.skor >= k.batas : true;
+        return `
+          <div class="rounded-2xl border ${aman ? "border-emerald-200 bg-emerald-50/50" : "border-rose-200 bg-rose-50/50"} p-4">
+            <p class="text-xs font-bold text-stone-600">${k.nama}</p>
+            <div class="flex items-baseline justify-between mt-2">
+              <span class="text-2xl font-extrabold text-stone-900">${k.skor} <span class="text-xs font-normal text-stone-500">/ ${k.maks}</span></span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${aman ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}">
+                ${k.batas ? `PG: ${k.batas}` : "Skor Subtes"}
+              </span>
             </div>
           </div>
         `;
+      }).join("");
+
+      filterPembahasan("ALL");
+    }
+
+    function filterPembahasan(kriteria) {
+      const wadah = document.getElementById("wadahPembahasan");
+      wadah.innerHTML = "";
+
+      stateUjian.soalList.forEach((item, idx) => {
+        const jwbUser = stateUjian.jawabanUser[idx] || null;
+        const skorUser = jwbUser ? (item.bobot[jwbUser] || 0) : 0;
+
+        if (kriteria === "SALAH" && skorUser === 5) return;
+        if ((kriteria === "TWK" || kriteria === "TIU" || kriteria === "TKP") && item.kategori !== kriteria) return;
+
+        // Cari kunci dengan poin tertinggi (5)
+        let kunciTerbaik = "A";
+        ["A", "B", "C", "D", "E"].forEach((h) => {
+          if (item.bobot[h] > item.bobot[kunciTerbaik]) kunciTerbaik = h;
+        });
+
+        const statusBadge = skorUser === 5
+          ? `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">+5 Poin (Optimal)</span>`
+          : skorUser > 0
+            ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">+${skorUser} Poin</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 text-xs font-bold">0 Poin (${jwbUser ? "Kurang Tepat" : "Kosong"})</span>`;
+
+        const opsiHtml = ["A", "B", "C", "D", "E"].map((h) => {
+          const poinOpsi = item.bobot[h];
+          const isUser = jwbUser === h;
+          const isBest = poinOpsi === 5;
+
+          let styleBox = "border-stone-200 bg-white text-stone-700";
+          if (isBest) styleBox = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+          else if (isUser) styleBox = "border-rose-400 bg-rose-50 text-rose-950";
+
+          return `
+            <div class="p-2.5 rounded-xl border text-xs flex items-start justify-between gap-2 ${styleBox}">
+              <div><strong class="mr-1.5">${h}.</strong> ${item.pilihan[h]}</div>
+              <span class="shrink-0 font-mono-code font-bold text-[11px] px-2 py-0.5 rounded bg-black/5">
+                ${item.kategori === "TKP" ? `Bobot ${poinOpsi}` : (isBest ? "Benar" : (isUser ? "Pilihan Anda" : ""))}
+              </span>
+            </div>
+          `;
+        }).join("");
+
+        const card = document.createElement("div");
+        card.className = "glass-card rounded-3xl p-5 sm:p-6 space-y-4";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-900 text-white font-bold text-xs">${item.kategori}</span>
+              <span class="font-extrabold text-sm text-stone-900">Nomor ${idx + 1}</span>
+              <span class="text-xs text-stone-500">• ${item.topik}</span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="text-sm text-stone-800 leading-relaxed whitespace-pre-line">${item.soal}</div>
+
+          <div class="space-y-2">${opsiHtml}</div>
+
+          <div class="rounded-2xl bg-purple-50 border border-purple-200 p-3.5 text-xs text-purple-950 leading-relaxed">
+            <strong>Pembahasan:</strong> ${item.pembahasan}
+          </div>
+        `;
+        wadah.appendChild(card);
       });
 
-      if (window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise();
+      if (wadah.innerHTML === "") {
+        wadah.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-sm text-stone-600">Tidak ada butir soal pada filter kategori ini.</div>`;
+      }
+
+      renderMatematika();
+    }
+
+    // ==================== RIWAYAT SKOR & NAVIGASI BERANDA ====================
+    function simpanRiwayatSkor(rekaman) {
+      try {
+        const lama = JSON.parse(localStorage.getItem(STORAGE_RIWAYAT_KEY) || "[]");
+        lama.unshift(rekaman);
+        localStorage.setItem(STORAGE_RIWAYAT_KEY, JSON.stringify(lama.slice(0, 15)));
+        muatRiwayatSkor();
+      } catch (e) {
+        console.warn("Gagal menyimpan riwayat:", e);
       }
     }
 
-    function buatTeksRingkasan() {
-      const nama = document.getElementById('resNama').textContent;
-      const twk = document.getElementById('resTWK').textContent;
-      const tiu = document.getElementById('resTIU').textContent;
-      const tkp = document.getElementById('resTKP').textContent;
-      const total = document.getElementById('resTotal').textContent;
-      const urlBersih = window.location.origin + window.location.pathname;
-      return (
-        `Hasil Simulasi CAT SKD CPNS 2026:\n` +
-        `Nama: ${nama}\n` +
-        `• TWK: ${twk}\n• TIU: ${tiu}\n• TKP: ${tkp}\n` +
-        `Total Skor: ${total}\n\n` +
-        `Latihan simulasi CAT di: ${urlBersih}`
-      );
+    function muatRiwayatSkor() {
+      const wadah = document.getElementById("listRiwayatSkor");
+      try {
+        const daftar = JSON.parse(localStorage.getItem(STORAGE_RIWAYAT_KEY) || "[]");
+        if (daftar.length === 0) {
+          wadah.innerHTML = `<p class="text-stone-500 italic">Belum ada riwayat simulasi tersimpan.</p>`;
+          return;
+        }
+        wadah.innerHTML = daftar.map((r) => `
+          <div class="p-2.5 rounded-xl border border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-stone-800">${r.paket} • Skor ${r.total}/${r.maks}</p>
+              <p class="text-[11px] text-stone-500">${r.tanggal} (TWK ${r.twk} • TIU ${r.tiu} • TKP ${r.tkp})</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg font-bold text-[10px] ${r.lulus ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}">
+              ${r.lulus ? "LULUS PG" : "BELUM PG"}
+            </span>
+          </div>
+        `).join("");
+      } catch (e) {
+        wadah.innerHTML = `<p class="text-stone-500 italic">Belum ada riwayat simulasi tersimpan.</p>`;
+      }
     }
 
-    function salinRingkasanSkor() {
-      const btn = document.getElementById('btnSalinSkor');
-      navigator.clipboard.writeText(buatTeksRingkasan()).then(() => {
-        const teksAsli = btn.textContent;
-        btn.textContent = "✔ Tersalin";
-        setTimeout(() => { btn.textContent = teksAsli; }, 1800);
-      });
+    function hapusRiwayatSkor() {
+      if (confirm("Hapus seluruh riwayat hasil simulasi di perangkat ini?")) {
+        localStorage.removeItem(STORAGE_RIWAYAT_KEY);
+        muatRiwayatSkor();
+      }
     }
 
-    function shareHasilWA() {
-      window.open(`https://wa.me/?text=${encodeURIComponent(buatTeksRingkasan())}`, '_blank');
+    function kembaliKeBeranda() {
+      if (stateUjian.aktif) {
+        if (!confirm("Kembali ke beranda? Progres ujian Anda tetap tersimpan otomatis dan dapat dilanjutkan kapan saja.")) {
+          return;
+        }
+        if (intervalTimer) clearInterval(intervalTimer);
+      }
+      document.getElementById("viewExam").classList.add("hidden");
+      document.getElementById("viewResult").classList.add("hidden");
+      document.getElementById("viewLobby").classList.remove("hidden");
+      document.getElementById("btnBerandaHeader").classList.add("hidden");
+      cekSesiTersimpan();
     }
   </script>
 </body>
