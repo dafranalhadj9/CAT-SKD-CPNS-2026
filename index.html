@@ -11,12 +11,15 @@
   <meta property="og:title" content="Simulasi CAT SKD CPNS 2026 — Dafran Alhadj" />
   <meta property="og:description" content="Latihan Computer Assisted Test (CAT) TWK, TIU, dan TKP mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dafranalhadj9.github.io/CAT-SKD-CPNS-2026/" />
+  <meta property="og:image" content="https://dafranalhadj9.github.io/CAT-SKD-CPNS-2026/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#3b0764" />
-  <link rel="manifest" href="manifest.json?v=2026.8.0" />
+  <link rel="manifest" href="manifest.json?v=2026.9.0" />
   <script>
     // Otomatis segarkan cache & Service Worker lama saat versi diperbarui
     (function() {
-      const APP_VERSION = "2026.8.0";
+      const APP_VERSION = "2026.9.0";
       try {
         if (localStorage.getItem("cat_app_version") !== APP_VERSION) {
           localStorage.setItem("cat_app_version", APP_VERSION);
@@ -174,8 +177,11 @@
           📈 Progres & Soal Salah
           <span id="badgeMenuSalah" class="hidden px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px]">0</span>
         </button>
+        <button type="button" onclick="bukaHalaman('leaderboard')" id="menu-leaderboard" class="theme-subtle px-3.5 py-2 rounded-xl hover:opacity-85 transition flex items-center gap-1.5 shrink-0">
+          🏆 Peringkat Nasional
+        </button>
         <button type="button" onclick="bukaHalaman('dukungan')" id="menu-dukungan" class="theme-subtle px-3.5 py-2 rounded-xl hover:opacity-85 transition flex items-center gap-1.5 shrink-0">
-          ☕ Apresiasi & Info
+          ☕ Apresiasi & QRIS
         </button>
       </nav>
     </div>
@@ -248,11 +254,11 @@
           <span class="text-lg font-extrabold theme-muted">→</span>
         </button>
 
-        <button type="button" onclick="bukaHalaman('progres')" class="theme-card rounded-2xl p-4 text-left hover:border-purple-500 transition flex items-center justify-between gap-2.5 shadow-xs">
+        <button type="button" onclick="bukaHalaman('leaderboard')" class="theme-card rounded-2xl p-4 text-left hover:border-amber-500 transition flex items-center justify-between gap-2.5 shadow-xs">
           <div>
-            <div class="text-[11px] font-extrabold text-purple-600 uppercase">EVALUASI MANDIRI</div>
-            <div class="text-sm font-extrabold mt-0.5">📈 Grafik Skor & Riwayat</div>
-            <div id="ringkasProgresMini" class="text-xs theme-muted">Lihat riwayat latihan Anda</div>
+            <div class="text-[11px] font-extrabold text-amber-600 uppercase">PAPAN SKOR TERBAIK</div>
+            <div class="text-sm font-extrabold mt-0.5">🏆 Peringkat Nasional</div>
+            <div class="text-xs theme-muted">Lihat top skor peserta SKD</div>
           </div>
           <span class="text-lg font-extrabold theme-muted">→</span>
         </button>
@@ -538,7 +544,48 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW D: APRESIASI & INFO ==================== -->
+    <!-- ==================== VIEW E: LEADERBOARD NASIONAL ==================== -->
+    <section id="view-leaderboard" class="hidden space-y-5">
+      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/70 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">PAPAN SKOR SIMULASI</span>
+            <h2 class="text-2xl font-extrabold mt-0.5">🏆 Peringkat Nasional Peserta SKD 2026</h2>
+            <p class="text-xs theme-muted mt-1">Peringkat disusun berdasarkan Total Skor tertinggi (prioritas sesi Ujian CAT Resmi).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="muatLeaderboard()" class="px-3.5 py-2 rounded-xl theme-subtle text-xs font-bold hover:opacity-80 transition">
+              ↻ Muat Ulang
+            </button>
+            <button type="button" onclick="bukaHalaman('beranda')" class="px-4 py-2 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
+              ← Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+
+        <div id="statusLeaderboard" class="text-xs theme-muted">Memuat data peringkat...</div>
+
+        <div class="overflow-x-auto rounded-2xl border border-stone-300/60">
+          <table class="w-full text-left text-xs">
+            <thead class="theme-subtle font-extrabold uppercase">
+              <tr>
+                <th class="py-3 px-3.5">Rank</th>
+                <th class="py-3 px-3.5">Nama Peserta</th>
+                <th class="py-3 px-3.5">Instansi / Paket</th>
+                <th class="py-3 px-3.5 text-center">TWK</th>
+                <th class="py-3 px-3.5 text-center">TIU</th>
+                <th class="py-3 px-3.5 text-center">TKP</th>
+                <th class="py-3 px-3.5 text-center">Total</th>
+                <th class="py-3 px-3.5 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelLeaderboardBody" class="divide-y divide-stone-200/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW D: APRESIASI & INFO (SAWERIA + QRIS) ==================== -->
     <section id="view-dukungan" class="hidden space-y-5">
       <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/70 pb-4">
@@ -551,25 +598,40 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed">
-          <div class="theme-subtle rounded-2xl p-5 border border-stone-300/60 space-y-2">
-            <h3 class="font-extrabold text-base">Acuan Penyusunan Soal & Sistem</h3>
-            <p class="text-xs theme-muted">
-              Perangkat latihan berbasis Computer Assisted Test (CAT) ini dikembangkan oleh <strong>Dafran Alhadj</strong> dengan mengacu pada kisi-kisi resmi Seleksi Kompetensi Dasar (SKD) CPNS dan UUD NRI Tahun 1945, dilengkapi mode ujian waktu nyata, pembahasan interaktif, diagnostik sub-materi, serta penyimpanan progres mandiri di browser.
-            </p>
-          </div>
-
-          <div class="theme-subtle rounded-2xl p-5 border border-stone-300/60 flex flex-col justify-between gap-4">
-            <div class="space-y-1.5">
-              <h3 class="font-extrabold text-base">💛 Dukung Pengembangan Bank Soal Baru</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-sm leading-relaxed">
+          <div class="lg:col-span-5 theme-subtle rounded-2xl p-5 border border-stone-300/60 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <h3 class="font-extrabold text-base">Acuan Penyusunan Soal & Sistem</h3>
               <p class="text-xs theme-muted">
-                Seluruh fitur simulasi dan pembahasan dapat diakses secara gratis. Dukungan sukarela Anda membantu penambahan paket soal baru dan pemeliharaan sistem.
+                Perangkat latihan berbasis Computer Assisted Test (CAT) ini dikembangkan oleh <strong>Dafran Alhadj</strong> dengan mengacu pada kisi-kisi resmi Seleksi Kompetensi Dasar (SKD) CPNS dan UUD NRI Tahun 1945, dilengkapi mode ujian waktu nyata, pembahasan interaktif, pelacak waktu per butir soal, serta penyimpanan progres mandiri di browser.
               </p>
             </div>
-            <div>
-              <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="inline-block px-5 py-2.5 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition shadow-sm">
-                ☕ Traktir Kopi / Dukungan via Saweria
-              </a>
+            <div class="pt-3 border-t border-stone-300/50 text-xs theme-muted">
+              Seluruh paket soal (Paket 01, Paket 02, dan Paket 03 HOTS) tersedia gratis untuk seluruh pejuang NIP 2026.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 theme-subtle rounded-2xl p-5 border border-stone-300/60 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-7 space-y-2.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">APRESIASI KREATOR</span>
+              <h3 class="font-extrabold text-base">💛 Dukung Pengembangan Paket Soal Baru</h3>
+              <p class="text-xs theme-muted">
+                Dukungan sukarela Anda melalui <strong>Saweria</strong> atau pindai langsung kode <strong>QRIS</strong> membantu penyusunan Paket 04 & pemeliharaan server.
+              </p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="inline-block px-4 py-2.5 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition shadow-sm">
+                  ☕ Dukungan via Saweria
+                </a>
+                <a id="btnDownloadQRIS" href="qris.png" download="QRIS_Dafran_Alhadj.png" class="hidden px-3.5 py-2.5 rounded-xl theme-card text-xs font-bold hover:opacity-85 transition">
+                  ⬇ Simpan QRIS
+                </a>
+              </div>
+            </div>
+
+            <!-- Kartu QRIS (otomatis tampil bila file qris.png ada di repo) -->
+            <div id="boxQRIS" class="sm:col-span-5 flex flex-col items-center justify-center p-3 rounded-2xl theme-card text-center">
+              <img src="qris.png" alt="QRIS Dukungan Dafran Alhadj" onload="document.getElementById('btnDownloadQRIS').classList.remove('hidden')" onerror="this.parentElement.innerHTML='<div class=\'py-6 px-3 text-xs theme-muted\'><strong>QRIS / E-Wallet</strong><br/>Klik tombol Saweria untuk dukungan instan via QRIS, GoPay, OVO, DANA, atau ShopeePay.</div>'" class="w-40 h-40 object-contain rounded-xl" />
+              <span class="text-[10px] font-bold theme-muted mt-1.5">Scan QRIS (Semua E-Wallet & M-Banking)</span>
             </div>
           </div>
         </div>
@@ -724,6 +786,15 @@
           <div id="diagnostikTopik" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
+        <!-- Analisis Manajemen Waktu Per Soal -->
+        <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-extrabold text-sm">⏱️ Analisis Manajemen Waktu Pengerjaan</h3>
+            <span id="infoRataWaktu" class="text-xs font-extrabold text-purple-700 dark:text-purple-300"></span>
+          </div>
+          <div id="daftarSoalTerlama" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs"></div>
+        </div>
+
         <!-- Catatan Refleksi Belajar -->
         <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -763,9 +834,14 @@
             <strong class="block text-sm">☕ Merasa terbantu dengan simulasi & pembahasan gratis ini?</strong>
             <span class="theme-muted">Dukung pengembangan bank soal baru dan pemeliharaan sistem belajar mandiri karya Dafran Alhadj.</span>
           </div>
-          <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition shrink-0">
-            💛 Traktir Kopi / Dukungan
-          </a>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="bukaHalaman('dukungan')" class="px-3.5 py-2 rounded-xl theme-card text-xs font-bold hover:opacity-85 transition">
+              📱 QRIS
+            </button>
+            <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition">
+              💛 Traktir Kopi / Dukungan
+            </a>
+          </div>
         </div>
       </div>
 
@@ -796,6 +872,7 @@
       <div class="flex items-center gap-4">
         <button type="button" onclick="bukaHalaman('beranda')" class="font-bold hover:underline">Beranda</button>
         <button type="button" onclick="bukaHalaman('glosarium')" class="font-bold hover:underline">Glosarium</button>
+        <button type="button" onclick="bukaHalaman('leaderboard')" class="font-bold hover:underline">Peringkat</button>
         <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="font-bold text-orange-600 hover:underline">☕ Dukung Bank Soal</a>
       </div>
     </div>
@@ -816,8 +893,8 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhWxdUpw8iZYgxTaO77Qz_sPu77Z-rOE1JbMVfFJJ6Qff6z-rA1prJBhE16Ovp2DDw/exec";
 
     // Navigasi Halaman & Logo Klik-Beranda
-    const SEMUA_VIEW = ['view-beranda', 'view-glosarium', 'view-progres', 'view-dukungan', 'view-exam', 'view-result'];
-    const SEMUA_MENU = ['beranda', 'glosarium', 'progres', 'dukungan'];
+    const SEMUA_VIEW = ['view-beranda', 'view-glosarium', 'view-progres', 'view-leaderboard', 'view-dukungan', 'view-exam', 'view-result'];
+    const SEMUA_MENU = ['beranda', 'glosarium', 'progres', 'leaderboard', 'dukungan'];
 
     function bukaHalaman(namaHalaman) {
       SEMUA_VIEW.forEach(id => {
@@ -849,6 +926,7 @@
 
       if (namaHalaman === 'glosarium') renderGlosarium();
       if (namaHalaman === 'progres') muatSesiTerakhir();
+      if (namaHalaman === 'leaderboard') muatLeaderboard();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -859,6 +937,7 @@
         if (!confirm("Anda sedang berada di ruang ujian. Keluar ke Beranda utama? (Progres tersimpan otomatis dan dapat dilanjutkan kembali)")) {
           return;
         }
+        catatDurasiSoalAktif();
         simpanSesiAktif();
         clearInterval(timerInterval);
         if (document.fullscreenElement) {
@@ -1001,12 +1080,80 @@
       });
     }
 
+    // Leaderboard Nasional (Google Sheets + Fallback Riwayat Lokal)
+    function muatLeaderboard() {
+      const tbody = document.getElementById('tabelLeaderboardBody');
+      const statusEl = document.getElementById('statusLeaderboard');
+      statusEl.textContent = "Memuat peringkat peserta...";
+
+      const renderBaris = (daftar, sumberLabel) => {
+        tbody.innerHTML = '';
+        if (!daftar || daftar.length === 0) {
+          statusEl.textContent = "Belum ada data peringkat. Jadilah peserta pertama yang mencatat skor!";
+          tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 theme-muted">Belum ada data skor tersimpan.</td></tr>`;
+          return;
+        }
+
+        const urut = [...daftar].sort((a, b) => (Number(b.total) || 0) - (Number(a.total) || 0)).slice(0, 20);
+        statusEl.textContent = sumberLabel;
+
+        urut.forEach((row, idx) => {
+          const medali = idx === 0 ? '🥇 1' : (idx === 1 ? '🥈 2' : (idx === 2 ? '🥉 3' : `#${idx + 1}`));
+          const isLulus = String(row.status || '').toUpperCase().includes('LULUS') || row.lulus === true;
+          const badge = isLulus
+            ? '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">Lulus PG</span>'
+            : '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">Latihan</span>';
+
+          tbody.innerHTML += `
+            <tr class="hover:opacity-90">
+              <td class="py-3 px-3.5 font-extrabold">${medali}</td>
+              <td class="py-3 px-3.5 font-bold">${row.nama || 'Peserta'}</td>
+              <td class="py-3 px-3.5 theme-muted">${row.instansi || 'Umum'} • ${row.paket || 'SKD'}</td>
+              <td class="py-3 px-3.5 text-center font-semibold">${row.twk ?? '-'}</td>
+              <td class="py-3 px-3.5 text-center font-semibold">${row.tiu ?? '-'}</td>
+              <td class="py-3 px-3.5 text-center font-semibold">${row.tkp ?? '-'}</td>
+              <td class="py-3 px-3.5 text-center font-extrabold text-orange-600">${row.total ?? 0}</td>
+              <td class="py-3 px-3.5 text-right">${badge}</td>
+            </tr>
+          `;
+        });
+      };
+
+      const lokalFallback = () => {
+        try {
+          const hist = JSON.parse(localStorage.getItem('cat_score_history') || '[]');
+          renderBaris(hist, "Menampilkan peringkat sesi lokal di perangkat Anda (otomatis sinkron nasional saat server merespons).");
+        } catch (e) {
+          renderBaris([], "Belum ada data peringkat.");
+        }
+      };
+
+      if (!GOOGLE_SCRIPT_URL) {
+        lokalFallback();
+        return;
+      }
+
+      fetch(GOOGLE_SCRIPT_URL)
+        .then(res => res.json())
+        .then(data => {
+          const rows = Array.isArray(data) ? data : (data.records || data.data || []);
+          if (rows.length > 0) {
+            renderBaris(rows, `Menampilkan Top ${Math.min(20, rows.length)} Peringkat Nasional Real-Time.`);
+          } else {
+            lokalFallback();
+          }
+        })
+        .catch(() => lokalFallback());
+    }
+
     // State Aplikasi
     let configPaket = { jenis: 'full', jumlah: 110, menit: 100, label: 'Standar BKN' };
     let modePengerjaan = 'ujian';
     let daftarSoal = [];
     let jawabanUser = {};
     let raguUser = {};
+    let waktuPerSoal = {};
+    let timestampMulaiSoal = Date.now();
     let filterNomorAktif = 'all';
     let indeksAktif = 0;
     let sisaDetik = 6000;
@@ -1015,6 +1162,13 @@
     let deferredPrompt = null;
     let audioAktif = true;
     let hasilTerakhir = {};
+
+    function catatDurasiSoalAktif() {
+      if (!daftarSoal || daftarSoal.length === 0) return;
+      const selisihDetik = Math.max(0, Math.round((Date.now() - timestampMulaiSoal) / 1000));
+      waktuPerSoal[indeksAktif] = (waktuPerSoal[indeksAktif] || 0) + selisihDetik;
+      timestampMulaiSoal = Date.now();
+    }
 
     // Sapaan Waktu & Tanggal Dinamis
     function perbaruiSapaanWaktu() {
@@ -1068,7 +1222,6 @@
         if (data.instansi && data.instansi !== 'Umum') document.getElementById('inputInstansi').value = data.instansi;
         if (data.targetSkor) document.getElementById('inputTargetSkor').value = data.targetSkor;
 
-        document.getElementById('ringkasProgresMini').textContent = `Skor terakhir: ${data.total} (${data.paket})`;
         document.getElementById('infoSesiTerakhir').textContent =
           `${data.nama || 'Peserta'} — Total Skor ${data.total} (${data.paket})`;
         document.getElementById('detailSesiTerakhir').textContent =
@@ -1117,7 +1270,6 @@
       localStorage.removeItem('cat_score_history');
       localStorage.removeItem('cat_mistake_bank');
       localStorage.removeItem('cat_daily_streak');
-      document.getElementById('ringkasProgresMini').textContent = "Lihat riwayat latihan Anda";
       perbaruiTampilanStreak();
       muatSesiTerakhir();
     }
@@ -1287,6 +1439,7 @@
           daftarSoal,
           jawabanUser,
           raguUser,
+          waktuPerSoal,
           indeksAktif,
           sisaDetik,
           waktuSimpan: Date.now()
@@ -1326,10 +1479,12 @@
         daftarSoal = data.daftarSoal;
         jawabanUser = data.jawabanUser || {};
         raguUser = data.raguUser || {};
+        waktuPerSoal = data.waktuPerSoal || {};
         modePengerjaan = data.mode || 'ujian';
         indeksAktif = data.indeksAktif || 0;
         sisaDetik = data.sisaDetik || 600;
         filterNomorAktif = 'all';
+        timestampMulaiSoal = Date.now();
 
         document.getElementById('examUserInfo').textContent = data.info || 'Sesi Lanjutan';
         document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
@@ -1399,6 +1554,8 @@
       daftarSoal = soalKilat;
       jawabanUser = {};
       raguUser = {};
+      waktuPerSoal = {};
+      timestampMulaiSoal = Date.now();
       filterNomorAktif = 'all';
       indeksAktif = 0;
       sisaDetik = 8 * 60;
@@ -1440,6 +1597,8 @@
         : mistakes;
       jawabanUser = {};
       raguUser = {};
+      waktuPerSoal = {};
+      timestampMulaiSoal = Date.now();
       filterNomorAktif = 'all';
       indeksAktif = 0;
       sisaDetik = Math.max(5, daftarSoal.length) * 60;
@@ -1506,6 +1665,8 @@
 
       jawabanUser = {};
       raguUser = {};
+      waktuPerSoal = {};
+      timestampMulaiSoal = Date.now();
       filterNomorAktif = 'all';
       indeksAktif = 0;
       sisaDetik = configPaket.menit * 60;
@@ -1570,6 +1731,9 @@
     }
 
     function tampilkanSoal(idx) {
+      if (idx !== indeksAktif) {
+        catatDurasiSoalAktif();
+      }
       indeksAktif = idx;
       const item = daftarSoal[idx];
       document.getElementById('nomorAktif').textContent = idx + 1;
@@ -1742,6 +1906,7 @@
     }
 
     function selesaiUjian() {
+      catatDurasiSoalAktif();
       clearInterval(timerInterval);
       hapusSesiTertunda();
       if (document.fullscreenElement) {
@@ -1872,6 +2037,31 @@
         `;
       });
 
+      // Render Analisis Manajemen Waktu Per Soal
+      const daftarDurasi = daftarSoal.map((item, idx) => ({
+        nomor: idx + 1,
+        kategori: item.kategori,
+        topik: item.topik || item.kategori,
+        detik: waktuPerSoal[idx] || 0
+      }));
+      const totalDetikTerpakai = daftarDurasi.reduce((acc, cur) => acc + cur.detik, 0);
+      const rataDetik = daftarSoal.length > 0 ? Math.round(totalDetikTerpakai / daftarSoal.length) : 0;
+      const statusKecepatan = rataDetik <= 54 ? "Ideal (≤ 54 dtk/soal)" : "Perlu percepatan (> 54 dtk/soal)";
+      document.getElementById('infoRataWaktu').textContent = `Rata-rata: ${rataDetik} detik/soal • ${statusKecepatan}`;
+
+      const wadahTerlama = document.getElementById('daftarSoalTerlama');
+      wadahTerlama.innerHTML = '';
+      const top3Lama = [...daftarDurasi].sort((a, b) => b.detik - a.detik).slice(0, 3);
+      top3Lama.forEach((d, rank) => {
+        const menitStr = d.detik >= 60 ? `${Math.floor(d.detik / 60)}m ${d.detik % 60}d` : `${d.detik} detik`;
+        wadahTerlama.innerHTML += `
+          <div class="p-3 rounded-xl theme-card border border-stone-300/60">
+            <div class="font-extrabold text-orange-600">#${rank + 1} Terlama • Soal No. ${d.nomor} (${d.kategori})</div>
+            <div class="theme-muted mt-0.5">${d.topik} — <strong>${menitStr}</strong></div>
+          </div>
+        `;
+      });
+
       if (GOOGLE_SCRIPT_URL) {
         fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
@@ -1967,6 +2157,7 @@
         const jwb = jawabanUser[i];
         const poin = jwb ? (item.bobot[jwb] || 0) : 0;
         const kunci = Object.keys(item.bobot).find(k => item.bobot[k] === 5);
+        const durasi = waktuPerSoal[i] || 0;
 
         if (filter === 'salah' && poin === 5) return;
         if (['TWK', 'TIU', 'TKP'].includes(filter) && item.kategori !== filter) return;
@@ -1978,7 +2169,7 @@
         wadah.innerHTML += `
           <div class="p-4 rounded-2xl border border-stone-300/70 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold">No. ${i + 1} • ${item.kategori} (${item.topik || ''})</span>
+              <span class="text-xs font-extrabold">No. ${i + 1} • ${item.kategori} (${item.topik || ''}) • ⏱ ${durasi} dtk</span>
               ${statusBadge}
             </div>
             <div class="text-sm leading-relaxed whitespace-pre-line">${item.soal}</div>
