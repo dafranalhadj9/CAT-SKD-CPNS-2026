@@ -3,13 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Simulasi CAT SKD CPNS 2026 • Kisi-Kisi UUD 1945 & KepmenPANRB</title>
   <meta name="description" content="Perangkat latihan berbasis Computer Assisted Test (CAT) SKD CPNS 2026 oleh Dafran Alhadj mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
   <meta property="og:title" content="Simulasi CAT SKD CPNS 2026 — Dafran Alhadj" />
   <meta property="og:description" content="Latihan Computer Assisted Test (CAT) TWK, TIU, dan TKP mengacu pada kisi-kisi resmi BKN dan UUD NRI Tahun 1945." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#3b0764" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=2026.3.1" />
+  <script>
+    // Otomatis segarkan cache & Service Worker lama saat versi diperbarui
+    (function() {
+      const APP_VERSION = "2026.3.1";
+      try {
+        if (localStorage.getItem("cat_app_version") !== APP_VERSION) {
+          localStorage.setItem("cat_app_version", APP_VERSION);
+          if ("caches" in window) {
+            caches.keys().then(function(names) {
+              names.forEach(function(name) { caches.delete(name); });
+            });
+          }
+          if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+              regs.forEach(function(reg) { reg.update(); });
+            });
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     window.MathJax = {
@@ -138,9 +162,14 @@
       <!-- Hero Banner -->
       <div class="hero-banner rounded-3xl p-6 md:p-8 text-white shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="max-w-2xl space-y-2.5">
-          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">
-            ✦ Standar UUD NRI 1945 & KepmenPANRB No. 674/2026
-          </span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="sapaanWaktu" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              ✦ Selamat Datang Pejuang NIP 2026
+            </span>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">
+              Standar UUD NRI 1945 & KepmenPANRB
+            </span>
+          </div>
           <h2 class="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight">
             Simulasi CAT SKD CPNS 2026
           </h2>
@@ -168,17 +197,40 @@
         </div>
       </div>
 
-      <!-- Kartu Ringkasan Sesi Terakhir -->
-      <div id="cardSesiTerakhir" class="hidden theme-card rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-orange-500">
-        <div class="space-y-0.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">JEJAK LATIHAN TERAKHIR</div>
-          <div id="infoSesiTerakhir" class="text-sm font-bold"></div>
-          <div id="detailSesiTerakhir" class="text-xs theme-muted"></div>
-          <div id="catatanSesiTerakhir" class="text-xs italic text-purple-700 dark:text-purple-300 pt-0.5"></div>
+      <!-- Panel Riwayat 5 Sesi & Bank Soal Salah (Muncul otomatis jika sudah pernah latihan) -->
+      <div id="panelAnalitikBeranda" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Kartu Sesi Terakhir + Tombol Ulangi Soal Salah -->
+        <div class="lg:col-span-6 theme-card rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4 border-l-4 border-l-orange-500">
+          <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange-600">JEJAK LATIHAN & EVALUASI</div>
+            <div id="infoSesiTerakhir" class="text-base font-extrabold"></div>
+            <div id="detailSesiTerakhir" class="text-xs theme-muted"></div>
+            <div id="catatanSesiTerakhir" class="text-xs italic text-purple-700 dark:text-purple-300 pt-1"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-stone-200/60">
+            <button onclick="mulaiUjian()" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold hover:opacity-90 transition">
+              ↻ Ulangi Paket Sama
+            </button>
+            <button id="btnMulaiSalah" onclick="mulaiLatihanSalah()" class="hidden px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold hover:bg-red-700 transition shadow-sm">
+              🎯 Latih <span id="jumlahSoalSalahBadge">0</span> Soal Salah/Kurang
+            </button>
+          </div>
         </div>
-        <button onclick="mulaiUjian()" class="btn-primary px-4 py-2 rounded-xl text-xs font-extrabold hover:opacity-90 transition shrink-0">
-          ↻ Latihan Lagi
-        </button>
+
+        <!-- Grafik Riwayat 5 Sesi Terakhir -->
+        <div class="lg:col-span-6 theme-card rounded-3xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600">TREN PERKEMBANGAN</div>
+              <h3 class="text-sm font-extrabold">Grafik Skor 5 Sesi Terakhir</h3>
+            </div>
+            <button onclick="hapusRiwayatLokal()" class="text-[11px] theme-muted hover:text-red-500 underline">
+              Reset Riwayat
+            </button>
+          </div>
+          <div id="wadahGrafikRiwayat" class="grid grid-cols-5 gap-2 items-end h-28 pt-3 px-1 theme-subtle rounded-2xl p-3"></div>
+        </div>
       </div>
 
       <!-- Two Columns Setup -->
@@ -510,6 +562,9 @@
           <button onclick="kembaliBeranda()" class="px-5 py-3 rounded-2xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
             ← Kembali ke Beranda
           </button>
+          <button id="btnUlangiSalahHasil" onclick="mulaiLatihanSalah()" class="hidden px-5 py-3 rounded-2xl bg-red-600 text-white text-xs font-extrabold hover:bg-red-700 transition shadow-sm">
+            🎯 Latih Soal yang Salah
+          </button>
           <button onclick="unduhKartuSkor()" class="px-5 py-3 rounded-2xl btn-cta text-xs font-extrabold hover:opacity-90 transition shadow-sm">
             🖼️ Unduh Kartu Skor (PNG)
           </button>
@@ -591,10 +646,33 @@
     let audioAktif = true;
     let hasilTerakhir = {};
 
-    // Muat Ringkasan Sesi Terakhir dari localStorage
+    // Sapaan Waktu Dinamis
+    function perbaruiSapaanWaktu() {
+      const jam = new Date().getHours();
+      let salam = "🌙 Selamat Malam Pejuang NIP 2026";
+      if (jam >= 4 && jam < 11) salam = "☀️ Selamat Pagi Pejuang NIP 2026";
+      else if (jam >= 11 && jam < 15) salam = "🌤️ Selamat Siang Pejuang NIP 2026";
+      else if (jam >= 15 && jam < 18) salam = "🌇 Selamat Sore Pejuang NIP 2026";
+      document.getElementById('sapaanWaktu').textContent = salam;
+    }
+    perbaruiSapaanWaktu();
+
+    // Muat Ringkasan Sesi Terakhir, Riwayat Grafik & Daftar Soal Salah
     function muatSesiTerakhir() {
       try {
         const raw = localStorage.getItem('cat_last_session');
+        const rawHistory = localStorage.getItem('cat_score_history');
+        const rawMistakes = localStorage.getItem('cat_mistake_bank');
+
+        const mistakes = rawMistakes ? JSON.parse(rawMistakes) : [];
+        const btnSalah = document.getElementById('btnMulaiSalah');
+        if (mistakes.length > 0) {
+          document.getElementById('jumlahSoalSalahBadge').textContent = mistakes.length;
+          btnSalah.classList.remove('hidden');
+        } else {
+          btnSalah.classList.add('hidden');
+        }
+
         if (!raw) return;
         const data = JSON.parse(raw);
         if (data.nama) document.getElementById('inputNama').value = data.nama;
@@ -609,10 +687,47 @@
         const catatanEl = document.getElementById('catatanSesiTerakhir');
         catatanEl.textContent = data.catatan ? `Catatan: "${data.catatan}"` : '';
 
-        document.getElementById('cardSesiTerakhir').classList.remove('hidden');
+        // Render Grafik 5 Sesi Terakhir
+        const history = rawHistory ? JSON.parse(rawHistory) : [data];
+        const wadahGrafik = document.getElementById('wadahGrafikRiwayat');
+        wadahGrafik.innerHTML = '';
+        const maksSkor = Math.max(550, ...history.map(h => h.total || 0));
+
+        for (let idx = 0; idx < 5; idx++) {
+          const item = history[idx];
+          if (item) {
+            const tinggiPersen = Math.max(18, Math.round((item.total / maksSkor) * 100));
+            const warnaBatang = item.lulus ? 'bg-emerald-600' : 'btn-cta';
+            wadahGrafik.innerHTML += `
+              <div class="flex flex-col items-center justify-end h-full gap-1" title="${item.paket}: ${item.total}">
+                <span class="text-[10px] font-extrabold">${item.total}</span>
+                <div class="w-full max-w-[34px] rounded-t-lg ${warnaBatang} transition-all" style="height: ${tinggiPersen}%"></div>
+                <span class="text-[10px] theme-muted">Sesi ${idx + 1}</span>
+              </div>
+            `;
+          } else {
+            wadahGrafik.innerHTML += `
+              <div class="flex flex-col items-center justify-end h-full gap-1 opacity-35">
+                <span class="text-[10px]">-</span>
+                <div class="w-full max-w-[34px] h-3 rounded-t-lg bg-stone-400"></div>
+                <span class="text-[10px]">Sesi ${idx + 1}</span>
+              </div>
+            `;
+          }
+        }
+
+        document.getElementById('panelAnalitikBeranda').classList.remove('hidden');
       } catch (e) {}
     }
     muatSesiTerakhir();
+
+    function hapusRiwayatLokal() {
+      if (!confirm("Hapus riwayat grafik skor dan bank soal salah di browser ini?")) return;
+      localStorage.removeItem('cat_last_session');
+      localStorage.removeItem('cat_score_history');
+      localStorage.removeItem('cat_mistake_bank');
+      document.getElementById('panelAnalitikBeranda').classList.add('hidden');
+    }
 
     function simpanCatatanRefleksi() {
       const catatan = document.getElementById('inputCatatanRefleksi').value.trim();
@@ -691,7 +806,7 @@
     setTheme(localStorage.getItem('cat_theme') || 'plum');
 
     function shareLink() {
-      const url = window.location.href;
+      const url = window.location.origin + window.location.pathname;
       if (navigator.share) {
         navigator.share({
           title: 'Simulasi CAT SKD CPNS 2026 — Dafran Alhadj',
@@ -761,6 +876,47 @@
       const p1TIU = typeof SOAL_TIU !== "undefined" ? SOAL_TIU : (typeof tiu !== "undefined" ? tiu : (typeof PAKET1_TIU !== "undefined" ? PAKET1_TIU : []));
       const p1TKP = typeof SOAL_TKP !== "undefined" ? SOAL_TKP : (typeof tkp !== "undefined" ? tkp : (typeof PAKET1_TKP !== "undefined" ? PAKET1_TKP : []));
       return { twk: p1TWK, tiu: p1TIU, tkp: p1TKP };
+    }
+
+    // Mode Khusus Latihan Soal Salah / Kurang Optimal
+    function mulaiLatihanSalah() {
+      const nama = document.getElementById('inputNama').value.trim() || "Peserta";
+      let mistakes = [];
+      try {
+        mistakes = JSON.parse(localStorage.getItem('cat_mistake_bank') || '[]');
+      } catch (e) {}
+
+      if (mistakes.length === 0) {
+        alert("Belum ada daftar soal yang salah/kurang optimal.");
+        return;
+      }
+
+      daftarSoal = mistakes;
+      jawabanUser = {};
+      raguUser = {};
+      filterNomorAktif = 'all';
+      indeksAktif = 0;
+      sisaDetik = Math.max(5, daftarSoal.length) * 60;
+
+      const instansi = document.getElementById('inputInstansi').value.trim() || "Umum";
+      document.getElementById('examUserInfo').textContent = `${nama} (${instansi}) • Mode Tuntaskan Soal Salah (${daftarSoal.length} Soal)`;
+      document.getElementById('totalSoalLabel').textContent = daftarSoal.length;
+
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('view-exam').classList.remove('hidden');
+
+      bunyiNada(660, 0.12);
+      if (modePengerjaan === 'ujian') {
+        document.getElementById('timerBox').classList.remove('hidden');
+        mulaiTimer();
+      } else {
+        document.getElementById('timerBox').classList.add('hidden');
+      }
+
+      sinkronTombolFilterNomor();
+      renderGridNomor();
+      tampilkanSoal(0);
     }
 
     function mulaiUjian() {
@@ -1038,6 +1194,7 @@
 
       let skorTWK = 0, skorTIU = 0, skorTKP = 0;
       const statTopik = {};
+      const daftarSalahBaru = [];
 
       daftarSoal.forEach((item, i) => {
         const jwb = jawabanUser[i];
@@ -1045,6 +1202,10 @@
         if (item.kategori === 'TWK') skorTWK += poin;
         if (item.kategori === 'TIU') skorTIU += poin;
         if (item.kategori === 'TKP') skorTKP += poin;
+
+        if (poin < 5) {
+          daftarSalahBaru.push(item);
+        }
 
         const topik = item.topik || item.kategori;
         if (!statTopik[topik]) statTopik[topik] = { peroleh: 0, maks: 0 };
@@ -1080,8 +1241,23 @@
 
       try {
         localStorage.setItem('cat_last_session', JSON.stringify(hasilTerakhir));
+        localStorage.setItem('cat_mistake_bank', JSON.stringify(daftarSalahBaru));
+
+        const history = JSON.parse(localStorage.getItem('cat_score_history') || '[]');
+        history.push(hasilTerakhir);
+        if (history.length > 5) history.shift();
+        localStorage.setItem('cat_score_history', JSON.stringify(history));
+
         muatSesiTerakhir();
       } catch (e) {}
+
+      const btnUlangiSalahHasil = document.getElementById('btnUlangiSalahHasil');
+      if (daftarSalahBaru.length > 0) {
+        btnUlangiSalahHasil.textContent = `🎯 Latih ${daftarSalahBaru.length} Soal Salah/Kurang`;
+        btnUlangiSalahHasil.classList.remove('hidden');
+      } else {
+        btnUlangiSalahHasil.classList.add('hidden');
+      }
 
       bunyiNada(784, 0.15);
       setTimeout(() => bunyiNada(1046, 0.25), 140);
@@ -1264,12 +1440,13 @@
       const tiu = document.getElementById('resTIU').textContent;
       const tkp = document.getElementById('resTKP').textContent;
       const total = document.getElementById('resTotal').textContent;
+      const urlBersih = window.location.origin + window.location.pathname;
       return (
         `Hasil Simulasi CAT SKD CPNS 2026:\n` +
         `Nama: ${nama}\n` +
         `• TWK: ${twk}\n• TIU: ${tiu}\n• TKP: ${tkp}\n` +
         `Total Skor: ${total}\n\n` +
-        `Latihan simulasi CAT di: ${window.location.href}`
+        `Latihan simulasi CAT di: ${urlBersih}`
       );
     }
 
