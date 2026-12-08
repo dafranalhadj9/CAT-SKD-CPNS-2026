@@ -15,10 +15,10 @@
   <meta property="og:image" content="https://dafranalhadj9.github.io/CAT-SKD-CPNS-2026/preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#3b0764" />
-  <link rel="manifest" href="manifest.json?v=2026.10.0" />
+  <link rel="manifest" href="manifest.json?v=2026.11.0" />
   <script>
     (function() {
-      const APP_VERSION = "2026.10.0";
+      const APP_VERSION = "2026.11.0";
       try {
         if (localStorage.getItem("cat_app_version") !== APP_VERSION) {
           localStorage.setItem("cat_app_version", APP_VERSION);
@@ -179,7 +179,7 @@
           🏆 Peringkat Nasional
         </button>
         <button type="button" onclick="bukaHalaman('dukungan')" id="menu-dukungan" class="theme-subtle px-3.5 py-2 rounded-xl hover:opacity-85 transition flex items-center gap-1.5 shrink-0">
-          ☕ Apresiasi & QRIS
+          ☕ Apresiasi & Masukan
         </button>
       </nav>
     </div>
@@ -604,13 +604,13 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW D: APRESIASI & INFO (SAWERIA + QRIS) ==================== -->
+    <!-- ==================== VIEW D: APRESIASI, QRIS & MASUKAN PENGGUNA ==================== -->
     <section id="view-dukungan" class="hidden space-y-5">
-      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-5">
+      <div class="theme-card rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/70 pb-4">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">TENTANG PERANGKAT</span>
-            <h2 class="text-2xl font-extrabold mt-0.5">☕ Informasi Simulasi & Dukungan Bank Soal</h2>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">TENTANG PERANGKAT & UMPAN BALIK</span>
+            <h2 class="text-2xl font-extrabold mt-0.5">☕ Apresiasi Kreator & Kirim Saran / Lapor Soal</h2>
           </div>
           <button type="button" onclick="bukaHalaman('beranda')" class="px-4 py-2 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition">
             ← Kembali ke Beranda
@@ -651,6 +651,47 @@
               <img src="qris.png" alt="QRIS Dukungan Dafran Alhadj" onload="document.getElementById('btnDownloadQRIS').classList.remove('hidden')" onerror="this.parentElement.innerHTML='<div class=\'py-6 px-3 text-xs theme-muted\'><strong>QRIS / E-Wallet</strong><br/>Klik tombol Saweria untuk dukungan instan via QRIS, GoPay, OVO, DANA, atau ShopeePay.</div>'" class="w-40 h-40 object-contain rounded-xl" />
               <span class="text-[10px] font-bold theme-muted mt-1.5">Scan QRIS (Semua E-Wallet & M-Banking)</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Kotak Formulir Kritik, Saran & Lapor Koreksi Soal -->
+        <div id="formMasukanBox" class="theme-subtle rounded-2xl p-5 border border-stone-300/60 space-y-3.5">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600">SUARA PENGGUNA</span>
+            <h3 class="font-extrabold text-base mt-0.5">💬 Kirim Saran, Kritik, atau Lapor Koreksi Soal</h3>
+            <p class="text-xs theme-muted">Menemukan salah ketik soal, perbedaan kunci, atau punya usul fitur baru? Sampaikan langsung kepada pengembang.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Nama Anda</label>
+              <input type="text" id="masukanNama" placeholder="Nama / Inisial..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-purple-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Kategori</label>
+              <select id="masukanKategori" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <option value="Saran & Usul Fitur">Saran & Usul Fitur</option>
+                <option value="Lapor Koreksi / Typo Soal">Lapor Koreksi / Typo Soal</option>
+                <option value="Kendala Tampilan / Bug">Kendala Tampilan / Bug</option>
+                <option value="Testimoni & Apresiasi">Testimoni & Apresiasi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Nomor / Konteks Soal (Opsional)</label>
+              <input type="text" id="masukanKonteks" placeholder="Contoh: Paket 03 No. 12 TIU" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-purple-600" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1">Isi Pesan / Detail Koreksi <span class="text-red-500">*</span></label>
+            <textarea id="masukanPesan" rows="3" placeholder="Tuliskan saran, kritik membangun, atau detail perbaikan soal di sini..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-purple-600"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="statusKirimMasukan" class="text-xs font-bold text-emerald-700 dark:text-emerald-400"></span>
+            <button type="button" id="btnKirimMasukan" onclick="kirimMasukanPengguna()" class="px-5 py-2.5 rounded-xl btn-primary text-xs font-extrabold hover:opacity-90 transition shadow-sm">
+              📨 Kirim Masukan Sekarang
+            </button>
           </div>
         </div>
       </div>
@@ -836,11 +877,11 @@
         <div class="theme-subtle rounded-2xl p-4 border border-stone-300/60 flex flex-wrap items-center justify-between gap-3">
           <div class="text-xs leading-relaxed">
             <strong class="block text-sm">☕ Merasa terbantu dengan simulasi & pembahasan gratis ini?</strong>
-            <span class="theme-muted">Dukung pengembangan bank soal baru dan pemeliharaan sistem belajar mandiri karya Dafran Alhadj.</span>
+            <span class="theme-muted">Dukung pengembangan bank soal baru atau kirimkan saran perbaikan untuk sistem belajar mandiri ini.</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="bukaHalaman('dukungan')" class="px-3.5 py-2 rounded-xl theme-card text-xs font-bold hover:opacity-85 transition">
-              📱 QRIS
+              💬 Saran & QRIS
             </button>
             <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl btn-cta text-xs font-extrabold hover:opacity-90 transition">
               💛 Traktir Kopi / Dukungan
@@ -876,6 +917,7 @@
         <button type="button" onclick="bukaHalaman('beranda')" class="font-bold hover:underline">Beranda</button>
         <button type="button" onclick="bukaHalaman('glosarium')" class="font-bold hover:underline">Glosarium</button>
         <button type="button" onclick="bukaHalaman('leaderboard')" class="font-bold hover:underline">Peringkat</button>
+        <button type="button" onclick="bukaHalaman('dukungan')" class="font-bold hover:underline">Saran & QRIS</button>
         <a href="https://saweria.co/dafranalhadj" target="_blank" rel="noopener" class="font-bold text-orange-600 hover:underline">☕ Dukung Bank Soal</a>
       </div>
     </div>
@@ -933,7 +975,6 @@
       const elTotal = document.getElementById('statTotalVisitors');
       const sid = dapatkanSessionId();
 
-      // Cek apakah perangkat ini sudah dihitung hari ini agar tidak double-count saat refresh
       let visitFlag = "0";
       if (isFirstLoad) {
         try {
@@ -959,7 +1000,6 @@
           }
         })
         .catch(() => {
-          // Fallback bila offline: tampilkan data sesi lokal
           try {
             const hist = JSON.parse(localStorage.getItem('cat_score_history') || '[]');
             elOnline.textContent = "1";
@@ -969,6 +1009,65 @@
     }
     sinkronTelemetryPengunjung(true);
     setInterval(() => sinkronTelemetryPengunjung(false), 60000);
+
+    // ==================== KIRIM SARAN & LAPOR KOREKSI SOAL ====================
+    function laporButirSoal(nomor, kategori, topik, cuplikan) {
+      bukaHalaman('dukungan');
+      const namaSekarang = document.getElementById('inputNama').value.trim();
+      if (namaSekarang && !document.getElementById('masukanNama').value.trim()) {
+        document.getElementById('masukanNama').value = namaSekarang;
+      }
+      document.getElementById('masukanKategori').value = "Lapor Koreksi / Typo Soal";
+      document.getElementById('masukanKonteks').value = `${hasilTerakhir.paket || 'Simulasi'} • No. ${nomor} (${kategori} - ${topik})`;
+      const pesanEl = document.getElementById('masukanPesan');
+      pesanEl.value = `Mohon tinjau soal No. ${nomor} ("${cuplikan}...") karena: `;
+      pesanEl.focus();
+      const box = document.getElementById('formMasukanBox');
+      if (box) box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function kirimMasukanPengguna() {
+      const nama = document.getElementById('masukanNama').value.trim() || document.getElementById('inputNama').value.trim() || "Peserta";
+      const kategori = document.getElementById('masukanKategori').value;
+      const konteks = document.getElementById('masukanKonteks').value.trim() || "-";
+      const pesan = document.getElementById('masukanPesan').value.trim();
+      const statusEl = document.getElementById('statusKirimMasukan');
+      const btn = document.getElementById('btnKirimMasukan');
+
+      if (!pesan) {
+        alert("Silakan tuliskan isi saran, kritik, atau detail koreksi soal terlebih dahulu.");
+        document.getElementById('masukanPesan').focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+      statusEl.textContent = "";
+
+      if (GOOGLE_SCRIPT_URL) {
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            jenis: "masukan",
+            nama,
+            kategori,
+            konteks,
+            pesan
+          })
+        }).then(() => {
+          statusEl.textContent = "✔ Terima kasih! Saran/laporan Anda berhasil terkirim ke pengembang.";
+          document.getElementById('masukanPesan').value = "";
+          document.getElementById('masukanKonteks').value = "";
+        }).catch(() => {
+          statusEl.textContent = "⚠️ Gagal mengirim karena koneksi terputus. Silakan coba lagi.";
+        }).finally(() => {
+          btn.disabled = false;
+          btn.textContent = "📨 Kirim Masukan Sekarang";
+        });
+      }
+    }
 
     // ==================== NAVIGASI HALAMAN & LOGO KLIK-BERANDA ====================
     const SEMUA_VIEW = ['view-beranda', 'view-glosarium', 'view-progres', 'view-leaderboard', 'view-dukungan', 'view-exam', 'view-result'];
@@ -2138,6 +2237,7 @@
           mode: 'no-cors',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            jenis: "nilai",
             nama,
             instansi,
             paket: labelPaket,
@@ -2236,11 +2336,18 @@
           ? '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold">✔ Optimal (+5)</span>'
           : `<span class="px-2.5 py-0.5 rounded-md bg-red-100 text-red-800 text-xs font-extrabold">Skor Anda: +${poin} (Optimal: ${kunci})</span>`;
 
+        const teksPolos = String(item.soal || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 45).replace(/'/g, '');
+
         wadah.innerHTML += `
           <div class="p-4 rounded-2xl border border-stone-300/70 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-extrabold">No. ${i + 1} • ${item.kategori} (${item.topik || ''}) • ⏱ ${durasi} dtk</span>
-              ${statusBadge}
+              <div class="flex items-center gap-2">
+                ${statusBadge}
+                <button type="button" onclick="laporButirSoal(${i + 1}, '${item.kategori}', '${(item.topik || '').replace(/'/g, '')}', '${teksPolos}')" class="px-2 py-0.5 rounded-md theme-subtle text-[11px] font-bold hover:text-orange-600 transition" title="Laporkan koreksi untuk soal ini">
+                  🚩 Lapor Soal
+                </button>
+              </div>
             </div>
             <div class="text-sm leading-relaxed whitespace-pre-line">${item.soal}</div>
             <div class="text-xs theme-muted">
